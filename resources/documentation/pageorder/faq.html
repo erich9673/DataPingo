@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
   <title>Page Order for Confluence — FAQ</title>
-  <meta name="description" content="The questions that come up before, during and after a save in Page Order for Confluence, and where the full answer lives.">
+  <meta name="description" content="The questions that come up before, during and after a save in Page Order for Confluence, including how Keep sorted works, and where the full answer lives.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/documentation/pageorder/faq">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/resources/documentation/pageorder/faq">
   <meta property="og:title" content="Page Order for Confluence — FAQ">
-  <meta property="og:description" content="The questions that come up before, during and after a save in Page Order for Confluence, and where the full answer lives.">
+  <meta property="og:description" content="The questions that come up before, during and after a save in Page Order for Confluence, including how Keep sorted works, and where the full answer lives.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Page Order for Confluence — documentation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Page Order for Confluence — FAQ">
-  <meta name="twitter:description" content="The questions that come up before, during and after a save in Page Order for Confluence, and where the full answer lives.">
+  <meta name="twitter:description" content="The questions that come up before, during and after a save in Page Order for Confluence, including how Keep sorted works, and where the full answer lives.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -207,9 +207,9 @@
         <img src="/assets/img/Page Order Assets/Page Order for Confluence (144 x 144 px).png" alt="Page Order for Confluence" style="width:64px;height:64px;border-radius:14px;box-shadow:0 0 32px rgba(59,106,232,0.25);" width="80" height="80">
       </div>
       <h1 style="text-align:center;">FAQ</h1>
-      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">The questions that come up before, during and after a save.</p>
+      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">The questions that come up before, during and after a save, and about Keep sorted.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v3.3.0 &mdash; Latest</span>
+        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v4.1.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -245,23 +245,23 @@
 <section id="setup" style="scroll-margin-top:100px;">
 <h2>Setting it up</h2>
 <h3 id="configure" style="scroll-margin-top:100px;">Is there anything to configure after installing?</h3>
-<p>No. The app has no settings screen and adds no admin page to Confluence. What each person can do with it is decided entirely by the Confluence permissions they already have &mdash; see the <a href="/resources/documentation/pageorder/admin">Admin guide</a>.</p>
+<p>No. The app adds no admin page to Confluence, and nothing has to be set up before people use it. There is one optional setting, <strong>Show Kept sorted labels on pages</strong>, on the <strong>Keep sorted</strong> tab. It is off by default. What each person can do with the app is decided by the Confluence permissions they already have &mdash; see the <a href="/resources/documentation/pageorder/admin">Admin guide</a>.</p>
 <h3 id="who-can-use" style="scroll-margin-top:100px;">Who can use it once it is installed?</h3>
-<p>Everyone on the site can open it and see the pages they could already see. Changing the order in a space needs <strong>Space admin</strong>, or <strong>Manage all content</strong> on sites that use space roles &mdash; the same as Confluence&rsquo;s own Move. Without either, the app shows the order but won&rsquo;t let you change it.</p>
+<p>Everyone on the site can open it and see the pages they could already see. Changing the order in a space needs <strong>Space admin</strong>, or <strong>Manage all content</strong> on sites that use space roles &mdash; the same as Confluence&rsquo;s own Move. Without either, the app shows the order but won&rsquo;t let you change it. The same goes for Keep sorted.</p>
 <h3 id="restrict" style="scroll-margin-top:100px;">Can I restrict it to certain spaces?</h3>
-<p>Not from inside the app, because there is nothing to configure. Confluence&rsquo;s own permissions are the control: someone without Space admin or Manage all content in a space can&rsquo;t change anything there with the app either.</p>
+<p>Not from inside the app, which has no setting for that. Confluence&rsquo;s own permissions are the control: someone without Space admin or Manage all content in a space can&rsquo;t change anything there with the app either, including Keep sorted.</p>
 <h3 id="performance" style="scroll-margin-top:100px;">Will it slow my Confluence site down?</h3>
-<p>It runs on Atlassian&rsquo;s own infrastructure and only does anything while someone has it open. It adds no background jobs and no triggers &mdash; just three entries: <strong>Organize Child Pages</strong> in the page menu, <strong>Page Order</strong> in each space&rsquo;s sidebar, and <strong>Page Order for Confluence</strong> under Apps.</p>
+<p>It runs on Atlassian&rsquo;s own infrastructure. The organizer only does anything while someone has it open. <strong>Keep sorted</strong> also listens for page changes and sorts a kept list in the background. A page change in a space where nothing is kept sorted is checked and ignored, with no call to Confluence. You open the app from three entries: <strong>Organize Child Pages</strong> in the page menu, <strong>Page Order for Confluence</strong> in each space&rsquo;s sidebar, and <strong>Page Order for Confluence</strong> under Apps.</p>
 <h3 id="server-dc" style="scroll-margin-top:100px;">Does it work on Confluence Server or Data Center?</h3>
 <p>No. It is built on Atlassian Forge, which is Cloud only.</p>
 <h3 id="where-open" style="scroll-margin-top:100px;">Where do I open it from?</h3>
-<p>Three places: <strong>Organize Child Pages</strong> in any page&rsquo;s <strong>&bull;&bull;&bull;</strong> menu, <strong>Page Order</strong> in a space&rsquo;s sidebar, or <strong>Page Order for Confluence</strong> under Apps &mdash; see <a href="/resources/documentation/pageorder/where-to-open">Where to open it</a>.</p>
+<p>Three places: <strong>Organize Child Pages</strong> in any page&rsquo;s <strong>&bull;&bull;&bull;</strong> menu, <strong>Page Order for Confluence</strong> in a space&rsquo;s sidebar, or <strong>Page Order for Confluence</strong> under Apps &mdash; see <a href="/resources/documentation/pageorder/where-to-open">Where to open it</a>.</p>
 </section>
 
 <section id="sorting-moving" style="scroll-margin-top:100px;">
 <h2>Sorting and moving</h2>
 <h3 id="sorts" style="scroll-margin-top:100px;">Which sorts are there?</h3>
-<p>Five: <strong>A to Z</strong> and <strong>Z to A</strong> by title, <strong>Newest first</strong> and <strong>Oldest first</strong> by date created, and <strong>Recently updated first</strong> by last update. <strong>Sort numbers by value</strong> is on to start with, so titles sort 2, 9, 10 rather than 10, 2, 9; untick it to sort by letters only.</p>
+<p>Five: <strong>A to Z</strong> and <strong>Z to A</strong> by title, <strong>Newest first</strong> and <strong>Oldest first</strong> by date created, and <strong>Recently updated first</strong> by last update. <strong>Sort numbers by value</strong> is on to start with, so titles sort 2, 9, 10 rather than 10, 2, 9; untick it to sort by letters only. Keep sorted offers the same five orders, and its <strong>A to Z</strong> also puts numbers in order (2, 9, 10).</p>
 <h3 id="some-pages" style="scroll-margin-top:100px;">Can I sort only some of the pages?</h3>
 <p>Yes. Select two or more pages and <strong>Sort all</strong> becomes <strong>Sort N selected</strong>. Only those pages are sorted, in the places they already held; every other page stays where it is.</p>
 <h3 id="every-level" style="scroll-margin-top:100px;">Can I sort every level below a page?</h3>
@@ -273,33 +273,52 @@
 <h3 id="folders" style="scroll-margin-top:100px;">What about folders, whiteboards and databases?</h3>
 <p>They share the page tree with pages, so they appear in the list and can be reordered and moved like pages. Pages and folders can also take other pages into them. Date sorts put whiteboards, databases and Smart links last, because the app doesn&rsquo;t read their dates.</p>
 <h3 id="how-many" style="scroll-margin-top:100px;">How many pages can I move at once?</h3>
-<p>Up to 1,000 page moves per save, every one listed before you save. <strong>Include every level below</strong> is limited by parents instead (up to 500), because its moves are worked out while saving. The list itself isn&rsquo;t capped: a parent with thousands of child pages loads in full. A rearrangement that needs more than 1,000 moves saves the first 1,000 and tells you to <span class="ui">Sort again and save to finish</span>. More than 1,000 pages moving to new parents can&rsquo;t be saved until you cancel some with &times; and move them in a second save. See <a href="/resources/documentation/pageorder/limits">Limits</a>.</p>
+<p>Up to 500 page moves per save, every one listed before you save. <strong>Include every level below</strong> is limited by parents instead (up to 500), because its moves are worked out while saving. The list itself isn&rsquo;t capped: a parent with thousands of child pages loads in full. A rearrangement that needs more than 500 moves saves the first 500 and tells you to <span class="ui">Sort again and save to finish</span>. More than 500 pages moving to new parents switches <strong>Save</strong> off until you cancel some and move them in a second save. See <a href="/resources/documentation/pageorder/limits">Limits</a>.</p>
 <h3 id="too-big" style="scroll-margin-top:100px;">Why does a page say &ldquo;Too big to move out&rdquo;?</h3>
 <p>It has more than 1,000 items beneath it, and Confluence can&rsquo;t move a page like that at all &mdash; not even with its own Move &mdash; so it can&rsquo;t go into another page or space. You can still drag it up or down among its siblings; the pages around it move instead. Two pages like that can&rsquo;t swap places, so they keep their current order and everything else is arranged around them. To move one out, move some of its child pages out first.</p>
 <h3 id="many-parents" style="scroll-margin-top:100px;">Can I change several parents in one save?</h3>
-<p>Yes. Changes stay staged while you open other parents, and <strong>Save changes</strong> saves them all, up to 100 parents in one save. Past that, the app asks you to save some of the changes first, then the rest.</p>
+<p>Yes. Changes stay staged while you open other parents, and one <strong>Save</strong> saves them all, up to 100 parents in one save. Past that, the app asks you to save some of the changes first, then the rest.</p>
 </section>
 
+<section id="keep-sorted" style="scroll-margin-top:100px;">
+<h2>Keep sorted</h2>
+<h3 id="what-keep-sorted" style="scroll-margin-top:100px;">What is Keep sorted?</h3>
+<p>A switch on a page, a folder or a space&rsquo;s top level. With it on, Page Order keeps that list in order: new pages, and renamed ones for the title orders, move into place on their own. Choose <strong>A to Z</strong>, <strong>Z to A</strong>, <strong>Newest first</strong>, <strong>Oldest first</strong> or <strong>Recently updated first</strong>, and tick <strong>Include every level below</strong> to cover the child pages under them too. See the <a href="/resources/documentation/pageorder/guide/keep-sorted">Keep sorted guide</a>.</p>
+<h3 id="keep-speed" style="scroll-margin-top:100px;">How fast does Keep sorted move pages?</h3>
+<p>Usually within seconds of the change. It is not instant. Page Order lets a burst of edits settle first, and on a busy site, or when many pages need to move, it can take longer. While a long list is being sorted, the list says <span class="ui">Sorting Team Handbook: about 40% done. You can close this tab.</span> and the work carries on without the tab.</p>
+<h3 id="keep-drag" style="scroll-margin-top:100px;">What if I drag a page out of place?</h3>
+<p>It depends where you drag. In Page Order, drop a page between two others in a kept list and save: it keeps that spot, marked with a pin, and the rest stay sorted around it. <strong>Unpin</strong> hands the page back to the order. A list can have up to 20 pages placed by hand. In Confluence&rsquo;s own sidebar, a page moved inside a kept list is put back into its sorted place, so the move won&rsquo;t stick. If something keeps rearranging a list, by hand or by another app, Page Order stops sorting it rather than fight: <span class="ui">Keep sorted is paused.</span> A page you move to a different parent leaves the kept list, and its pin is removed.</p>
+<h3 id="keep-off" style="scroll-margin-top:100px;">How do I turn Keep sorted off?</h3>
+<p>Switch it off on the list. The pages stay where they are now. The <strong>Keep sorted</strong> tab lists every kept list in the space, each with <strong>Turn off</strong>. <strong>Revert to default</strong> turns it off and puts the pages in Confluence&rsquo;s default order, oldest first; an order you arranged by hand before Keep sorted is not brought back. With two or more kept lists, <strong>Turn off all</strong> turns off every one in the space.</p>
+<h3 id="keep-green-icon" style="scroll-margin-top:100px;">Why is the green icon not in Confluence&rsquo;s sidebar?</h3>
+<p>The green icon marks kept lists in Page Order&rsquo;s own page tree. Confluence gives apps no way to add anything to its own page tree, so its sidebar can&rsquo;t show it. To see it where people read pages, turn on <strong>Show Kept sorted labels on pages</strong> on the <strong>Keep sorted</strong> tab. That adds a small <strong>Kept sorted</strong> note under the title of kept pages, and a <strong>Child pages kept sorted</strong> note under a page that has its own rule. It is off by default, and a large space can take a few minutes to add them.</p>
+<h3 id="keep-who" style="scroll-margin-top:100px;">Who can change Keep sorted?</h3>
+<p>People who can move pages in the space: <strong>Space admin</strong>, or <strong>Manage all content</strong> on sites that use space roles. Everyone else sees that a list is kept sorted but can&rsquo;t change it: <span class="ui">Only people who can move pages in this space can change Keep sorted.</span> A list kept by a rule set further up says so: <span class="ui">Kept sorted, by a rule set further up.</span></p>
+<h3 id="keep-titles" style="scroll-margin-top:100px;">Does Keep sorted store my page titles?</h3>
+<p>No. It stores IDs, sort settings, pins, timestamps and counts, and nothing it could read as a title, a name, an account ID, an email address or page content. The settings sit in Atlassian&rsquo;s Forge storage for your site. Nothing is sent to a DataPingo server.</p>
+<h3 id="keep-limits" style="scroll-margin-top:100px;">Is there a limit, and what can&rsquo;t it move?</h3>
+<p>A space can have up to 100 kept lists and lists with pages placed by hand, in all, and a list up to 20 placed pages. Keep sorted can&rsquo;t move a restricted page that Page Order has no right to move, or a page with more than 1,000 pages beneath it. The rest of the list stays sorted around those pages, and the list says <span class="ui">One page is out of place.</span> or <span class="ui">Keep sorted is paused.</span> with <strong>Try again</strong> or <strong>Turn back on</strong>. See <a href="/resources/documentation/pageorder/troubleshooting#keep-sorted-help">Help and support</a>.</p>
+</section>
 <section id="saving" style="scroll-margin-top:100px;">
 <h2>Saving</h2>
 <h3 id="when" style="scroll-margin-top:100px;">When does anything change in Confluence?</h3>
-<p>Only when you press <strong>Save changes</strong>. Sorting, dragging and <strong>Move to&hellip;</strong> stage changes in the <strong>Unsaved changes</strong> panel. <strong>Discard</strong> drops them all, and &times; on a move cancels just that one.</p>
+<p>Only when you press <strong>Save</strong>. Sorting, dragging and <strong>Move to&hellip;</strong> stage changes in the Save bar under the list, which says what is waiting, such as <span class="ui">8 pages change place under</span> <strong>Policies</strong>. <strong>Discard</strong> drops them all. With several changes, <strong>Show</strong> opens one line per change, and the &times; on a line cancels just that one.</p>
 <h3 id="undo" style="scroll-margin-top:100px;">Can I undo a save?</h3>
-<p>No &mdash; and Confluence can&rsquo;t undo a move either. That is why the panel shows exactly what a save will do first: each change opens to list its pages, and a parent whose order changes shows each page&rsquo;s old and new position. To put pages back, sort or move them again and save.</p>
+<p>No &mdash; and Confluence can&rsquo;t undo a move either. That is why the Save bar shows what a save will do first: <strong>Show</strong> lists the pages, and for a parent whose order changes it gives each page&rsquo;s old and new position, such as <span class="ui">3 &rarr; 1</span>. When a save can&rsquo;t be taken back, the bar says <span class="ui">Can&rsquo;t be undone</span>. To put pages back, sort or move them again and save.</p>
 <h3 id="close-tab" style="scroll-margin-top:100px;">What if I close the tab while it&rsquo;s saving?</h3>
-<p>The save stops there. A save runs only while its tab is open, and the panel says so while it works: <span class="ui">Moving a lot of pages can take a few minutes. Keep this tab open until it&rsquo;s done; closing it stops the save.</span> Pages already moved stay moved. Open the organizer again and the list shows the order as it is now; sort or move again and save, and only what is still out of place moves.</p>
+<p>The save stops there. A save runs only while its tab is open, and the Save bar says so while it works: <span class="ui">Moving a lot of pages can take a few minutes. Keep this tab open until it&rsquo;s done; closing it stops the save.</span> Pages already moved stay moved. Open the organizer again and the list shows the order as it is now; sort or move again and save, and only what is still out of place moves.</p>
 <h3 id="how-long" style="scroll-margin-top:100px;">How long does a save take?</h3>
-<p>Each page is moved with its own call to Confluence, so the time grows with the number of moves: a short list saves in seconds, and hundreds of moves take a few minutes. The panel counts the moves as they go.</p>
+<p>Each page is moved with its own call to Confluence, so the time grows with the number of moves: a short list saves in seconds, and hundreds of moves take a few minutes. The Save bar counts the moves as they go.</p>
 <h3 id="someone-else" style="scroll-margin-top:100px;">What if someone else changes the pages while I&rsquo;m working?</h3>
-<p>Before saving, the app reads again every parent you opened that the save will change. If any of them changed since you opened it, nothing is saved: <span class="ui">These pages changed since you opened them, so nothing was saved.</span> <strong>Load the latest order</strong> drops your unsaved changes and shows the order as it is now, so you can make them again on top of it.</p>
+<p>Before saving, the app reads again every parent you opened that the save will change (lists that are kept sorted are left out of this check). If any of them changed since you opened it, nothing is saved. A banner above the list names them: <span class="ui">Nothing was saved: &ldquo;Policies&rdquo; has changed in Confluence since you opened it.</span> <strong>Load the latest order</strong> drops your changes to those lists, keeps the rest, and shows the order as it is now, so you can make them again on top of it.</p>
 <h3 id="some-fail" style="scroll-margin-top:100px;">What if some pages can&rsquo;t be moved?</h3>
 <p>The rest still save. Each page is moved on its own, so one refusal never stops the others, and the result names the pages that didn&rsquo;t move and says why &mdash; usually a page restriction, a missing permission, or more than 1,000 items beneath the page.</p>
 <h3 id="last-updated" style="scroll-margin-top:100px;">Does moving a page change its last-updated date?</h3>
 <p>No. A move doesn&rsquo;t make a new version of the page, so <strong>Recently updated first</strong> still reflects real edits. Renaming a page to clear a title clash does make a new version, like any rename.</p>
 <h3 id="page-tree" style="scroll-margin-top:100px;">Does the new order show in Confluence&rsquo;s page tree?</h3>
-<p>Yes. The app keeps no order of its own &mdash; it moves the pages in Confluence, so Confluence&rsquo;s page tree shows the saved order to everyone who can see those pages.</p>
+<p>Yes. The app keeps no order of its own &mdash; it moves the pages in Confluence, so Confluence&rsquo;s page tree shows the saved order to everyone who can see those pages. The green Keep sorted icon is the exception: it shows in Page Order&rsquo;s own page tree only.</p>
 <h3 id="new-pages" style="scroll-margin-top:100px;">Will pages added later be sorted too?</h3>
-<p>No. The app changes the order only when someone saves. A page created later goes wherever Confluence puts it, until someone sorts that parent again.</p>
+<p>Only if the list is kept sorted. A normal sort changes the order once, when someone saves, and a page created later goes wherever Confluence puts it. With <strong>Keep sorted</strong> on, new pages move into place on their own, usually within seconds.</p>
 </section>
 
 <section id="licensing" style="scroll-margin-top:100px;">
@@ -311,7 +330,7 @@
 <h3 id="free-tier" style="scroll-margin-top:100px;">Is the free tier a trial?</h3>
 <p>No. Sites with 10 users or fewer are free on an ongoing basis, not for a limited period. From 11 users, every user is billed.</p>
 <h3 id="lapses" style="scroll-margin-top:100px;">What happens if the subscription lapses?</h3>
-<p>The app says so as soon as it opens, before you have arranged anything, and asks a Confluence admin to start a trial or subscribe from <strong>Manage apps</strong>. Pages already saved are unaffected &mdash; their order is Confluence&rsquo;s own.</p>
+<p>The app says so as soon as it opens, before you have arranged anything, and points a Confluence admin to the Marketplace Pricing page to subscribe. Keep sorted stops sorting until the licence is active again. Pages already saved are unaffected &mdash; their order is Confluence&rsquo;s own.</p>
 </section>
 
 <section id="privacy" style="scroll-margin-top:100px;">
@@ -319,15 +338,15 @@
 <h3 id="data-location" style="scroll-margin-top:100px;">Where does my data go?</h3>
 <p>Nowhere outside Atlassian. The app runs entirely on Atlassian infrastructure with no external egress declared, which is what the <em>Runs on Atlassian</em> badge certifies. Nothing reaches a DataPingo server.</p>
 <h3 id="stored" style="scroll-margin-top:100px;">What does the app store?</h3>
-<p>Nothing. It has no app storage, no database and no background jobs; it reads page titles, parents and dates as you, while you use it. The only thing kept is a setting in your own browser: whether the page tree is shown.</p>
+<p>IDs and settings, and nothing else. <strong>Keep sorted</strong> stores them in Atlassian&rsquo;s Forge storage for your site: page, folder and space IDs, sort settings, pins, timestamps and counts. It never stores page titles, names, account IDs, email addresses or page content. The organizer reads titles, parents and dates as you while you use it, and doesn&rsquo;t keep them. Nothing is kept in your browser&rsquo;s storage.</p>
 <h3 id="permissions-asked" style="scroll-margin-top:100px;">What permissions does it ask for?</h3>
-<p>Seven, and nothing else: move pages, rename a page whose title is taken where it is going, read the page tree&rsquo;s order, read pages, folders and spaces, and search. See <a href="/resources/documentation/pageorder/admin#install-access">the Admin guide</a> for what each one is for.</p>
+<p>Nine, and nothing else: move pages, rename a page whose title is taken where it is going, read the page tree&rsquo;s order, read pages, folders and spaces, search, store Keep sorted&rsquo;s settings, and read page events so Keep sorted hears about changes. See <a href="/resources/documentation/pageorder/admin#install-access">the Admin guide</a> for what each one is for.</p>
 <h3 id="as-you" style="scroll-margin-top:100px;">Who makes the changes &mdash; me or the app?</h3>
-<p>You do. Every move and rename is made with your own account, so Confluence applies your own permissions, exactly as if you had moved the pages by hand.</p>
+<p>It depends. Every save from the organizer &mdash; sorting, dragging, <strong>Move to&hellip;</strong> &mdash; is made with your own account while you have the app open, so Confluence applies your own permissions, exactly as if you had moved the pages by hand. <strong>Keep sorted</strong> is different: once it is on, Page Order moves pages in the background as the app, not as a person. Your permission is checked when you turn it on or change it, and only people who can move pages in the space can do that.</p>
 <h3 id="see-more" style="scroll-margin-top:100px;">Can the app show someone pages they can&rsquo;t normally see?</h3>
-<p>No. It acts as the person using it, so it can only list, open and move pages that person could already reach. A restricted page they can&rsquo;t view never appears.</p>
+<p>No. The organizer lists, opens and moves only pages the person using it could already reach, and the <strong>Keep sorted</strong> tab shows only the lists and pages they can see. A restricted page they can&rsquo;t view never appears.</p>
 <h3 id="uninstall" style="scroll-margin-top:100px;">What happens when I uninstall?</h3>
-<p>Nothing needs deleting, because the app stored nothing. Pages stay where the last save put them, as ordinary Confluence pages in Confluence&rsquo;s own order.</p>
+<p>Pages stay where they are, as ordinary Confluence pages in Confluence&rsquo;s own order. Keep sorted stops, because nothing is left running to sort them. Atlassian removes the app&rsquo;s stored settings (IDs and sort settings only) after you uninstall.</p>
 </section>
       <nav class="doc-prevnext" data-doc-prevnext></nav>
     </div>

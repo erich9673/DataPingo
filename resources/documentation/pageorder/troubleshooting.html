@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
   <title>Page Order for Confluence — Help and support</title>
-  <meta name="description" content="What each Page Order for Confluence message means and how to fix it, plus how to reach DataPingo support.">
+  <meta name="description" content="What each Page Order for Confluence message means and how to fix it, including Keep sorted, plus how to reach DataPingo support.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/documentation/pageorder/troubleshooting">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/resources/documentation/pageorder/troubleshooting">
   <meta property="og:title" content="Page Order for Confluence — Help and support">
-  <meta property="og:description" content="What each Page Order for Confluence message means and how to fix it, plus how to reach DataPingo support.">
+  <meta property="og:description" content="What each Page Order for Confluence message means and how to fix it, including Keep sorted, plus how to reach DataPingo support.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Page Order for Confluence — documentation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Page Order for Confluence — Help and support">
-  <meta name="twitter:description" content="What each Page Order for Confluence message means and how to fix it, plus how to reach DataPingo support.">
+  <meta name="twitter:description" content="What each Page Order for Confluence message means and how to fix it, including Keep sorted, plus how to reach DataPingo support.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -209,7 +209,7 @@
       <h1 style="text-align:center;">Help and support</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Every message the app can show, what it means, and what to do about it.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v3.3.0 &mdash; Latest</span>
+        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v4.1.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -283,7 +283,7 @@
 <div class="ts-item">
 <p class="ts-msg">Couldn&rsquo;t load.</p>
 <p class="ts-cause">Reading that branch of the page tree failed: Confluence was busy for a moment, or the page was removed or restricted meanwhile. When the list of child pages itself can&rsquo;t be read, it shows the reason in its place instead.</p>
-<p class="ts-fix">For the page tree, press <span class="ui">Hide page tree</span> and then <span class="ui">Show page tree</span> to read it afresh; it also re-reads every open branch after each save. For the list, open another page and then come back to this one, or reopen Page Order.</p>
+<p class="ts-fix">The page tree re-reads every open branch after each save. To read the tree or a list afresh, open another page and then come back to this one, or reopen Page Order.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Page Order stopped unexpectedly.</p>
@@ -293,7 +293,7 @@
 </section>
 <section id="permissions" style="scroll-margin-top:100px;">
 <h2>Permissions</h2>
-<p>The app acts as you. If Confluence would refuse you, it refuses the app.</p>
+<p>Saves from the organizer act as you. If Confluence would refuse you, it refuses the app. <strong>Keep sorted</strong> works in the background as the app, and checks your permission when you set or change it.</p>
 <div class="ts-item">
 <p class="ts-msg">You can see this order but not change it. Moving pages needs Space admin or Manage all content in Team Handbook.</p>
 <p class="ts-cause">Confluence lets a person move pages in a space only if they are a space admin there, or have <span class="ui">Manage all content</span> where space roles are on &mdash; the same rule as its own Move. You have neither, so the list is read-only: no selecting, sorting or dragging. The same banner appears if the app couldn&rsquo;t check your permission.</p>
@@ -307,7 +307,7 @@
 </section>
 <section id="sorting" style="scroll-margin-top:100px;">
 <h2>Sorting and dragging</h2>
-<p>Nothing here touches Confluence: every change waits in <span class="ui">Unsaved changes</span> until you save.</p>
+<p>Nothing here touches Confluence: every change waits in the Save bar under the list until you press <span class="ui">Save</span>.</p>
 <div class="ts-item">
 <p class="ts-msg">These pages are already A to Z. &nbsp;/&nbsp; The <em>n</em> selected pages are already A to Z.</p>
 <p class="ts-cause">The sort you chose wouldn&rsquo;t change anything. Pages that tie keep their current order, so sorting a sorted list moves nothing.</p>
@@ -315,8 +315,8 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">Sort is greyed out</p>
-<p class="ts-cause">Exactly one page is selected: sorting needs none (for <span class="ui">Sort all</span>) or at least two (for <span class="ui">Sort <em>n</em> selected</span>). It is also unavailable when the list has fewer than two pages, while a check or a save is running, while a rename question is waiting for an answer, and when you can&rsquo;t move pages in this space.</p>
-<p class="ts-fix">Clear the selection with the &times; beside <span class="ui">Move to&hellip;</span>, or select one more page.</p>
+<p class="ts-cause">The list is kept sorted, so its order is automatic: pointing at the button says <span class="ui">Kept sorted A to Z, so the order here is automatic.</span> Sort is also unavailable when the list has fewer than two pages, while a check or a save is running, while a rename or Keep sorted question is waiting for an answer, and when you can&rsquo;t move pages in this space. (With one page selected, <span class="ui">Sort all</span> still sorts the whole list; select two or more for <span class="ui">Sort <em>n</em> selected</span>.)</p>
+<p class="ts-fix">For a kept list, choose another order with its Keep sorted switch, or switch it off. Otherwise let the check or save finish, or answer the question first.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Some items ended up at the bottom after a date sort</p>
@@ -341,7 +341,7 @@
 </section>
 <section id="moving" style="scroll-margin-top:100px;">
 <h2>Moving to another parent or space</h2>
-<p>Before a move is added to <span class="ui">Unsaved changes</span>, the app checks for what Confluence would refuse. Pages that can&rsquo;t go are left out, and the move&rsquo;s row says which and why.</p>
+<p>Before a move is added to the Save bar, the app checks for what Confluence would refuse. Pages that can&rsquo;t go are left out, and the move says so under its line, with <span class="ui">Show</span> for which and why.</p>
 <div class="ts-item">
 <p class="ts-msg">This title is already used in Archive. Confluence won&rsquo;t move a page there under the same title. Rename it and move, or leave it out?</p>
 <p class="ts-cause">Titles are unique in each space, ignoring capitals, and a page in the destination already has this one. With several pages it reads &ldquo;<em>n</em> titles are already used in Archive.&rdquo;</p>
@@ -349,7 +349,7 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg"><em>n</em> left out (title already used there) &nbsp;/&nbsp; &ldquo;&hellip;&rdquo; wasn&rsquo;t moved: Archive already has a page with this title.</p>
-<p class="ts-cause">You chose <span class="ui">Leave it out</span>, or no free title was found from &ldquo;(1)&rdquo; to &ldquo;(100)&rdquo;. When nothing in the move could go, the panel says &ldquo;<em>n</em> pages left out: Archive already has a page with the same title.&rdquo;</p>
+<p class="ts-cause">You chose <span class="ui">Leave it out</span>, or no free title was found from &ldquo;(1)&rdquo; to &ldquo;(100)&rdquo;. When nothing in the move could go, the bar says &ldquo;<em>n</em> pages left out: Archive already has a page with the same title.&rdquo;</p>
 <p class="ts-fix">Rename the page in Confluence, or move it again and choose <span class="ui">Rename and move</span>.</p>
 </div>
 <div class="ts-item">
@@ -363,9 +363,9 @@
 <p class="ts-fix">Pick a destination outside the pages you are moving.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg"><em>n</em> left out (open to see why)</p>
+<p class="ts-msg"><em>n</em> left out (choose Show to see why)</p>
 <p class="ts-cause">Pages were left out of this move for more than one of the reasons above.</p>
-<p class="ts-fix">Open the move in <span class="ui">Unsaved changes</span>: each page left out is listed with its own reason.</p>
+<p class="ts-fix">Choose <span class="ui">Show</span> in the Save bar, and again on that move if there are several changes: each page left out is named with its own reason.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Move to&hellip; is greyed out: &ldquo;Too big to move out: Confluence can&rsquo;t move a page with more than 1,000 pages beneath it&rdquo;</p>
@@ -373,9 +373,9 @@
 <p class="ts-fix">Select other pages too, or move some child pages out of these first.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">A page in Move to&hellip; is marked Moving or Already here, and can&rsquo;t be chosen</p>
-<p class="ts-cause"><span class="ui">Moving</span> marks the pages you are moving, since a page can&rsquo;t go under itself. <span class="ui">Already here</span> marks the parent they are in now.</p>
-<p class="ts-fix">Choose another page, or the space&rsquo;s top level.</p>
+<p class="ts-msg">A page in Move to&hellip; is marked Already here, and can&rsquo;t be chosen, or the pages I&rsquo;m moving aren&rsquo;t listed</p>
+<p class="ts-cause"><span class="ui">Already here</span> marks the parent they are in now. The pages you are moving aren&rsquo;t listed at all, since a page can&rsquo;t go under itself.</p>
+<p class="ts-fix">Choose another page, or the space&rsquo;s top level. To move them under another child page of their current parent, open the parent marked <span class="ui">Already here</span> with &rsaquo; and choose one of its other child pages.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">A space is missing from Move to&hellip;</p>
@@ -388,38 +388,33 @@
 <p class="ts-fix">Clear the search and browse to the page instead, opening each level with &rsaquo;. The tree is read directly from Confluence and shows changes at once.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">In the &bull;&bull;&bull; dialog, Move to&hellip; opens a small drop-down instead of the full popup</p>
-<p class="ts-cause">The <span class="ui">&bull;&bull;&bull;</span> dialog is a popup already, and another can&rsquo;t open on top of it.</p>
-<p class="ts-fix">Nothing is missing: pick the space at the top, browse or search for the page, choose <span class="ui">First</span> or <span class="ui">Last</span>, and click the page to move them there. For the full popup, open Page Order from the space sidebar or <span class="ui">Apps</span>.</p>
-</div>
-<div class="ts-item">
 <p class="ts-msg">Every page here is waiting to move somewhere else.</p>
-<p class="ts-cause">You moved all of this parent&rsquo;s child pages to other parents. They are still here in Confluence, but in <span class="ui">Unsaved changes</span> they are on their way out, so the list has nothing left to show.</p>
-<p class="ts-fix">Save to complete the moves, or cancel one with its &times; in <span class="ui">Unsaved changes</span> to bring its pages back.</p>
+<p class="ts-cause">You moved all of this parent&rsquo;s child pages to other parents. They are still here in Confluence, but the Save bar has them as moves to other parents, so the list has nothing left to show.</p>
+<p class="ts-fix">Choose <span class="ui">Save</span> to complete the moves, or <span class="ui">Discard</span> to drop every unsaved change and bring the pages back. With several changes, choose <span class="ui">Show</span> and cancel just one with its &times;.</p>
 </div>
 </section>
 <section id="saving" style="scroll-margin-top:100px;">
 <h2>Saving</h2>
 <p>A save runs as you, in stretches, while your tab stays open. Each page succeeds or fails on its own, so one refusal never blocks the rest.</p>
 <div class="ts-item">
-<p class="ts-msg">That&rsquo;s <em>n</em> pages moving to new parents. One save can move up to 1,000: cancel some with &times; and move them in a second save.</p>
-<p class="ts-cause">One save makes at most 1,000 page moves, and moves to new parents are never split across saves. <span class="ui">Save changes</span> is unavailable until you are under the limit.</p>
-<p class="ts-fix">Use the &times; on a move in <span class="ui">Unsaved changes</span> to cancel it, save, then make that move again.</p>
+<p class="ts-msg">That&rsquo;s <em>n</em> pages moving to new parents. One save can move up to 500: choose Show, cancel some with &times; and move them in a second save. &nbsp;/&nbsp; &hellip; One save can move up to 500: choose Discard, then move them in two saves.</p>
+<p class="ts-cause">One save makes at most 500 page moves, and moves to new parents are never split across saves. <span class="ui">Save</span> is switched off until you are under the limit.</p>
+<p class="ts-fix">The second wording shows when the bar holds only that one change: choose <span class="ui">Discard</span>. Otherwise choose <span class="ui">Show</span>, use the &times; on a move to cancel it, save, then make that move again.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">&hellip; This save makes the first 1,000; sort again afterwards to finish. &nbsp;/&nbsp; That was the first 1,000 moves: about <em>n</em> more are still to do. Sort again and save to finish.</p>
-<p class="ts-cause">Your rearranging needs more than 1,000 moves. The save makes the first 1,000 and stops there on purpose.</p>
+<p class="ts-msg">This save makes the first 500 of <em>n</em> page moves. Sort again afterwards to finish. &nbsp;/&nbsp; That was the first 500 moves: about <em>n</em> more are still to do. Sort again and save to finish.</p>
+<p class="ts-cause">Your rearranging needs more than 500 moves. The first wording shows in the Save bar before you save, the second as the result afterwards. The save makes the first 500 and stops there on purpose.</p>
 <p class="ts-fix">Open the parent, sort again (or drag again) and save. Only what is still out of place is planned, so each round finishes more.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">This save changes <em>n</em> parents; one save can change up to 100. Save some of the changes first, then the rest.</p>
 <p class="ts-cause">The changes touch more than 100 parents and destinations, the most one save handles. Nothing was saved.</p>
-<p class="ts-fix">Cancel some moves with &times;, or <span class="ui">Discard</span> and work through the parents over two saves.</p>
+<p class="ts-fix">Choose <span class="ui">Show</span> and cancel some changes with &times;, or <span class="ui">Discard</span> and work through the parents over two saves.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">These pages changed since you opened them, so nothing was saved.</p>
-<p class="ts-cause">Before saving, the app re-reads every parent your changes touch. One of them no longer matches what you were shown &mdash; someone moved, added or removed a page &mdash; and the app won&rsquo;t save over their change. The same banner appears when you go back to a parent you rearranged and its order in Confluence has changed meanwhile.</p>
-<p class="ts-fix">Press <span class="ui">Load the latest order</span>. It discards your unsaved changes and shows what Confluence has now; make your changes again and save.</p>
+<p class="ts-msg">Nothing was saved: &ldquo;Policies&rdquo; has changed in Confluence since you opened it. &nbsp;/&nbsp; &ldquo;Policies&rdquo; has changed in Confluence since you opened it.</p>
+<p class="ts-cause">Before saving, the app re-reads every parent your changes touch, except lists that are kept sorted. One of them no longer matches what you were shown &mdash; someone moved, added or removed a page &mdash; and the app won&rsquo;t save over their change. The wording without <em>Nothing was saved:</em> appears when you go back to a parent you rearranged and its order in Confluence has changed meanwhile; the list you rearranged is stale, so the app warns before you save over it. With several lists it names them, such as &ldquo;Policies&rdquo; and &ldquo;Archive&rdquo; have changed.</p>
+<p class="ts-fix">Press <span class="ui">Load the latest order</span> beside it. It drops your changes to the lists named and shows what Confluence has now; your changes to other lists stay. Make the dropped ones again and save.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg"><em>n</em> pages moved. <em>n</em> pages couldn&rsquo;t be moved: &ldquo;&hellip;&rdquo;, &ldquo;&hellip;&rdquo;. They may be restricted, or you may not have permission.</p>
@@ -442,9 +437,9 @@
 <p class="ts-fix">Open a page further down the branch and sort from there with <span class="ui">Include every level below</span> again.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">Not saved. Confluence is responding too slowly, so the save stopped. <em>n</em> pages moved before it stopped; the list shows the order now.</p>
-<p class="ts-cause">Three stretches of the save in a row got nowhere, even after waiting and retrying. Pages already moved stay moved.</p>
-<p class="ts-fix">Wait a few minutes, then sort or move again and save: only what is still out of place is planned. If the list also shows &ldquo;These pages changed since you opened them&hellip;&rdquo;, that change is this save&rsquo;s own &mdash; press <span class="ui">Load the latest order</span> to start from where things are now.</p>
+<p class="ts-msg">Not saved. Confluence is responding too slowly, so the save stopped. <em>n</em> pages moved before it stopped. Save again to finish the rest. &nbsp;/&nbsp; Not saved. Confluence is too busy right now, so the save stopped. Save again in a few minutes to finish.</p>
+<p class="ts-cause">Three stretches of the save in a row got nowhere, even after waiting and retrying, or Confluence kept asking the app to slow down for about five minutes in all. Pages already moved stay moved, and the changes still to do stay in the Save bar.</p>
+<p class="ts-fix">Wait a few minutes, then press <span class="ui">Save</span> again to finish: only what is still out of place is planned. If a <span class="ui">&hellip; has changed in Confluence since you opened it</span> banner appears, press <span class="ui">Load the latest order</span> to start from where things are now.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Not saved. Confluence is busy. Wait a minute and try again. &nbsp;/&nbsp; Not saved. You don&rsquo;t have permission to do that here. &nbsp;/&nbsp; Not saved. That page no longer exists, or you can no longer see it.</p>
@@ -468,22 +463,71 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">Leave without saving? Your unsaved changes will be lost.</p>
-<p class="ts-cause">You pressed <span class="ui">Close</span> in the <span class="ui">&bull;&bull;&bull;</span> dialog, or <span class="ui">Choose another space</span> on the Apps page, with changes not yet saved.</p>
+<p class="ts-cause">You pressed <span class="ui">Close</span> in the <span class="ui">&bull;&bull;&bull;</span> dialog, or chose another space in the <span class="ui">Space</span> box on the Apps page, with changes not yet saved.</p>
 <p class="ts-fix"><span class="ui">Stay</span> keeps them on screen so you can save; <span class="ui">Leave without saving</span> drops them. Nothing has reached Confluence either way.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">I need to undo a save</p>
-<p class="ts-cause">There is no undo, as in Confluence itself. That is why every change is listed in <span class="ui">Unsaved changes</span> first: each move with its pages, and each reordered page with its old and new position.</p>
+<p class="ts-cause">There is no undo, as in Confluence itself. That is why the Save bar says what a save will do first: <span class="ui">Show</span> lists each move with its pages, and each reordered page with its old and new position. It says <span class="ui">Can&rsquo;t be undone</span> when a save can&rsquo;t be taken back.</p>
 <p class="ts-fix">Sort or drag the pages back, or move them back with <span class="ui">Move to&hellip;</span>, and save. A page renamed on its way to another space keeps its new title until you rename it in Confluence.</p>
+</div>
+</section>
+<section id="keep-sorted-help" style="scroll-margin-top:100px;">
+<h2>Keep sorted</h2>
+<p>Keep sorted moves pages in the background, as the app, so its messages show on the list itself and on the <span class="ui">Keep sorted</span> tab rather than after a save.</p>
+<div class="ts-item">
+<p class="ts-msg">Keep sorted is paused. &nbsp;/&nbsp; These pages keep being rearranged, by hand or by another app, so Page Order stopped sorting them.</p>
+<p class="ts-cause">Something keeps changing the order of this list as fast as Page Order puts it right: another app, an automation, or people dragging pages in Confluence&rsquo;s sidebar. Page Order pauses that list rather than fight over it. On the <span class="ui">Keep sorted</span> tab the list shows <span class="ui">Paused</span> with the reason, and the tab shows how many are paused.</p>
+<p class="ts-fix">Find what keeps rearranging the list and stop it, then press <span class="ui">Turn back on</span> on the list or on the <span class="ui">Keep sorted</span> tab. If people need one page to stay in a particular spot, drop it between two others in Page Order and save, so it is placed by hand.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">Page Order can&rsquo;t move pages in Team Handbook any more, so nothing here is being sorted.</p>
+<p class="ts-cause">Page Order lost the right to move pages in that space, so it can&rsquo;t keep any list there sorted. Setting Keep sorted in such a space gives <span class="ui">Page Order can&rsquo;t move pages in Team Handbook, so it can&rsquo;t keep them sorted. A space admin can give the app access in the space&rsquo;s permissions.</span></p>
+<p class="ts-fix">Ask a space admin to give the app access in the space&rsquo;s permissions, then press <span class="ui">Turn back on</span>.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">One page is out of place. &nbsp;/&nbsp; <em>n</em> pages are out of place.</p>
+<p class="ts-cause">Keep sorted couldn&rsquo;t move one or more pages, and says why: <span class="ui">&ldquo;Budget&rdquo; is restricted, so Page Order can&rsquo;t move it. The other pages stay sorted around it.</span>, or <span class="ui">&ldquo;Budget&rdquo; has more than 1,000 pages beneath it, so Confluence won&rsquo;t move it.</span>, or <span class="ui">Page Order couldn&rsquo;t move one page.</span> The rest of the list stays sorted. The list is not paused.</p>
+<p class="ts-fix">Remove the restriction, or move some of the page&rsquo;s child pages out so it has fewer than 1,000 beneath it, then press <span class="ui">Try again</span>. Otherwise the page stays where it is.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">A page didn&rsquo;t move into place yet</p>
+<p class="ts-cause">Keep sorted is usually quick, within seconds, but it isn&rsquo;t instant. It lets a burst of edits settle first. It also waits while someone saves in the same space, and a busy site or a long list takes longer: <span class="ui">Still sorting Team Handbook. Page Order paces itself within Atlassian&rsquo;s limits and carries on next hour.</span> Some changes also don&rsquo;t move a page. A rename moves a page only under the title orders, not the date orders, and a folder that is renamed sends no event, so Page Order checks kept lists that hold folders again every hour. The list may also be paused, or the page restricted (see above).</p>
+<p class="ts-fix">Wait a minute, then check the line under the list title: <span class="ui">Last sorted 3 minutes ago</span> or <span class="ui">Last checked today 06:00 &middot; all in order</span>. Opening the list in Page Order checks it at once. If it says paused or out of place, use the entries above.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">A list keeps re-arranging, or a page jumps back after I move it</p>
+<p class="ts-cause">The list is kept sorted, so its order belongs to the rule, not to the page you dragged. In Confluence&rsquo;s sidebar, a move inside a kept list is put back into its sorted place. Under a rule set further up for every level below, the list reads <span class="ui">Kept sorted, by a rule set further up</span> and follows that rule until you choose another order for it.</p>
+<p class="ts-fix">To keep a page in one spot, open the list in Page Order, drop the page between two others and save: it shows a pin and stays there (up to 20 pages per list). To change the order, choose another one on the list. To stop it, switch Keep sorted off: pages stay where they are.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">I can&rsquo;t change Keep sorted, or the switch is missing or greyed out</p>
+<p class="ts-cause">Only people who can move pages in the space can change Keep sorted: <span class="ui">Only people who can move pages in this space can change Keep sorted.</span> For others the switch is hidden on a list that is off. It is also unavailable while a change is waiting: <span class="ui">Save or discard your changes first, then change Keep sorted.</span> or <span class="ui">Wait for the current change to finish.</span> Other refusals: <span class="ui">Someone else is changing Keep sorted in Team Handbook right now. Try again in a moment.</span>, <span class="ui">A space can have at most 100 kept sections and sections with pages placed by hand, in all. Turn some off or unpin pages first.</span> and <span class="ui">A section can have at most 20 pages placed by hand. Unpin some first.</span></p>
+<p class="ts-fix">Ask a space admin for <span class="ui">Manage all content</span> in that space, or to make the change. Save or discard unsaved changes on the <span class="ui">Pages</span> tab first. For the limits, turn off lists you don&rsquo;t need on the <span class="ui">Keep sorted</span> tab, or unpin pages.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">I can&rsquo;t find the Keep sorted tab, or Turn off all</p>
+<p class="ts-cause">The <span class="ui">Keep sorted</span> tab shows beside <span class="ui">Pages</span> once something in the space is kept sorted (or the labels setting is on). <span class="ui">Turn off all</span> shows only to people who can move pages, and only when two or more kept lists are listed. Its buttons wait while you have unsaved changes: <span class="ui">Save or discard your changes on the Pages tab first.</span></p>
+<p class="ts-fix">Switch on Keep sorted for a list on the <span class="ui">Pages</span> tab to make the tab appear. To turn everything off, <span class="ui">Turn off all</span> asks first, and the pages stay where they are.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">The Kept sorted label doesn&rsquo;t show in Confluence</p>
+<p class="ts-cause">The note under a page&rsquo;s title is off by default. It appears only after someone who can move pages turns on <span class="ui">Show Kept sorted labels on pages</span> on the <span class="ui">Keep sorted</span> tab, and a large space can take a few minutes: <span class="ui">Labels are being added to kept pages. A large space can take a few minutes.</span> It never shows on a space&rsquo;s home page or on folders. The green icon is not in Confluence&rsquo;s own sidebar at all. It shows only in Page Order&rsquo;s own page tree, because Confluence gives apps no way to add to its tree.</p>
+<p class="ts-fix">Turn on the setting and give it a few minutes, then reload the page. To see which lists are kept sorted right away, open Page Order and look for the green icon in its page tree, or open the <span class="ui">Keep sorted</span> tab.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">Page Order&rsquo;s licence isn&rsquo;t active on this site, so Keep sorted can&rsquo;t be changed.</p>
+<p class="ts-cause">The site&rsquo;s subscription isn&rsquo;t active. While it isn&rsquo;t, Keep sorted does no sorting and can&rsquo;t be changed. Pages stay where they are.</p>
+<p class="ts-fix">Ask a Confluence site admin to subscribe on the <a href="https://marketplace.atlassian.com/apps/1059993353?tab=pricing" target="_blank" rel="noopener">Marketplace Pricing page</a>.</p>
 </div>
 </section>
 <section id="license" style="scroll-margin-top:100px;">
 <h2>License</h2>
 <p>The license is checked when the app opens, from any of its three entry points.</p>
 <div class="ts-item">
-<p class="ts-msg">Page Order needs an active subscription on this site. Ask your Confluence admin to start a trial or subscribe from Manage apps.</p>
-<p class="ts-cause">Atlassian reports this site&rsquo;s license as inactive: a trial ended, or the subscription lapsed. It is not about your own permissions; the app is unavailable to everyone on the site until it is active again. Your pages are untouched, and their order is Confluence&rsquo;s own.</p>
-<p class="ts-fix">Ask a Confluence site admin to start a trial or subscribe. The <a href="https://marketplace.atlassian.com/apps/1059993353" target="_blank" rel="noopener">Atlassian Marketplace listing</a> has the options. Page Order is free for teams of 10 or fewer, but even then it runs only while the site&rsquo;s subscription is active. Then open the app again.</p>
+<p class="ts-msg">This site&rsquo;s Page Order licence isn&rsquo;t active. Page Order is free for teams of 10 or fewer. A Confluence admin can subscribe on the Marketplace Pricing page.</p>
+<p class="ts-cause">Atlassian reports this site&rsquo;s license as inactive: a trial ended, or the subscription lapsed. It is not about your own permissions; the app is unavailable to everyone on the site until it is active again, and Keep sorted stops sorting. Your pages are untouched, and their order is Confluence&rsquo;s own.</p>
+<p class="ts-fix">Ask a Confluence site admin to subscribe on the <a href="https://marketplace.atlassian.com/apps/1059993353?tab=pricing" target="_blank" rel="noopener">Marketplace Pricing page</a>, which the message links to, rather than from <span class="ui">Manage apps</span>. Page Order is free for teams of 10 or fewer, but even then it runs only while the site&rsquo;s subscription is active. Then open the app again.</p>
 </div>
 </section>
 <section id="support" style="scroll-margin-top:100px;">

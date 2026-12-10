@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
   <title>Page Order for Confluence — Specs & security</title>
-  <meta name="description" content="Page Order for Confluence specifications: its seven scopes and why, how it acts as you, and why it stores no data and sends nothing outside Atlassian.">
+  <meta name="description" content="Page Order for Confluence specifications: its nine scopes and why, who acts when, what Keep sorted stores (IDs and settings only), and why nothing leaves Atlassian.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/documentation/pageorder/specs">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/resources/documentation/pageorder/specs">
   <meta property="og:title" content="Page Order for Confluence — Specs & security">
-  <meta property="og:description" content="Page Order for Confluence specifications: its seven scopes and why, how it acts as you, and why it stores no data and sends nothing outside Atlassian.">
+  <meta property="og:description" content="Page Order for Confluence specifications: its nine scopes and why, who acts when, what Keep sorted stores (IDs and settings only), and why nothing leaves Atlassian.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Page Order for Confluence — documentation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Page Order for Confluence — Specs & security">
-  <meta name="twitter:description" content="Page Order for Confluence specifications: its seven scopes and why, how it acts as you, and why it stores no data and sends nothing outside Atlassian.">
+  <meta name="twitter:description" content="Page Order for Confluence specifications: its nine scopes and why, who acts when, what Keep sorted stores (IDs and settings only), and why nothing leaves Atlassian.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -215,7 +215,7 @@
       <h1 style="text-align:center;">Specs &amp; security</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">What Page Order needs, what it can reach, and where your data goes.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v3.3.0 &mdash; Latest</span>
+        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v4.1.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -258,16 +258,16 @@
 <tr><td><strong>Platform</strong></td><td>Atlassian Forge (Cloud only)</td></tr>
 <tr><td><strong>Product</strong></td><td>Confluence Cloud</td></tr>
 <tr><td><strong>Installation</strong></td><td>Atlassian Marketplace</td></tr>
-<tr><td><strong>Where it opens</strong></td><td><span class="ui">Organize Child Pages</span> in any page&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu, <span class="ui">Page Order</span> in each space&rsquo;s sidebar, and <span class="ui">Page Order for Confluence</span> under <span class="ui">Apps</span>. See <a href="/resources/documentation/pageorder/where-to-open">Where to open it</a>.</td></tr>
+<tr><td><strong>Where it opens</strong></td><td><span class="ui">Organize Child Pages</span> in any page&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu, <span class="ui">Page Order for Confluence</span> in each space&rsquo;s sidebar, and <span class="ui">Page Order for Confluence</span> under <span class="ui">Apps</span>. See <a href="/resources/documentation/pageorder/where-to-open">Where to open it</a>.</td></tr>
 <tr><td><strong>Licensing</strong></td><td>Free for teams of 10 or fewer users; paid tiers above, billed through the Atlassian Marketplace. See the <a href="/products/page-order#pricing-heading">pricing calculator</a> for current rates.</td></tr>
-<tr><td><strong>Page moves per save</strong></td><td>Up to 1,000. See <a href="/resources/documentation/pageorder/limits">Limits</a>.</td></tr>
+<tr><td><strong>Page moves per save</strong></td><td>Up to 500. See <a href="/resources/documentation/pageorder/limits">Limits</a>.</td></tr>
 <tr><td><strong>Runs on Atlassian</strong></td><td>Yes. The app runs entirely on Atlassian infrastructure and declares no external domains, so no data leaves your Confluence site.</td></tr>
-<tr><td><strong>Data storage</strong></td><td>None. No Forge storage and no database; one display setting is kept in your browser.</td></tr>
-<tr><td><strong>Authentication</strong></td><td>As the signed-in person, through Forge. No API keys, tokens or other secrets.</td></tr>
+<tr><td><strong>Data storage</strong></td><td>Only Keep sorted stores anything: IDs, sort settings, pins, timestamps and counts, in Atlassian&rsquo;s own Forge storage. No database, no external server. Nothing is kept in your browser.</td></tr>
+<tr><td><strong>Authentication</strong></td><td>Organizer saves run as the signed-in person, through Forge. Keep sorted runs as the app, after checking your permission when you set it up. No impersonation. No API keys, tokens or other secrets.</td></tr>
 <tr><td><strong>Themes</strong></td><td>Light &amp; dark, matched to your Confluence theme</td></tr>
-<tr><td><strong>Personal data</strong></td><td>None stored. While you use it, the app reads page titles, parents, positions and dates, and the spaces you can see, all as you. It doesn&rsquo;t read what is written on a page. No external egress is declared, so nothing reaches a DataPingo server, and there is nothing for the app to delete when it is uninstalled.</td></tr>
-<tr><td><strong>Current Version</strong></td><td>3.3.0</td></tr>
-<tr><td><strong>Last Updated</strong></td><td>October 2026</td></tr>
+<tr><td><strong>Personal data</strong></td><td>None stored. Keep sorted never stores page titles, names, account IDs, emails or page content. While you use the organizer, the app reads page titles, parents, positions and dates, and the spaces you can see, as you. It doesn&rsquo;t read what is written on a page. No external egress is declared, so nothing reaches a DataPingo server.</td></tr>
+<tr><td><strong>Current Version</strong></td><td>4.1.0</td></tr>
+<tr><td><strong>Last Updated</strong></td><td>December 2026</td></tr>
 </tbody>
 </table>
 <h3 id="system-requirements" style="scroll-margin-top:100px;">System requirements</h3>
@@ -278,7 +278,7 @@
 <li>To change an order: Space admin, or <span class="ui">Manage all content</span>, in that space &mdash; the same permission Confluence&rsquo;s own Move needs</li>
 </ul>
 <h3 id="permissions" style="scroll-margin-top:100px;">Permissions required</h3>
-<p>Seven scopes, and no others:</p>
+<p>Nine scopes, and no others:</p>
 <ul>
 <li><code>write:confluence-content</code> &mdash; move pages. The app uses Confluence&rsquo;s v1 move call, which needs this scope; the granular <code>write:page:confluence</code> is still in beta for that call.</li>
 <li><code>write:page:confluence</code> &mdash; rename a page whose title is already used in the space it is moving to, when you choose <span class="ui">Rename and move</span>.</li>
@@ -287,9 +287,12 @@
 <li><code>read:folder:confluence</code> &mdash; the same for folders, which sit in the page tree alongside pages.</li>
 <li><code>read:space:confluence</code> &mdash; list the spaces you can see, find each space&rsquo;s home page (its top level), and check whether you can move pages in a space (Space admin or <span class="ui">Manage all content</span>).</li>
 <li><code>search:confluence</code> &mdash; find a page by title in <span class="ui">Move to&hellip;</span>, count what is beneath a page (Confluence won&rsquo;t move one with more than 1,000 items beneath it), and fill in <span class="ui">Last updated</span> in the space list.</li>
+<li><code>storage:app</code> &mdash; Keep sorted&rsquo;s settings, in Atlassian&rsquo;s own Forge storage: IDs, sort settings, pins, timestamps and counts, never titles or names. New in 4.0.0.</li>
+<li><code>read:confluence-content.summary</code> &mdash; hear when a page or folder is created, renamed, moved or otherwise changed, so Keep sorted knows when a kept list needs sorting. New in 4.0.0.</li>
 </ul>
+<p>An existing install has to accept these two when it updates to 4.0.0 or later. A site administrator does that from <strong>Apps &rarr; Manage apps</strong>; the <a href="/resources/documentation/pageorder/admin#accept-update">Admin guide</a> has the steps.</p>
 <div class="doc-tip">
-<p><strong>No admin rights, no storage, no impersonation.</strong> The app acts as you and can only see and move what you could by hand. It requests no space or site administration permissions, no storage scope, and no way to act for anyone who isn&rsquo;t at the screen.</p>
+<p><strong>No admin rights, no impersonation, no external storage.</strong> Organizer saves run as you and can only see and move what you could by hand. Keep sorted runs as the app, and only for lists someone with permission to move pages there has turned on. The app requests no space or site administration permissions, and no way to act as a named person. Its one storage scope is Atlassian&rsquo;s own Forge storage.</p>
 </div>
 <div class="doc-warning">
 <p><strong>Cloud only:</strong> Page Order is built on Atlassian Forge and runs exclusively on Confluence Cloud. Confluence Server and Data Center are not supported.</p>
@@ -300,15 +303,15 @@
 <ul>
 <li><strong>Data Privacy:</strong> <a href="/privacy">DataPingo Privacy Policy</a></li>
 <li><strong>Security:</strong> <a href="/security">DataPingo Security Policy</a></li>
-<li><strong>Data Storage:</strong> None. The app has no Forge storage, no database, no triggers and no scheduled or background jobs. Unsaved changes exist only in your open tab, and the order itself lives in Confluence&rsquo;s page tree.</li>
-<li><strong>Browser setting:</strong> Whether the page tree is shown is kept in your browser&rsquo;s local storage. It never leaves that browser, and if the browser blocks it the tree is simply shown each time.</li>
-<li><strong>Authentication:</strong> Every call to Confluence is made as you &mdash; through <code>requestConfluence</code> in your browser, and <code>api.asUser()</code> on Forge while a save runs. The app never acts as itself, uses no impersonation, and holds no secrets, API keys or personal access tokens.</li>
-<li><strong>Saving:</strong> A save runs only while your tab is open, in short stretches your tab starts, so nothing acts for you once you have gone. See <a href="/resources/documentation/pageorder/technical">App technical information</a>.</li>
-<li><strong>Egress:</strong> None. No external domains are declared, nothing is sent outside Atlassian, and the app has no web triggers or API of its own for anything outside Confluence to call.</li>
-<li><strong>Logs:</strong> The app writes no logs of its own. If its screen ever fails, the error is shown to you and written to your own browser&rsquo;s console.</li>
+<li><strong>Data Storage:</strong> Keep sorted stores IDs and settings in Atlassian&rsquo;s own Forge storage: page, folder and space IDs, sort settings, pins, timestamps and counts. It never stores page titles, names, account IDs, emails or page content, and the code refuses to write anything that isn&rsquo;t an ID, a time, a number or a fixed code. Unsaved changes in the organizer exist only in your open tab, and the order itself lives in Confluence&rsquo;s page tree.</li>
+<li><strong>Browser setting:</strong> None. The organizer does not use your browser&rsquo;s local storage, and your unsaved changes exist only in the open tab.</li>
+<li><strong>Authentication:</strong> Organizer saves are made as you &mdash; through <code>requestConfluence</code> in your browser, and <code>api.asUser()</code> on Forge while a save runs. Keep sorted runs in the background as the app (<code>api.asApp()</code>), and your permission is checked as you when you set it up or change it. There is no impersonation, and the app holds no secrets, API keys or personal access tokens.</li>
+<li><strong>Saving:</strong> An organizer save runs only while your tab is open, in short stretches your tab starts. Keep sorted works in the background without a tab. See <a href="/resources/documentation/pageorder/technical">App technical information</a>.</li>
+<li><strong>Egress:</strong> None. No external domains are declared, nothing is sent outside Atlassian, and the app has no web triggers or API of its own for anything outside Confluence to call. Everything it stores stays in Atlassian&rsquo;s Forge storage.</li>
+<li><strong>Logs and counts:</strong> Keep sorted writes short log lines made of a code, IDs and counts, never titles, names or Confluence&rsquo;s own error text. It also adds up a few usage counts (for example, how many sections are kept sorted), as numbers only. If the organizer&rsquo;s screen ever fails, the error is shown to you and written to your own browser&rsquo;s console.</li>
 <li><strong>Customer information:</strong> We receive customer details only through the Atlassian Marketplace. We do not sell, distribute or share that information.</li>
 <li><strong>Reporting a security issue:</strong> <a href="mailto:security@datapingo.com">security@datapingo.com</a></li>
-<li><strong>Uninstalling:</strong> Nothing to clean up. Pages stay exactly where you put them, because the order belongs to Confluence&rsquo;s page tree, not to the app.</li>
+<li><strong>Uninstalling:</strong> Pages stay exactly where they are, because the order belongs to Confluence&rsquo;s page tree, not to the app. Atlassian keeps the app&rsquo;s Forge storage for 28 days after an uninstall and then deletes it. If <span class="ui">Show Kept sorted labels on pages</span> was on, the labels are page properties in Confluence, and an uninstall does not remove them.</li>
 </ul>
 </section>
       <nav class="doc-prevnext" data-doc-prevnext></nav>

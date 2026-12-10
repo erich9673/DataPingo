@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
   <title>Page Order for Confluence — Select and drag pages</title>
-  <meta name="description" content="Select pages in Page Order for Confluence and drag them as a group: drop between pages to reorder, or on a page or the page tree to move them inside.">
+  <meta name="description" content="Select pages in Page Order for Confluence and drag them as a group: drop between pages to reorder or hold a page in a spot, or on a page or the page tree to move them inside.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/documentation/pageorder/guide/select-and-drag">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/resources/documentation/pageorder/guide/select-and-drag">
   <meta property="og:title" content="Page Order for Confluence — Select and drag pages">
-  <meta property="og:description" content="Select pages in Page Order for Confluence and drag them as a group: drop between pages to reorder, or on a page or the page tree to move them inside.">
+  <meta property="og:description" content="Select pages in Page Order for Confluence and drag them as a group: drop between pages to reorder or hold a page in a spot, or on a page or the page tree to move them inside.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Page Order for Confluence — documentation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Page Order for Confluence — Select and drag pages">
-  <meta name="twitter:description" content="Select pages in Page Order for Confluence and drag them as a group: drop between pages to reorder, or on a page or the page tree to move them inside.">
+  <meta name="twitter:description" content="Select pages in Page Order for Confluence and drag them as a group: drop between pages to reorder or hold a page in a spot, or on a page or the page tree to move them inside.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -215,7 +215,7 @@
       <h1 style="text-align:center;">Select and drag pages</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Tick the pages, then drag them together: between pages, or into one.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v3.3.0 &mdash; Latest</span>
+        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v4.1.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -252,7 +252,7 @@
           <img src="/assets/img/Page%20Order%20Assets/Drag%20-%20Light%20(2000%20x%201088%20px).webp" alt="The organizer on the Policies page of Team Handbook, with 5 selected in the list&rsquo;s header beside Sort 5 selected, Move to&hellip; and &times;. Five ticked pages are being dragged: the other four have folded into the Holidays row, a card reading Holidays +4 more follows the pointer, and a line along the top of Expenses shows they will land between Equipment and Expenses. In the page tree on the left, Policies is dimmed because the pages are already there." width="2000" height="1088" loading="lazy" decoding="async">
           <figcaption>Five ticked pages, dragged as one.</figcaption>
         </figure>
-      <p><strong>Tick the pages first, then drag them as one.</strong> Where you press decides what a drag does: on a page that isn&rsquo;t ticked, dragging <em>selects</em>; on a ticked page, dragging <em>moves</em> every ticked page together. Drop them between two pages to reorder the list, or on the middle of a page to move them inside it. Nothing changes in Confluence until you press <span class="ui">Save changes</span>: every drop waits in <a href="/resources/documentation/pageorder/guide/review-and-save">Unsaved changes</a> first.</p>
+      <p><strong>Tick the pages first, then drag them as one.</strong> Where you press decides what a drag does: on a page that isn&rsquo;t ticked, dragging <em>selects</em>; on a ticked page, dragging <em>moves</em> every ticked page together. Drop them between two pages to reorder the list, or on the middle of a page to move them inside it. Nothing changes in Confluence until you press <span class="ui">Save</span>: every drop waits in the Save bar first (see <a href="/resources/documentation/pageorder/guide/review-and-save">Review and save</a>).</p>
 
       <section id="select" style="scroll-margin-top:100px;">
         <h2>Select pages</h2>
@@ -265,13 +265,13 @@
         </ul>
         <p>The header then counts what you have ticked, <span class="ui">5 selected</span> in place of <span class="ui">12 pages</span>, and the buttons beside it change:</p>
         <ul>
-          <li><span class="ui">Sort all</span> becomes <span class="ui">Sort 5 selected</span>, which sorts only those pages, in the places they already hold (see <a href="/resources/documentation/pageorder/guide/sort">Sort pages</a>). With just one page ticked, the button reads <span class="ui">Sort all</span> and is switched off.</li>
+          <li><span class="ui">Sort all</span> becomes <span class="ui">Sort 5 selected</span>, which sorts only those pages, in the places they already hold (see <a href="/resources/documentation/pageorder/guide/sort">Sort pages</a>). With just one page ticked, the button still reads <span class="ui">Sort all</span> and sorts the whole list. In a list that is kept sorted it is switched off, because the order is the rule&rsquo;s.</li>
           <li><span class="ui">Move to&hellip;</span> appears, to send the ticked pages under another parent, in this space or another (see <a href="/resources/documentation/pageorder/guide/move-to">Move to another parent or space</a>).</li>
           <li><span class="ui">&times;</span> clears the selection.</li>
         </ul>
         <p>Ticks belong to the list on screen: open another parent and nothing is ticked there. Your unsaved changes, on the other hand, come with you.</p>
         <div class="doc-tip">
-          <p><strong>Can&rsquo;t tick anything?</strong> If the list sits under <span class="ui">You can see this order but not change it. Moving pages needs Space admin or Manage all content in Team Handbook.</span>, you can browse but not tick, drag or sort: see <a href="/resources/documentation/pageorder/guide/open-and-navigate#view-only">If you can only look</a>. Ticking also pauses while a list loads, while the app checks or saves pages, and while it waits for your answer about <a href="/resources/documentation/pageorder/guide/move-to#title-clashes">a title already used</a> in another space.</p>
+          <p><strong>Can&rsquo;t tick anything?</strong> If the list sits under <span class="ui">You can see this order but not change it. Moving pages needs Space admin or Manage all content in Team Handbook.</span>, you can browse but not tick, drag or sort: see <a href="/resources/documentation/pageorder/guide/open-and-navigate#view-only">If you can only look</a>. Ticking also pauses while a list loads, while the app checks or saves pages, while it waits for your answer about <a href="/resources/documentation/pageorder/guide/move-to#title-clashes">a title already used</a> in another space, and while it asks you to confirm a change to Keep sorted.</p>
         </div>
       </section>
 
@@ -283,7 +283,7 @@
         <ul>
           <li><strong>The list holds still.</strong> Rows don&rsquo;t slide aside to make room, and the other ticked pages fold into the row you grabbed until you let go.</li>
           <li><strong>A card follows the pointer</strong> with the title of the page you grabbed, plus <span class="ui">+4 more</span> when you are carrying others. Over the middle of a page it adds <span class="ui">Move into &ldquo;Benefits&rdquo;</span>.</li>
-          <li><strong>A line or a highlight</strong> shows where the pages will land; the rules are in the next section.</li>
+          <li><strong>A line or a highlight</strong> shows where the pages will land; the rules are in the next section. In a list that is kept sorted, a line between two pages adds <span class="ui">Stays where you drop it</span> to the card.</li>
         </ul>
         <p>The pages land in the order they had in the list, whichever one you grabbed. After a reorder they stay ticked, so you can drag them again or sort just them. Press <kbd>Esc</kbd> before you let go to cancel the drag.</p>
       </section>
@@ -305,10 +305,14 @@
         </ul>
 
         <h3 id="after-a-reorder" style="scroll-margin-top:100px;">After a reorder</h3>
-        <p>Each page whose place changed shows how far it moves: <span class="ui">&#9650;3</span> for three places up, <span class="ui">&#9660;2</span> for two down. Unsaved changes lists it as <span class="ui"><em>n</em> pages change place under</span> <strong>Policies</strong>. Confluence moves pages one at a time, so the app plans the fewest moves that reach your order; <a href="/resources/documentation/pageorder/guide/sort#counting">How moves are counted</a> explains why the marks and the count rarely agree.</p>
+        <p>Each page whose place changed shows how far it moves: <span class="ui">&#9650;3</span> for three places up, <span class="ui">&#9660;2</span> for two down. The Save bar says <span class="ui"><em>n</em> pages change place under</span> <strong>Policies</strong>. Confluence moves pages one at a time, so the app plans the fewest moves that reach your order; <a href="/resources/documentation/pageorder/guide/sort#counting">How moves are counted</a> explains why the marks and the count rarely agree.</p>
 
         <h3 id="after-a-drop-inside" style="scroll-margin-top:100px;">After a drop inside a page</h3>
-        <p>The app first checks the pages for anything Confluence would refuse (the panel reads <span class="ui">Checking the pages&hellip;</span>; see <a href="#what-cant-go-where">What can&rsquo;t go where</a>). Then the pages leave this list, the move is listed in Unsaved changes, and the panel reminds you: <span class="ui">Open Benefits to put them exactly where you want.</span> Open that page and they are at the bottom of its list, marked <span class="ui">Moving in</span>, ready to drag into place before you save. Their child pages go with them.</p>
+        <p>The app first checks the pages for anything Confluence would refuse (the bar reads <span class="ui">Checking the pages&hellip;</span>; see <a href="#what-cant-go-where">What can&rsquo;t go where</a>). Then the pages leave this list and the move is listed in the Save bar. Open the page you dropped them on and they are at the bottom of its list, marked <span class="ui">Moving in</span>, ready to drag into place before you save. Their child pages go with them.</p>
+
+        <h3 id="kept-lists" style="scroll-margin-top:100px;">In a list that is kept sorted</h3>
+        <p>When a list is kept sorted, its order is the rule&rsquo;s, so <span class="ui">Sort all</span> is switched off. You can still drag a page <em>between two others</em>, and it stays in that spot while everything else stays sorted around it. The row then carries a badge such as <span class="ui">Stays 2nd</span>, <span class="ui">Always first</span> or <span class="ui">Always last</span>, and the Save bar lists the page as placed by hand. Click the badge to unpin the page, so the rule places it again. A list can hold up to 20 pages placed by hand. Dropping a page where the rule would put it anyway changes nothing.</p>
+        <p>Pages you drop <em>inside</em> a kept list land in their sorted place, not where you dropped them; the Save bar says so. <a href="/resources/documentation/pageorder/guide/keep-sorted">Keep sorted</a> has the whole story.</p>
       </section>
 
       <section id="page-tree" style="scroll-margin-top:100px;">
@@ -321,7 +325,7 @@
           <li><strong>Empty space in the tree does nothing.</strong> Letting go there never reorders the list behind it.</li>
           <li><strong>Waiting moves are counted.</strong> An item with pages staged to move into it shows <span class="ui">+<em>n</em></span>.</li>
         </ul>
-        <p>The tree shows only this space; to send pages to another one, use <a href="/resources/documentation/pageorder/guide/move-to">Move to&hellip;</a>. No tree? <span class="ui">Show page tree</span>, at the top right, brings it back.</p>
+        <p>The tree shows only this space; to send pages to another one, use <a href="/resources/documentation/pageorder/guide/move-to">Move to&hellip;</a>. Unsaved moves show in the tree too: the pages going in appear as faint rows where they will land, and the pages leaving are struck through. A green icon marks lists that are kept sorted.</p>
       </section>
 
       <section id="long-lists" style="scroll-margin-top:100px;">
@@ -338,21 +342,21 @@
           <li>Use the arrow keys to move it up or down the list.</li>
           <li>Press <kbd>Space</kbd> to drop it, or <kbd>Esc</kbd> to cancel.</li>
         </ol>
-        <p>A keyboard drag only reorders the list. To put pages inside another page from the keyboard, tick them (<kbd>Space</kbd> on a checkbox) and use <span class="ui">Move to&hellip;</span>. Screen readers hear each step: <span class="ui">Picked up 5 pages.</span>, then <span class="ui">Dropped. Save changes to apply.</span> or <span class="ui">Move cancelled.</span></p>
+        <p>A keyboard drag only reorders the list. To put pages inside another page from the keyboard, tick them (<kbd>Space</kbd> on a checkbox) and use <span class="ui">Move to&hellip;</span>. Screen readers hear each step: <span class="ui">Picked up 5 pages.</span>, then <span class="ui">Dropped. Save to apply.</span> or <span class="ui">Move cancelled.</span></p>
       </section>
 
       <section id="what-cant-go-where" style="scroll-margin-top:100px;">
         <h2>What can&rsquo;t go where</h2>
 
         <h3 id="into-itself" style="scroll-margin-top:100px;">A page can&rsquo;t go inside itself</h3>
-        <p>The pages you are carrying are never drop targets, in the list or in the tree. Their own child pages can still be open further down the tree, though, so the app checks every move before listing it. Drop a group on a page that sits beneath one of them, and the rest still move while the move notes <span class="ui">1 left out (can&rsquo;t go inside itself)</span>; open it to read <span class="ui">&ldquo;<em>Page</em>&rdquo; wasn&rsquo;t moved: &ldquo;<em>Destination</em>&rdquo; is one of its own child pages, and a page can&rsquo;t go inside itself.</span> If no page could go, nothing is listed and the panel says <span class="ui">&ldquo;<em>Destination</em>&rdquo; is inside &ldquo;<em>Page</em>&rdquo;, and a page can&rsquo;t go inside one of its own child pages.</span></p>
+        <p>The pages you are carrying are never drop targets, in the list or in the tree. Their own child pages can still be open further down the tree, though, so the app checks every move before listing it. Drop a group on a page that sits beneath one of them, and the rest still move while the move notes <span class="ui">1 left out (can&rsquo;t go inside itself)</span>; choose <span class="ui">Show</span> to read <span class="ui">&ldquo;<em>Page</em>&rdquo; wasn&rsquo;t moved: &ldquo;<em>Destination</em>&rdquo; is one of its own child pages, and a page can&rsquo;t go inside itself.</span> If no page could go, nothing is listed and the bar says <span class="ui">&ldquo;<em>Destination</em>&rdquo; is inside &ldquo;<em>Page</em>&rdquo;, and a page can&rsquo;t go inside one of its own child pages.</span></p>
 
         <h3 id="too-big" style="scroll-margin-top:100px;">Pages with more than 1,000 pages beneath them</h3>
         <p>Confluence can&rsquo;t move a page with more than 1,000 pages beneath it &mdash; counting every level down, and whiteboards, databases and other content too &mdash; not even with its own Move, so the app can&rsquo;t either. Shortly after a list opens, the app counts what sits beneath each page and marks any such page with a lock and <span class="ui">Too big to move out</span>. Point at the badge for the full explanation.</p>
         <ul>
           <li><strong>You can still drag it up or down in its list.</strong> The page itself stays put; the app reaches your order by moving the pages around it.</li>
           <li><strong>It can&rsquo;t go inside another page</strong>, onto the page tree, or anywhere with Move to&hellip;. Drag only such pages and the card reads <span class="ui">Too big to move inside a page: reorder only</span>, with no middle to drop on. Carry one along with other pages and drop them inside a page, and the others go while the move notes <span class="ui">1 left out (too big to move)</span>.</li>
-          <li><strong>Two of them can&rsquo;t swap places.</strong> If a reorder or a sort would need that, they keep their current order, everything else is arranged around them, and the panel says so: <span class="ui">&ldquo;Projects&rdquo; and &ldquo;Teams&rdquo; can&rsquo;t swap places: each has more than 1,000 pages beneath it, and Confluence can&rsquo;t move a page like that, not even with its own Move. They keep their current order and everything else is arranged around them.</span></li>
+          <li><strong>Two of them can&rsquo;t swap places.</strong> If a reorder or a sort would need that, they keep their current order, everything else is arranged around them, and the bar says so: <span class="ui">&ldquo;Projects&rdquo; and &ldquo;Teams&rdquo; can&rsquo;t swap places: each has more than 1,000 pages beneath it, and Confluence can&rsquo;t move a page like that, not even with its own Move. They keep their current order and everything else is arranged around them.</span></li>
         </ul>
         <p>Every ceiling in one place: <a href="/resources/documentation/pageorder/limits">Limits</a>.</p>
       </section>

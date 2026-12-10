@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
   <title>Page Order for Confluence — Limits</title>
-  <meta name="description" content="Page Order for Confluence limits: 1,000 page moves per save, Confluence&#x27;s 1,000-items-beneath rule, unique titles, and how rate limits are handled.">
+  <meta name="description" content="Page Order for Confluence limits: 500 page moves per save, Confluence&#x27;s 1,000-items-beneath rule, unique titles, the Keep sorted limits, and how rate limits are handled.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/documentation/pageorder/limits">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/resources/documentation/pageorder/limits">
   <meta property="og:title" content="Page Order for Confluence — Limits">
-  <meta property="og:description" content="Page Order for Confluence limits: 1,000 page moves per save, Confluence&#x27;s 1,000-items-beneath rule, unique titles, and how rate limits are handled.">
+  <meta property="og:description" content="Page Order for Confluence limits: 500 page moves per save, Confluence&#x27;s 1,000-items-beneath rule, unique titles, the Keep sorted limits, and how rate limits are handled.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Page Order for Confluence — documentation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Page Order for Confluence — Limits">
-  <meta name="twitter:description" content="Page Order for Confluence limits: 1,000 page moves per save, Confluence&#x27;s 1,000-items-beneath rule, unique titles, and how rate limits are handled.">
+  <meta name="twitter:description" content="Page Order for Confluence limits: 500 page moves per save, Confluence&#x27;s 1,000-items-beneath rule, unique titles, the Keep sorted limits, and how rate limits are handled.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -215,7 +215,7 @@
       <h1 style="text-align:center;">Limits</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">The hard numbers, whose they are, and what happens at each.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v3.3.0 &mdash; Latest</span>
+        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v4.1.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -250,35 +250,56 @@
     <div class="doc-content">
 <section id="limits" style="scroll-margin-top:100px;">
 <h2><svg style="display:inline;vertical-align:-3px;margin-right:8px;color:#93B4FF" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>Limits</h2>
-<p>A few numbers are the app&rsquo;s own, chosen so a save stays short enough to sit through with the tab open. The rest belong to Confluence: the app works within them and, where it can, tells you before you save that a change would run into one.</p>
+<p>A few numbers are the app&rsquo;s own, chosen so a save stays short enough to sit through with the tab open, and so Keep sorted stays small and calm. The rest belong to Confluence: the app works within them and, where it can, tells you before you save that a change would run into one.</p>
 <table class="spec-table" style="margin-top:20px;">
 <thead>
 <tr><th>Limit</th><th>Value</th><th>Counted how</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Page moves per save</strong></td><td>1,000</td><td>One per page that changes place. A page moving to a new parent counts once, because its child pages go with it. A sort or drag counts only the pages that actually have to move.</td></tr>
+<tr><td><strong>Page moves per save</strong></td><td>500</td><td>One per page that changes place. A page moving to a new parent counts once, because its child pages go with it. A sort or drag counts only the pages that actually have to move.</td></tr>
 <tr><td><strong>Parents changed per save</strong></td><td>100</td><td>One per parent you rearranged, one per destination (pages put <span class="ui">First</span> and pages put <span class="ui">Last</span> count separately), and one per <span class="ui">Include every level below</span> sort.</td></tr>
-<tr><td><strong>Every level below</strong></td><td>500 parents per sort</td><td>Pages and folders that have child pages. Not counted against the 1,000 moves.</td></tr>
+<tr><td><strong>Every level below</strong></td><td>500 parents per sort</td><td>Pages and folders that have child pages. Not counted against the 500 moves.</td></tr>
 <tr><td><strong>Items beneath a page you move</strong></td><td>1,000</td><td>Confluence&rsquo;s limit, not the app&rsquo;s. Every level counts, and so do whiteboards, databases and other content.</td></tr>
 <tr><td><strong>Page titles</strong></td><td>Unique in each space; up to 255 characters</td><td>Confluence&rsquo;s rules. Capitals don&rsquo;t make two titles different.</td></tr>
+<tr><td><strong>Pages placed by hand</strong></td><td>20 per list</td><td>Pages you drag between two others in a kept list stay in that spot. A list can hold up to 20 of them.</td></tr>
+<tr><td><strong>Kept lists per space</strong></td><td>100</td><td>Counts kept sections and sections with pages placed by hand, together. Turn some off, or unpin pages, to make room.</td></tr>
+<tr><td><strong>Keep sorted waits before sorting</strong></td><td>About 15 seconds</td><td>A burst of edits becomes one sort. A small sort, up to 20 moves, is done at once. It is &ldquo;usually within seconds&rdquo;, not instant.</td></tr>
+<tr><td><strong>Pause when a list is rearranged again and again</strong></td><td>6 re-sorts in an hour</td><td>Only re-sorts caused by pages being reordered count. Past that, Keep sorted pauses the list instead of fighting.</td></tr>
 <tr><td><strong>Permission to move pages</strong></td><td>Space admin, or Manage all content</td><td>Confluence&rsquo;s rule for its own Move, applied to you. Without it, the list is read-only.</td></tr>
 <tr><td><strong>Pages and spaces listed</strong></td><td>No cap</td><td>Every list is read to the end, 250 at a time: a parent&rsquo;s child pages, the page tree, the spaces.</td></tr>
 <tr><td><strong>Move to&hellip; search results</strong></td><td>50 at a time</td><td><span class="ui">Show more</span> adds the next 50.</td></tr>
 <tr><td><strong>Pages under one parent, for a new order</strong></td><td>50,000</td><td>A safety stop far above any real parent. A new order for a parent with more child pages than that isn&rsquo;t applied, and the save stops: &ldquo;That parent has too many pages to sort at once.&rdquo;</td></tr>
-<tr><td><strong>Undo</strong></td><td>None</td><td>As in Confluence. Every change is listed in <span class="ui">Unsaved changes</span> before you save.</td></tr>
+<tr><td><strong>Undo</strong></td><td>None</td><td>As in Confluence. Every change is listed in the Save bar before you save.</td></tr>
 </tbody>
 </table>
-<h3 id="moves-per-save" style="scroll-margin-top:100px;">1,000 page moves per save</h3>
+<h3 id="moves-per-save" style="scroll-margin-top:100px;">500 page moves per save</h3>
 <p>The limit treats the two kinds of change differently:</p>
 <ul>
-<li><strong>Rearranging past 1,000 doesn&rsquo;t block the save.</strong> The <span class="ui">Unsaved changes</span> summary says so before you start: &ldquo;<em>n</em> page moves. This save makes the first 1,000; sort again afterwards to finish. Saving can&rsquo;t be undone.&rdquo; Pages moving to a new parent are always saved in full; the parents you rearranged share what is left, and the one that crosses the line gets part of its new order. Afterwards the panel reads &ldquo;That was the first 1,000 moves: about <em>n</em> more are still to do. Sort again and save to finish.&rdquo; Sorting again plans only what is still out of place.</li>
-<li><strong>Moving more than 1,000 pages to new parents does block it.</strong> The panel says &ldquo;That&rsquo;s <em>n</em> pages moving to new parents. One save can move up to 1,000: cancel some with &times; and move them in a second save.&rdquo;, and <span class="ui">Save changes</span> stays unavailable until you do.</li>
+<li><strong>Rearranging past 500 doesn&rsquo;t block the save.</strong> The Save bar says so before you press <span class="ui">Save</span>: &ldquo;This save makes the first 500 of <em>n</em> page moves. Sort again afterwards to finish.&rdquo; Pages moving to a new parent are always saved in full; the parents you rearranged share what is left, and the one that crosses the line gets part of its new order. Afterwards the bar reads &ldquo;That was the first 500 moves: about <em>n</em> more are still to do. Sort again and save to finish.&rdquo; Sorting again plans only what is still out of place.</li>
+<li><strong>Moving more than 500 pages to new parents does block it.</strong> The Save bar says &ldquo;That&rsquo;s <em>n</em> pages moving to new parents. One save can move up to 500: choose Show, cancel some with &times; and move them in a second save.&rdquo; With only one change in the bar it says &ldquo;choose Discard, then move them in two saves&rdquo; instead. <span class="ui">Save</span> stays unavailable until you do.</li>
 </ul>
-<p>Why 1,000: a save runs only while your tab is open, and in our testing a move took about half a second, so 1,000 moves take roughly 7&frac12; minutes. With no undo, the same number bounds what a mistaken save can change. And every site using the app shares one hourly request budget from Atlassian; a 1,000-move save uses about 6% of it.</p>
+<p>Why 500: a save runs only while your tab is open, and in our testing 500 moves took about 3&frac12; minutes. With no undo, the same number bounds what a mistaken save can change. And every site using the app shares one hourly request budget from Atlassian, which Keep sorted also draws on; a 500-move save uses about 3% of it.</p>
 <h3 id="parents-per-save" style="scroll-margin-top:100px;">100 parents per save</h3>
-<p>A save is planned as steps: one per destination, one per rearranged parent, and one per every-level-below sort. With more than 100, nothing starts, and the panel says &ldquo;This save changes <em>n</em> parents; one save can change up to 100. Save some of the changes first, then the rest.&rdquo; Cancel some moves with &times; in <span class="ui">Unsaved changes</span>, or <span class="ui">Discard</span> and work through the parents over two saves.</p>
+<p>A save is planned as steps: one per destination, one per rearranged parent, one per kept list that pages land in or that holds pages you placed, and one per every-level-below sort. With more than 100, nothing starts, and the bar says &ldquo;This save changes <em>n</em> parents; one save can change up to 100. Save some of the changes first, then the rest.&rdquo; Choose <span class="ui">Show</span> in the Save bar and cancel some changes with &times;, or <span class="ui">Discard</span> and work through the parents over two saves.</p>
 <h3 id="every-level-below" style="scroll-margin-top:100px;">Every level below: 500 parents per sort</h3>
-<p><span class="ui">Include every level below</span> sorts each parent beneath the one you sorted the same way, working down a level at a time. How many pages that moves is only known while it runs, so it isn&rsquo;t counted against the 1,000. Each such sort stops after 500 parents instead, and says where to pick up: &ldquo;Stopped after 500 parents; open a page further down and sort from there for the rest.&rdquo;</p>
+<p><span class="ui">Include every level below</span> sorts each parent beneath the one you sorted the same way, working down a level at a time. How many pages that moves is only known while it runs, so it isn&rsquo;t counted against the 500. Each such sort stops after 500 parents instead, and says where to pick up: &ldquo;Stopped after 500 parents; open a page further down and sort from there for the rest.&rdquo;</p>
+</section>
+<section id="keep-sorted-limits" style="scroll-margin-top:100px;">
+<h2><svg style="display:inline;vertical-align:-3px;margin-right:8px;color:#93B4FF" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>Keep sorted limits</h2>
+<p>Keep sorted works in the background, so its limits are about how much it takes on and when it steps back. Confluence&rsquo;s 1,000-items-beneath rule, below, applies to it as well.</p>
+<h3 id="keep-sorted-timing" style="scroll-margin-top:100px;">How fast it is</h3>
+<p>Keep sorted waits about 15 seconds after a change so that a burst of edits, or the echoes of its own moves, becomes one sort. When the sort is small, up to 20 moves, it is done straight away instead. Larger sorts go to a queue. A page usually lands in place within seconds, and it can take longer on a busy site. Nothing about it is instant.</p>
+<h3 id="keep-sorted-room" style="scroll-margin-top:100px;">How much it can hold</h3>
+<ul>
+<li><strong>Up to 20 pages placed by hand in one list.</strong> Past that, Page Order says &ldquo;A section can have at most 20 pages placed by hand. Unpin some first.&rdquo;</li>
+<li><strong>Up to 100 kept lists in a space</strong>, counting sections with pages placed by hand. Past that, it says &ldquo;A space can have at most 100 kept sections and sections with pages placed by hand, in all. Turn some off or unpin pages first.&rdquo;</li>
+<li><strong>Pages it can&rsquo;t move don&rsquo;t block the list.</strong> A restricted page, or a page with more than 1,000 items beneath it, stays where it is and the other pages are sorted around it.</li>
+</ul>
+<h3 id="keep-sorted-fight" style="scroll-margin-top:100px;">When it pauses</h3>
+<p>If a list has been sorted six times in an hour, and each time only because pages were reordered, Keep sorted stops instead of fighting whatever keeps rearranging it, whether that is people or another app. The list shows <span class="ui">Keep sorted is paused.</span> and a <span class="ui">Turn back on</span> button. It also pauses a space if the app loses access to it.</p>
+<h3 id="keep-sorted-pacing" style="scroll-margin-top:100px;">Sharing Atlassian&rsquo;s request budget</h3>
+<p>Every site using Page Order shares one request budget from Atlassian, and a person&rsquo;s save uses it too. So Keep sorted steps back early. Catch-ups of whole lists wait once half the budget is gone, and sorts started by page changes wait once three quarters is gone. Each has an hourly allowance per site as well. What it can&rsquo;t do now is picked up later rather than dropped. If Atlassian refuses a request and keeps refusing, Keep sorted rests until the limit lifts, for up to an hour. A refused call to Forge storage is retried twice before it counts as a failure.</p>
+<p>While someone&rsquo;s save is running in a space, Keep sorted waits in that space, so the two don&rsquo;t move pages under the same parent together. At most three parents are moved at once in a space, and one sort at a time under each parent.</p>
 </section>
 <section id="confluence-limits" style="scroll-margin-top:100px;">
 <h2><svg style="display:inline;vertical-align:-3px;margin-right:8px;color:#93B4FF" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Confluence&rsquo;s own limits</h2>
@@ -293,14 +314,14 @@
 </ul>
 <p>The count comes from Confluence search, which can trail very recent changes by a few seconds, so a page that crossed the line moments ago may not be marked yet. Confluence then refuses it at save, and the result names it.</p>
 <h3 id="titles" style="scroll-margin-top:100px;">Titles are unique in each space</h3>
-<p>No two pages in a space can share a title, and capitals make no difference: &ldquo;EXPENSES&rdquo; clashes with &ldquo;Expenses&rdquo;. Moving within a space never clashes. Moving to another space can, so before the move is added to <span class="ui">Unsaved changes</span> the app looks up each page&rsquo;s title there, and if any is taken, asks whether to rename or leave out:</p>
+<p>No two pages in a space can share a title, and capitals make no difference: &ldquo;EXPENSES&rdquo; clashes with &ldquo;Expenses&rdquo;. Moving within a space never clashes. Moving to another space can, so before the move is added to the Save bar the app looks up each page&rsquo;s title there, and if any is taken, asks whether to rename or leave out:</p>
 <ul>
 <li><span class="ui">Rename and move</span> gives each clashing page the first free title of &ldquo;Expenses (1)&rdquo;, &ldquo;Expenses (2)&rdquo; and so on, free in both spaces, as Confluence&rsquo;s own Move suggests. The app tries up to &ldquo;(100)&rdquo;; a page with no free title among those is left out.</li>
 <li><span class="ui">Leave it out</span> (or <span class="ui">Leave them out</span>) keeps the clashing pages where they are, and the rest move.</li>
 </ul>
 <p>A title can be at most 255 characters, so a long one is shortened to make room for the number. The rename happens during the save, before the pages move, and adds a new version to the page like any rename in Confluence. If the move itself then fails, the page keeps its new title where it was.</p>
 <h3 id="who-can-move" style="scroll-margin-top:100px;">Who can move pages</h3>
-<p>Confluence lets a person move pages in a space if they are a space admin there, or have <span class="ui">Manage all content</span> where space roles are on. The app checks this for the space you have open; without it, you can browse but not change anything, and a banner says so. Restricted pages, and moves into a space where you lack the permission, are refused by Confluence at save. Each one is named in the result, and the rest still save.</p>
+<p>Confluence lets a person move pages in a space if they are a space admin there, or have <span class="ui">Manage all content</span> where space roles are on. The app checks this for the space you have open; without it, you can browse but not change anything, and a banner says so. The same check decides who can change Keep sorted. Restricted pages, and moves into a space where you lack the permission, are refused by Confluence at save. Each one is named in the result, and the rest still save.</p>
 <h3 id="rate-limits" style="scroll-margin-top:100px;">Rate limits and a busy Confluence</h3>
 <p>Confluence answers with a rate-limit error (HTTP 429) when the app is over Atlassian&rsquo;s rate limit, which is one budget shared by every site using the app, and now and then with a server error. Instead of failing on one busy moment, the app waits as long as Confluence asks, or backs off, and tries again:</p>
 <ul>

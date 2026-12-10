@@ -132,20 +132,21 @@
         },
         {
           path: 'guide', title: 'User guide',
-          blurb: "How the organizer works: arrange pages, review every change, then save.",
+          blurb: "How the organizer works: arrange pages, review every change, then save. Or keep a list sorted.",
           children: [
-            { path: "guide/about-the-app", title: "About the app", blurb: "The layout, the words this guide uses, keyboard support, light and dark, and what is kept." },
+            { path: "guide/about-the-app", title: "About the app", blurb: "The layout, the words this guide uses, keyboard support, light and dark, and what the app stores." },
             { path: "guide/open-and-navigate", title: "Open a list of pages", blurb: "Choose a space, then open any page or folder to see its child pages." },
             { path: "guide/sort", title: "Sort pages", blurb: "Sort all or a selection: five orders, numbers by value, and every level below." },
             { path: "guide/select-and-drag", title: "Select and drag pages", blurb: "Tick pages by clicking or sweeping across them, then drag them as one: between pages, or into one." },
             { path: "guide/move-to", title: "Move to another parent or space", blurb: "Send ticked pages under another parent, in this space or another, with their child pages." },
-            { path: "guide/review-and-save", title: "Review and save", blurb: "Check every change in Unsaved changes, save it as you, and read what the result means." }
+            { path: "guide/review-and-save", title: "Review and save", blurb: "Check every change in the Save bar, save it as you, and read what the result means." },
+            { path: "guide/keep-sorted", title: "Keep sorted", blurb: "Keep a list in order: new and renamed pages move into place on their own." }
           ]
         },
         { path: "admin", title: "Admin guide", blurb: "The Confluence permissions that decide who can change the order." },
         {
           path: 'technical', title: 'App technical information',
-          blurb: "Where it runs, how it acts as you, what it stores, and how a save works.",
+          blurb: "Where it runs, who acts, what it stores, how Keep sorted works, and how a save works.",
           children: [
             { path: "limits", title: "Limits", blurb: "Every ceiling in one place, and what happens at each." },
             { path: "specs", title: "Specs & security", blurb: "Scopes, data handling, and where everything runs." }
@@ -156,6 +157,8 @@
         {
           path: 'release-notes', title: 'Release notes', blurb: "Every version, newest first.",
           children: [
+            { path: "release-notes/v4-1-0", title: "v4.1.0 \u2014 December 10, 2026", blurb: "Up to 500 pages per save, faster every-level sorting and title checks, and a Sort all menu fix." },
+            { path: "release-notes/v4-0-0", title: "v4.0.0 \u2014 December 9, 2026", blurb: "Keep sorted, the Keep sorted tab, a green icon for kept lists, and two new permissions." },
             { path: "release-notes/v3-3-0", title: "v3.3.0 \u2014 October 4, 2026", blurb: "First release: sort child pages in one step, drag many pages into place, move them to another parent or space." }
           ]
         }

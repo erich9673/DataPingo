@@ -215,7 +215,7 @@
       <h1 style="text-align:center;">Sort pages</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Five orders, for the whole list, only the pages you select, or every level below.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v3.3.0 &mdash; Latest</span>
+        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v4.1.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -249,10 +249,13 @@
 
     <div class="doc-content">
 <figure class="doc-figure">
-          <img src="/assets/img/Page%20Order%20Assets/Sort%20-%20Light%20(2000%20x%201088%20px).webp" alt="The Sort all menu open over the twelve child pages of Policies: A to Z, Z to A, Newest first, Oldest first and Recently updated first, each with a hint beneath, and Sort numbers by value ticked below them. The Unsaved changes panel on the right reads 8 page moves and Sorted A to Z." width="2000" height="1088" loading="lazy" decoding="async">
-          <figcaption>Sort all: five orders, and the moves they add to Unsaved changes.</figcaption>
+          <img src="/assets/img/Page%20Order%20Assets/Sort%20-%20Light%20(2000%20x%201088%20px).webp" alt="The Sort all menu open over the twelve child pages of Policies: A to Z, Z to A, Newest first, Oldest first and Recently updated first, each with a hint beneath, and Sort numbers by value ticked below them. This screenshot is from an earlier version, which listed the changes in a panel on the right." width="2000" height="1088" loading="lazy" decoding="async">
+          <figcaption>Sort all: five orders. This screenshot is from an earlier version: the changes are now listed in a Save bar under the list, not in a panel beside it.</figcaption>
         </figure>
-      <p><strong>Sort puts a whole list in order in one step.</strong> Pick an order and the list rearranges at once, with a mark on every page that changes place, but nothing changes in Confluence yet: the new order waits in <span class="ui">Unsaved changes</span> until you press <span class="ui">Save changes</span>. Sort again, or drag a few pages by hand afterwards, as often as you like before you save.</p>
+      <p><strong>Sort puts a whole list in order in one step.</strong> Pick an order and the list rearranges at once, with a mark on every page that changes place, but nothing changes in Confluence yet: the new order waits in the <span class="ui">Save bar</span> under the list until you press <span class="ui">Save</span>. Sort again, or drag a few pages by hand afterwards, as often as you like before you save.</p>
+      <div class="doc-tip">
+        <p><strong>Sort is a one-off.</strong> It puts the list in order today; the next page someone adds goes to the end again. To keep a list in order from now on, use <a href="/resources/documentation/pageorder/guide/keep-sorted">Keep sorted</a>. While a list is kept sorted, <span class="ui">Sort all</span> is switched off for it.</p>
+      </div>
 
       <section id="sort-all-or-selected" style="scroll-margin-top:100px;">
         <h2>Sort all, or only the pages you select</h2>
@@ -260,9 +263,9 @@
         <ul>
           <li><strong>Nothing ticked</strong> &mdash; the button reads <span class="ui">Sort all</span> and its menu <span class="ui">Sort all pages</span>. Every page in the list is sorted, including any you are moving in from elsewhere.</li>
           <li><strong>Two or more ticked</strong> &mdash; it reads <span class="ui">Sort <em>n</em> selected</span> and its menu <span class="ui">Sort only the <em>n</em> selected</span>. Only those pages are sorted, <strong>within the places they already hold</strong>: tick the 2nd, 5th and 9th pages, and those three places get the same three pages in the new order. Every unticked page stays exactly where it is.</li>
-          <li><strong>One ticked</strong> &mdash; the button still reads <span class="ui">Sort all</span> but is switched off, because one page has nothing to be sorted against. Tick another, or clear the selection with the <span class="ui">&times;</span> to sort the whole list.</li>
+          <li><strong>One ticked</strong> &mdash; the button still reads <span class="ui">Sort all</span> and sorts the whole list, because one page has nothing to be sorted against. Tick another page to sort only your selection.</li>
         </ul>
-        <p>It is also off when a list has fewer than two pages, while the app is busy, saving or waiting for you to answer a question, and when <a href="/resources/documentation/pageorder/guide/open-and-navigate#view-only">you can view the space but not move its pages</a>. <a href="/resources/documentation/pageorder/guide/select-and-drag">Select and drag pages</a> covers the ways to tick pages.</p>
+        <p>It is also off when a list has fewer than two pages, while the app is busy, saving or waiting for you to answer a question, when <a href="/resources/documentation/pageorder/guide/open-and-navigate#view-only">you can view the space but not move its pages</a>, and while the list is <a href="/resources/documentation/pageorder/guide/keep-sorted">kept sorted</a> (hover it and it says <span class="ui">Kept sorted A to Z, so the order here is automatic.</span>). It comes back if Keep sorted is turned off or paused. <a href="/resources/documentation/pageorder/guide/select-and-drag">Select and drag pages</a> covers the ways to tick pages.</p>
       </section>
       <section id="orders" style="scroll-margin-top:100px;">
         <h2>The five orders</h2>
@@ -276,24 +279,24 @@
           </tbody>
         </table>
         <p><strong>Titles</strong> are compared without regard to capital letters or accents, and spaces at either end are ignored. Pages that come out equal keep the order they are in now, so sorting a list that is already sorted moves nothing.</p>
-        <p><strong>Dates</strong> are read the first time you choose a date order for a list (the panel shows <span class="ui">Reading dates&hellip;</span> while that happens) and reused until you save. Pages and folders have dates; whiteboards, databases and smart links don&rsquo;t, so in a date order they always go to the bottom, in the order they are in now.</p>
+        <p><strong>Dates</strong> are read the first time you choose a date order for a list (the bar shows <span class="ui">Reading dates&hellip;</span> while that happens) and reused until you save. Pages and folders have dates; whiteboards, databases and smart links don&rsquo;t, so in a date order they always go to the bottom, in the order they are in now.</p>
         <p>If the list is already in the order you pick, the app says so &mdash; <span class="ui">These pages are already A to Z.</span>, or <span class="ui">The <em>n</em> selected pages are already A to Z.</span> &mdash; rather than appearing to do nothing.</p>
       </section>
       <section id="numbers-by-value" style="scroll-margin-top:100px;">
         <h2>Sort numbers by value</h2>
         <p>Below the orders sits <span class="ui">Sort numbers by value</span>, with the reminder <span class="ui">2, 9, 10 rather than 10, 2, 9</span>. It is ticked every time you open the app, so numbers in titles sort as numbers: &ldquo;Item 2&rdquo; comes before &ldquo;Item 10&rdquo;, and &ldquo;Release 2.9&rdquo; before &ldquo;Release 2.10&rdquo;.</p>
-        <p>Untick it and titles are compared one character at a time, which puts &ldquo;10&rdquo; before &ldquo;2&rdquo;; the note in the panel then names the order with <span class="ui">letters only</span> (<span class="ui">Sorted A to Z, letters only.</span>). The option changes only the two title orders; the date orders ignore it. Ticking or unticking it keeps the menu open, so set it first, then choose the order.</p>
+        <p>Untick it and titles are compared one character at a time, which puts &ldquo;10&rdquo; before &ldquo;2&rdquo;; the note under the Save bar&rsquo;s line then names the order with <span class="ui">letters only</span> (<span class="ui">Sorted A to Z, letters only.</span>). The option changes only the two title orders; the date orders ignore it. Ticking or unticking it keeps the menu open, so set it first, then choose the order.</p>
       </section>
       <section id="every-level-below" style="scroll-margin-top:100px;">
         <h2>Sort every level below</h2>
-        <p>When nothing is ticked, the menu has a second option: <span class="ui">Include every level below</span>. It starts unticked each time you open the app, and it isn&rsquo;t offered when you sort a selection.</p>
-        <p>Tick it and choose an order, and the list on screen is sorted as usual. A line is also added to Unsaved changes &mdash; <span class="ui">Every level below</span> <strong>Policies</strong> <span class="ui">is sorted A to Z</span> &mdash; and when you save, the app works down through every page and folder beneath this parent, at every depth, and sorts each one&rsquo;s child pages the same way, with the same <span class="ui">Sort numbers by value</span> setting.</p>
+        <p>When nothing is ticked, the menu has a second option: <span class="ui">Include every level below</span>. It starts unticked each time you open the app, and it isn&rsquo;t offered when you sort a selection. It is a one-off, run when you save. Keep sorted has its own <span class="ui">Include every level below</span>, which keeps those levels in order from then on.</p>
+        <p>Tick it and choose an order, and the list on screen is sorted as usual. The Save bar also gets a line &mdash; <span class="ui">Every level below</span> <strong>Policies</strong> <span class="ui">is sorted A to Z</span> &mdash; and when you save, the app works down through every page and folder beneath this parent, at every depth, and sorts each one&rsquo;s child pages the same way, with the same <span class="ui">Sort numbers by value</span> setting.</p>
         <ul>
-          <li><strong>It isn&rsquo;t previewed.</strong> The lower levels are read and sorted during the save, from what Confluence has at that moment, so instead of a list of pages the panel says <span class="ui">How many pages that moves is worked out while saving</span>.</li>
+          <li><strong>It isn&rsquo;t previewed.</strong> The lower levels are read and sorted during the save, from what Confluence has at that moment, so instead of a list of pages, <span class="ui">Show</span> on that line opens <span class="ui">How many pages that moves is worked out while saving</span>.</li>
           <li><strong>It runs last</strong>, after every other change in the save.</li>
           <li><strong>Each one covers up to 500 parents</strong> &mdash; pages and folders that have child pages. Past that, the result says <span class="ui">Stopped after 500 parents; open a page further down and sort from there for the rest.</span></li>
-          <li><strong>It works even when this list is already in order.</strong> With nothing else waiting, the summary then reads <span class="ui">Sorting every level below. Saving can&rsquo;t be undone.</span></li>
-          <li><strong>It has no <span class="ui">&times;</span> of its own.</strong> To drop it before saving, use <span class="ui">Discard</span>, which clears every unsaved change.</li>
+          <li><strong>It works even when this list is already in order.</strong> With nothing else waiting, the Save bar shows just that line, with <span class="ui">Can&rsquo;t be undone</span> beside it.</li>
+          <li><strong>To drop it before saving,</strong> use <span class="ui">Discard</span> if it is the only change in the bar, which clears every unsaved change. With several changes, choose <span class="ui">Show</span> and press the <span class="ui">&times;</span> on its line (<span class="ui">Cancel this change</span>).</li>
         </ul>
       </section>
       <section id="marks" style="scroll-margin-top:100px;">
@@ -310,9 +313,9 @@
         <h2>How moves are counted</h2>
         <p>Confluence has no way to set a whole order at once: it moves pages one at a time, one page per move. So the app plans the <strong>fewest page moves</strong> that reach your order. It finds the longest run of pages that are already in the right order relative to each other, leaves them where they are, and moves only the rest into place.</p>
         <p>That is why the marks and the count often differ. A mark appears on every page whose position changes, while the count is how many pages are actually picked up and moved. Move the last page to the top and every other page shifts down one, so each shows &#9660;1, but it is one page move. In the screenshot above, twelve pages are put A to Z with 8 page moves.</p>
-        <p>In Unsaved changes a sort shows as <span class="ui"><em>n</em> pages change place under</span> <strong>Policies</strong>, with <span class="ui">The other pages keep their places</span> beneath. Open it to see each page that moves, in its new order, with its old and new position (<span class="ui">3 &rarr; 1</span>). The summary at the top adds up the whole save: <span class="ui">8 page moves. Saving can&rsquo;t be undone.</span></p>
+        <p>In the Save bar a sort reads <span class="ui"><em>n</em> pages change place under</span> <strong>Policies</strong>. Choose <span class="ui">Show</span> to see <span class="ui">The other pages keep their places</span>, then each page that moves, in its new order, with its old and new position (<span class="ui">3 &rarr; 1</span>). The bar also says <span class="ui">Can&rsquo;t be undone</span>, because a save can&rsquo;t be taken back.</p>
         <div class="doc-tip">
-          <p><strong>One save makes up to 1,000 page moves.</strong> A sort that needs more doesn&rsquo;t block the save: the panel says <span class="ui">This save makes the first 1,000; sort again afterwards to finish</span>, and after the save, <span class="ui">That was the first 1,000 moves: about <em>n</em> more are still to do. Sort again and save to finish.</span> Sorting again plans only what is still out of place. <a href="/resources/documentation/pageorder/limits">Limits</a> has the rest.</p>
+          <p><strong>One save makes up to 500 page moves.</strong> A sort that needs more doesn&rsquo;t block the save: the bar says <span class="ui">This save makes the first 500 of <em>n</em> page moves. Sort again afterwards to finish.</span> and after the save, <span class="ui">That was the first 500 moves: about <em>n</em> more are still to do. Sort again and save to finish.</span> Sorting again plans only what is still out of place. <a href="/resources/documentation/pageorder/limits">Limits</a> has the rest.</p>
         </div>
       </section>
       <section id="pages-you-cant-move" style="scroll-margin-top:100px;">
@@ -321,7 +324,7 @@
 
         <h3 id="too-big" style="scroll-margin-top:100px;">Too big to move out</h3>
         <p>Confluence can&rsquo;t move a page with more than 1,000 pages beneath it, not even with its own Move. Shortly after a list opens, once the app has counted what is beneath each page, any page over that limit carries a <span class="ui">Too big to move out</span> badge beside its title.</p>
-        <p>Such a page can still be sorted. It isn&rsquo;t moved itself; the app moves the pages around it instead, which reaches the same order. The one thing that can&rsquo;t happen is two of them swapping places. If an order would need that, they keep the order they are in now, everything else is arranged around them, and the panel says so: <span class="ui"><em>&ldquo;A&rdquo; and &ldquo;B&rdquo;</em> can&rsquo;t swap places: each has more than 1,000 pages beneath it, and Confluence can&rsquo;t move a page like that, not even with its own Move. They keep their current order and everything else is arranged around them.</span></p>
+        <p>Such a page can still be sorted. It isn&rsquo;t moved itself; the app moves the pages around it instead, which reaches the same order. The one thing that can&rsquo;t happen is two of them swapping places. If an order would need that, they keep the order they are in now, everything else is arranged around them, and the bar says so: <span class="ui"><em>&ldquo;A&rdquo; and &ldquo;B&rdquo;</em> can&rsquo;t swap places: each has more than 1,000 pages beneath it, and Confluence can&rsquo;t move a page like that, not even with its own Move. They keep their current order and everything else is arranged around them.</span></p>
 
         <h3 id="restricted" style="scroll-margin-top:100px;">Restricted pages</h3>
         <p>A page you aren&rsquo;t allowed to move &mdash; restricted, or outside your permissions &mdash; only shows up during the save, when Confluence refuses it. It stays in its place, the app reads the list again and arranges the other pages around it, and the result names it: <span class="ui"><em>n</em> pages couldn&rsquo;t be moved: &ldquo;&hellip;&rdquo;. They may be restricted, or you may not have permission.</span> Everything else in the save still goes through.</p>

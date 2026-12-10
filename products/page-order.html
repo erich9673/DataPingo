@@ -4,22 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
-  <title>Page Order — Sort and Move Confluence Child Pages</title>
-  <meta name="description" content="Sort Confluence child pages A to Z or by date in one step, and move many pages at once to a new spot, another parent or another space.">
+  <title>Page Order — Move, Sort and Keep Confluence Pages in Order</title>
+  <meta name="description" content="Move multiple Confluence pages at once. Drag and drop or Move to, then keep every list sorted.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/products/page-order">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/products/page-order">
-  <meta property="og:title" content="Page Order — Sort and Move Confluence Child Pages">
-  <meta property="og:description" content="Sort Confluence child pages A to Z or by date in one step, and move many pages at once to a new spot, another parent or another space.">
+  <meta property="og:title" content="Page Order — Move, Sort and Keep Confluence Pages in Order">
+  <meta property="og:description" content="Move multiple Confluence pages at once. Drag and drop or Move to, then keep every list sorted.">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Page Order for Confluence — sort child pages A to Z in one step.">
   <meta property="og:site_name" content="DataPingo">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Page Order — Sort and Move Confluence Child Pages">
-  <meta name="twitter:description" content="Sort Confluence child pages A to Z or by date in one step, and move many pages at once to a new spot, another parent or another space.">
+  <meta name="twitter:title" content="Page Order — Move, Sort and Keep Confluence Pages in Order">
+  <meta name="twitter:description" content="Move multiple Confluence pages at once. Drag and drop or Move to, then keep every list sorted.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -114,16 +114,17 @@
 
     /* ── Hero demo: the organizer itself, condensed ─────────────────────────
        Built from the app's own layout (Organize Child Pages): breadcrumb, the
-       "12 pages / Sort all" list, and the Unsaved changes panel on the right,
-       which only appears once there is something to save. The page tree is
-       left out, as the app's own "Hide page tree" does. The pages are the
-       Team Handbook › Policies set used on the Marketplace listing.
+       "12 pages / Sort all" list, and the Save bar along the foot of the list
+       (SaveBar.jsx), which only shows once there is something to save. The
+       page tree is left out, as the app's own "Hide page tree" does. The pages
+       are the Team Handbook › Policies set used on the Marketplace listing.
        It opens on the ready-to-save frame, then replays: press Holidays and
        drag down to tick three pages in one sweep → "3 selected" → drag them
        onto Time off ("Sick leave +2 more · Move into “Time off”") → they
-       leave Policies, and Unsaved changes says "3 pages move into Time off"
-       → Save changes → "Moving pages… k of 3" → Saved. Wording is the app's
-       own (PageList.jsx DragCard, changes.js). */
+       leave Policies, and the Save bar says "3 pages move into Time off" with
+       Discard and Save → "Saving · Moving pages to Time off… k of 3" →
+       "Saved · 3 pages moved." Wording is the app's own (PageList.jsx
+       DragCard, changes.js, SaveBar.jsx, api.js). */
     .po-demo { width: 100%; max-width: 620px; margin-left: auto; user-select: none; position: relative; }
     .pd { --rh: 26px; position: relative; background: rgba(8,14,26,0.92); border: 1px solid var(--pp-line);
       border-radius: 16px; padding: 16px 18px 18px; box-shadow: 0 26px 60px rgba(0,0,0,0.5); }
@@ -134,10 +135,6 @@
     .pd-crumb { font-size: 0.72rem; color: #8B97AB; margin-bottom: 10px; white-space: nowrap; }
     .pd-crumb span { color: var(--pp-acc); }
     .pd-crumb b { font-size: 0.86rem; font-weight: 700; color: var(--white); margin-left: 2px; }
-
-    .pd-main { display: grid; grid-template-columns: minmax(0, 1fr) 0px; gap: 0; align-items: start;
-      transition: grid-template-columns 0.45s ease, gap 0.45s ease; }
-    .pd.has-side .pd-main { grid-template-columns: minmax(0, 1fr) 196px; gap: 12px; }
 
     .pd-list { position: relative; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
       background: rgba(255,255,255,0.015); }
@@ -179,7 +176,6 @@
     .pd-row { transition: top 0.75s cubic-bezier(0.45, 0.05, 0.2, 1), opacity 0.35s ease, background 0.15s; }
     .pd-row.landed { animation: pdLand 1.2s ease-out; }
     @keyframes pdLand { from { background: var(--pp-tint); } to { background: transparent; } }
-    .pd-chg small { display: block; margin-top: 3px; font-size: 0.6rem; color: #8B97AB; }
     .pd-card { position: absolute; top: 0; left: 0; z-index: 5; display: flex; align-items: center; gap: 6px;
       padding: 6px 9px; border-radius: 8px; background: #F4F9FF; color: #0B2547;
       font-size: 0.72rem; font-weight: 700; white-space: nowrap; box-shadow: 0 12px 28px rgba(0,0,0,0.45);
@@ -192,37 +188,41 @@
     .pd-card.into em { display: inline; }
 
 
-    .pd-sidewrap { overflow: hidden; min-width: 0; }
-    .pd-side { width: 196px; padding: 12px; border: 1px solid var(--pp-line); border-radius: 10px;
-      background: var(--pp-tint); opacity: 0; transition: opacity 0.3s ease 0.15s; }
-    .pd.has-side .pd-side { opacity: 1; }
-    .pd-s { display: none; }
-    .pd-side[data-state="dirty"]  .pd-s--dirty,
-    .pd-side[data-state="saving"] .pd-s--saving,
-    .pd-side[data-state="saved"]  .pd-s--saved { display: block; }
-    .pd-s h4 { display: flex; align-items: center; gap: 7px; margin: 0 0 6px;
-      font-size: 0.8rem; font-weight: 700; color: var(--white); }
-    .pd-s p { margin: 0 0 9px; font-size: 0.66rem; line-height: 1.5; color: #B8C4D6; }
-    .pd-s p.pd-fine { margin: 0; color: #8B97AB; }
-    .pd-chg { display: flex; gap: 6px; align-items: baseline; margin-bottom: 9px; padding: 7px 8px;
-      border: 1px solid var(--border); border-radius: 7px; background: rgba(2,9,17,0.55);
-      font-size: 0.66rem; line-height: 1.4; color: #E2E8F0; }
-    .pd-chg i { font-style: normal; color: #8B97AB; }
-    .pd-chg b { font-weight: 700; }
-    .pd-acts { display: flex; gap: 6px; }
-    .pd-btn { flex: 1; display: flex; align-items: center; justify-content: center; height: 28px;
-      border: 0; border-radius: 7px; font-family: inherit; font-size: 0.68rem; font-weight: 700;
+    /* The Save bar: along the foot of the list's card, as in the app. It keeps
+       its room while empty, so the card never changes height. */
+    .pd-bar { min-height: 44px; display: flex; flex-direction: column; justify-content: center;
+      padding: 6px 10px; border-top: 1px solid transparent; transition: background 0.3s ease, border-color 0.3s ease; }
+    .pd-bar:not([data-state=""]) { border-top-color: var(--border); background: rgba(255,255,255,0.03); }
+    .pd-bar[data-state="dirty"] { background: var(--pp-tint); border-top-color: var(--pp-line); }
+    .pd-b { display: none; }
+    .pd-bar[data-state="dirty"]  .pd-b--dirty  { display: flex; }
+    .pd-bar[data-state="saving"] .pd-b--saving { display: block; }
+    .pd-bar[data-state="saved"]  .pd-b--saved  { display: flex; }
+    .pd-b p { margin: 0; font-size: 0.68rem; line-height: 1.45; color: #B8C4D6; }
+    .pd-b strong, .pd-b b { font-weight: 700; color: var(--white); }
+    .pd-b--dirty { flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+    .pd-b--dirty .pd-what { flex: 1 1 200px; min-width: 0; color: #E2E8F0; }
+    .pd-show { margin-left: 4px; color: var(--pp-acc); text-decoration: underline; text-underline-offset: 2px; }
+    .pd-acts { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .pd-cant { font-size: 0.62rem; color: #8B97AB; white-space: nowrap; }
+    .pd-btn { display: flex; align-items: center; justify-content: center; height: 26px; padding: 0 12px;
+      border: 0; border-radius: 6px; font-family: inherit; font-size: 0.68rem; font-weight: 700;
       background: rgba(255,255,255,0.07); color: #E2E8F0; position: relative; }
     .pd-btn.primary { background: var(--pp-fill); color: var(--pp-fill-ink); cursor: pointer;
       transition: transform 0.12s, filter 0.15s; }
     .pd-btn.primary:hover { filter: brightness(1.08); }
     .pd-btn.primary.pressed { transform: scale(0.96); }
     .pd-btn.primary:focus-visible { outline: 2px solid var(--pp-acc); outline-offset: 3px; }
+    .pd-b--saving p { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+    .pd-b--saved { align-items: center; gap: 8px; }
+    .pd-b--saved p { flex: 1; min-width: 0; }
+    .pd-b--saved p span { margin-left: 4px; }
+    .pd-x { flex: none; width: 20px; text-align: center; font-size: 1rem; line-height: 1; color: #8B97AB; }
     .pd-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pp-acc); flex-shrink: 0;
-      animation: pdPulse 1s ease-in-out infinite; }
+      display: inline-block; margin-right: 6px; animation: pdPulse 1s ease-in-out infinite; }
     .pd-dot.ok { background: #6EE7A8; animation: none; }
     @keyframes pdPulse { 50% { opacity: 0.35; } }
-    .pd-prog { display: block; height: 4px; margin: 0 0 9px; border-radius: 2px; overflow: hidden;
+    .pd-prog { display: block; height: 4px; margin: 6px 0 0; border-radius: 2px; overflow: hidden;
       background: rgba(255,255,255,0.08); }
     .pd-prog span { display: block; height: 100%; width: 0; background: var(--pp-fill); transition: width 0.25s ease; }
 
@@ -236,18 +236,14 @@
 
     @media (prefers-reduced-motion: reduce) {
       .po-cursor, .pd-card { display: none; }
-      .pd-row, .pd-main, .pd-side, .pd-rows { transition: none; }
+      .pd-row, .pd-bar, .pd-rows { transition: none; }
       .pd-dot { animation: none; }
     }
-    /* Phones: no room beside the list, so the panel sits under it. */
+    /* Phones: the bar's line wraps, so it holds room for two. */
     @media (max-width: 560px) {
       .pd { --rh: 25px; padding: 14px 14px 16px; }
       .pd-top span { display: none; }
-      .pd-main, .pd.has-side .pd-main { grid-template-columns: minmax(0, 1fr); gap: 0; }
-      /* Space held for the panel even while it is hidden, so the copy under
-         the demo doesn't jump each time the loop opens and closes it. */
-      .pd-sidewrap { margin-top: 10px; min-height: var(--side-h, 172px); }
-      .pd-side { width: auto; }
+      .pd-bar { min-height: 74px; }
       .pd-btn.primary::after { content: ''; position: absolute; left: -4px; right: -4px;
         top: 50%; transform: translateY(-50%); height: 44px; }
     }
@@ -547,6 +543,11 @@
       letter-spacing: -0.02em; line-height: 1.22; margin: 0 0 14px;
     }
     .highlight-card-copy p { font-size: 0.97rem; color: var(--slate); line-height: 1.8; margin: 0; }
+    .highlight-link { display: inline-block; margin-top: 14px; font-size: 0.92rem; font-weight: 600; color: var(--pp-acc); text-decoration: none; }
+    .highlight-link:hover, .highlight-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+    /* A card with no figure: the copy takes the full row. */
+    .product-page .highlight-card.highlight-card--text { grid-template-columns: minmax(0, 1fr); }
+    .product-page .highlight-card--text .highlight-card-copy p { max-width: 640px; }
     @media (max-width: 860px) {
       .highlight-card { grid-template-columns: 1fr; }
     }
@@ -572,9 +573,9 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Atlassian Confluence Cloud",
   "applicationSuite": "Confluence",
-  "softwareVersion": "3.3.0",
+  "softwareVersion": "4.1.0",
   "url": "https://datapingo.com/products/page-order",
-  "description": "Sort Confluence child pages A to Z or by date in one step, and move many pages at once to a new spot, another parent or another space.",
+  "description": "Move multiple Confluence pages at once. Drag and drop or Move to, then keep every list sorted.",
   "image": "https://datapingo.com/assets/img/og-page-order.png",
   "installUrl": "https://marketplace.atlassian.com/apps/1059993353/page-order-for-confluence",
   "downloadUrl": "https://marketplace.atlassian.com/apps/1059993353/page-order-for-confluence",
@@ -745,8 +746,8 @@
             </div>
           </div>
         </div>
-        <h1>Sort child pages in one step</h1>
-        <p class="product-hero-sub">Select one or several child pages and drag them into place, move them to another parent or space, or sort them A to Z or by date. Save once, and the page tree follows.</p>
+        <h1>Stop reordering Confluence pages one at a time</h1>
+        <p class="product-hero-sub">Move many pages at once and review before you save. Sort child pages A to Z or by date, then keep them sorted as pages are added.</p>
         <div class="product-hero-actions">
           <a href="https://marketplace.atlassian.com/apps/1059993353" target="_blank" rel="noopener" class="btn-primary">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -761,8 +762,8 @@
       </div>
 
       <!-- Hero demo: the organizer on Team Handbook › Policies. Sweep to tick three pages →
-           drag them into Time off → Unsaved changes → Save changes → Saved. -->
-      <div class="po-demo" role="img" aria-label="Page Order: under Policies, three child pages, Holidays, Parental leave and Sick leave, are ticked in one sweep and dragged together into the page Time off. The Unsaved changes panel says 3 pages move into Time off, and Save changes moves them in Confluence.">
+           drag them into Time off → Save bar (Discard / Save) → Saving → Saved. -->
+      <div class="po-demo" role="img" aria-label="Page Order: under Policies, three child pages, Holidays, Parental leave and Sick leave, are ticked in one sweep and dragged together into the page Time off. The Save bar under the list says 3 pages move into Time off, with Discard and Save buttons. Save moves them in Confluence, and the bar then says Saved.">
         <div class="pd" id="pd">
           <div class="pd-top" aria-hidden="true">
             <img src="/assets/img/Page%20Order%20Assets/Page%20Order%20for%20Confluence%20(144%20x%20144%20px).png" alt="" width="22" height="22">
@@ -789,27 +790,22 @@
                 <div class="pd-row" data-n="Equipment"><span class="pd-cb"></span><svg class="doc" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="1.75" width="10" height="12.5" rx="1.5"/><path d="M5.75 5.5h4.5M5.75 8h4.5M5.75 10.5h2.5"/></svg><span class="t">Equipment</span><span class="mk"></span></div>
                 <div class="pd-row" data-n="Learning budget"><span class="pd-cb"></span><svg class="doc" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="1.75" width="10" height="12.5" rx="1.5"/><path d="M5.75 5.5h4.5M5.75 8h4.5M5.75 10.5h2.5"/></svg><span class="t">Learning budget</span><span class="mk"></span></div>
               </div>
-            </div>
-            <div class="pd-sidewrap">
-              <div class="pd-side" id="pdSide" data-state="dirty">
-                <div class="pd-s pd-s--dirty">
-                  <h4 aria-hidden="true">Unsaved changes</h4>
-                  <p aria-hidden="true"><span class="pd-moves">3</span> page moves. Saving can&rsquo;t be undone.</p>
-                  <div class="pd-chg" aria-hidden="true"><i>&rsaquo;</i><span><span class="pd-moves">3</span> pages move into <b>Time off</b><small>From Policies &middot; at the bottom &middot; their child pages move with them</small></span></div>
+              <div class="pd-bar" id="pdBar" data-state="dirty">
+                <div class="pd-b pd-b--dirty">
+                  <p class="pd-what" aria-hidden="true"><span class="pd-moves">3</span> pages move into <b>Time off</b><span class="pd-show">Show</span></p>
                   <div class="pd-acts">
+                    <span class="pd-cant" aria-hidden="true">Can&rsquo;t be undone</span>
                     <span class="pd-btn" aria-hidden="true">Discard</span>
-                    <button type="button" class="pd-btn primary" id="pdSave" aria-label="Replay the demo">Save changes</button>
+                    <button type="button" class="pd-btn primary" id="pdSave" aria-label="Save (replays the demo)">Save</button>
                   </div>
                 </div>
-                <div class="pd-s pd-s--saving" aria-hidden="true">
-                  <h4><span class="pd-dot"></span>Saving</h4>
-                  <p id="pdProgText">Moving pages&hellip; 0 of 3</p>
+                <div class="pd-b pd-b--saving" aria-hidden="true">
+                  <p><span><span class="pd-dot"></span><strong>Saving</strong></span><span id="pdProgText">Moving pages to Time off&hellip; 0 of 3</span></p>
                   <span class="pd-prog"><span id="pdProg"></span></span>
-                  <p class="pd-fine">Keep this tab open until it&rsquo;s done.</p>
                 </div>
-                <div class="pd-s pd-s--saved" aria-hidden="true">
-                  <h4><span class="pd-dot ok"></span>Saved</h4>
-                  <p class="pd-fine"><span class="pd-moves">3</span> pages moved.</p>
+                <div class="pd-b pd-b--saved" aria-hidden="true">
+                  <p><span class="pd-dot ok"></span><strong>Saved</strong><span><span class="pd-moves">3</span> pages moved.</span></p>
+                  <span class="pd-x">&times;</span>
                 </div>
               </div>
             </div>
@@ -847,11 +843,160 @@
       <header class="section-header reveal">
         <p class="eyebrow"><span>Highlights</span></p>
         <h2 class="section-title" id="highlights-heading">Put your Confluence pages in their place.</h2>
-        <p class="section-desc">Confluence adds new pages to the end of the list and moves them one drag at a time. Page Order does the whole list at once.</p>
+        <p class="section-desc">Confluence adds new pages to the end of the list and moves them one drag at a time. Page Order moves many at once, and can keep a list in order for you.</p>
       </header>
 
       <div class="highlight-stack">
-        <!-- 1 · SORT — the Marketplace hero's "as it is → A to Z" figure. -->
+        <!-- 1 · MOVE MANY — drag and drop -->
+        <div class="highlight-card reveal">
+          <div class="highlight-card-media zoomable">
+            <button type="button" class="zoom-btn" aria-label="Open the drag and drop figure full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span class="zoom-btn-label">Expand</span></button>
+            <svg viewBox="0 0 920 413" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Five selected pages dragged together as one card, landing on a drop line between two pages under Policies">
+              <defs>
+                <pattern id="po2Dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1.1" fill="#CBD5E1" opacity="0.5"/></pattern>
+                <linearGradient id="po2Line" gradientUnits="userSpaceOnUse" x1="290" y1="0" x2="618" y2="0"><stop offset="0" stop-color="#3B6CF6"/><stop offset="1" stop-color="#7B4FE8"/></linearGradient>
+                <filter id="po2Shadow" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1E293B" flood-opacity="0.14"/></filter>
+              </defs>
+              <rect width="920" height="413" fill="#F4F7FC"/><rect width="920" height="413" fill="url(#po2Dots)"/>
+              <circle cx="36" cy="34" r="4" fill="#3B6CF6"/>
+              <text x="50" y="39" font-family="Inter,sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#3B6CF6">DRAG AND DROP</text>
+
+              <!-- Selected group -->
+              <text x="72" y="104" font-family="Inter,sans-serif" font-size="13" font-weight="700" letter-spacing="1.6" fill="#3B6CF6">SELECTED</text>
+              <g font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#1F4FC2">
+                <rect x="72" y="118" width="218" height="38" rx="9" fill="#EAF1FF" stroke="#93B4FF"/>
+                <rect x="72" y="166" width="218" height="38" rx="9" fill="#EAF1FF" stroke="#93B4FF"/>
+                <rect x="72" y="214" width="218" height="38" rx="9" fill="#EAF1FF" stroke="#93B4FF"/>
+                <g fill="#3B6CF6"><rect x="88" y="129" width="16" height="16" rx="4"/><rect x="88" y="177" width="16" height="16" rx="4"/><rect x="88" y="225" width="16" height="16" rx="4"/></g>
+                <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M92 137 l3 3 l5.5 -6"/><path d="M92 185 l3 3 l5.5 -6"/><path d="M92 233 l3 3 l5.5 -6"/></g>
+                <g fill="none" stroke="#5B86F0" stroke-width="1.4"><rect x="114" y="129" width="12" height="16" rx="2"/><rect x="114" y="177" width="12" height="16" rx="2"/><rect x="114" y="225" width="12" height="16" rx="2"/></g>
+                <text x="138" y="142">Benefits</text>
+                <text x="138" y="190">Expenses</text>
+                <text x="138" y="238">Holidays</text>
+              </g>
+              <text x="76" y="280" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#64748B">+ 2 more selected</text>
+
+              <!-- Path: group → drag card → drop line -->
+              <g fill="none" stroke="url(#po2Line)" stroke-width="2" stroke-linecap="round">
+                <path d="M290 185 C 320 185, 322 176, 352 176"/>
+                <path d="M532 176 C 580 176, 572 262, 618 262"/>
+              </g>
+
+              <!-- The drag card: what the app shows under the pointer -->
+              <g filter="url(#po2Shadow)">
+                <rect x="358" y="162" width="180" height="40" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="352" y="156" width="180" height="40" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+              </g>
+              <g font-family="Inter,sans-serif">
+                <rect x="366" y="168" width="12" height="16" rx="2" fill="none" stroke="#64748B" stroke-width="1.4"/>
+                <text x="388" y="181" font-size="15" font-weight="700" fill="#1E293B">Benefits</text>
+                <rect x="452" y="166" width="70" height="20" rx="10" fill="#3B6CF6"/>
+                <text x="487" y="180" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">+4 more</text>
+              </g>
+
+              <!-- Where it lands -->
+              <g font-family="Inter,sans-serif">
+                <rect x="604" y="84" width="264" height="282" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <text x="626" y="116" font-size="16" font-weight="800" fill="#0F172A">Policies</text>
+                <text x="626" y="136" font-size="12" fill="#64748B">12 child pages</text>
+                <g font-size="14.5" font-weight="600" fill="#1E293B">
+                  <rect x="618" y="152" width="236" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+                  <rect x="618" y="196" width="236" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+                  <rect x="618" y="278" width="236" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+                  <rect x="618" y="322" width="236" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0" opacity="0.6"/>
+                  <g fill="none" stroke="#94A3B8" stroke-width="1.4"><rect x="632" y="161" width="12" height="16" rx="2"/><rect x="632" y="205" width="12" height="16" rx="2"/><rect x="632" y="287" width="12" height="16" rx="2"/><rect x="632" y="331" width="12" height="16" rx="2" opacity="0.6"/></g>
+                  <text x="656" y="174">Code of conduct</text>
+                  <text x="656" y="218">Equipment</text>
+                  <text x="656" y="300">Learning budget</text>
+                  <text x="656" y="344" opacity="0.6">Onboarding</text>
+                </g>
+                <rect x="618" y="260" width="236" height="3.5" rx="1.75" fill="#3B6CF6"/>
+                <circle cx="618" cy="262" r="5.5" fill="#FFFFFF" stroke="#3B6CF6" stroke-width="2.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="highlight-card-copy">
+            <p class="highlight-num">Drag and Drop</p>
+            <h3>Drag and drop or move many pages, review first</h3>
+            <p>Drag across pages to select a group, then drop it on a new spot or onto another page. The Save bar lists each move, and nothing changes in Confluence until you press Save. One save moves up to 500 pages.</p>
+          </div>
+        </div>
+
+        <!-- 2 · MOVE TO… -->
+        <div class="highlight-card reveal">
+          <div class="highlight-card-media zoomable">
+            <button type="button" class="zoom-btn" aria-label="Open the Move to figure full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span class="zoom-btn-label">Expand</span></button>
+            <svg viewBox="0 0 920 413" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three meeting notes selected in Team Handbook, sent with Move to into the top level of another space, Archive">
+              <defs>
+                <pattern id="po3Dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1.1" fill="#CBD5E1" opacity="0.5"/></pattern>
+                <linearGradient id="po3Bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B6CF6"/><stop offset="1" stop-color="#7B4FE8"/></linearGradient>
+                <linearGradient id="po3Line" gradientUnits="userSpaceOnUse" x1="346" y1="0" x2="616" y2="0"><stop offset="0" stop-color="#3B6CF6"/><stop offset="1" stop-color="#7B4FE8"/></linearGradient>
+              </defs>
+              <rect width="920" height="413" fill="#F4F7FC"/><rect width="920" height="413" fill="url(#po3Dots)"/>
+              <circle cx="36" cy="34" r="4" fill="#3B6CF6"/>
+              <text x="50" y="39" font-family="Inter,sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#3B6CF6">MOVE TO&#8230;</text>
+
+              <!-- From: Meeting notes in Team Handbook -->
+              <g font-family="Inter,sans-serif">
+                <rect x="60" y="92" width="290" height="276" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <text x="82" y="124" font-size="16" font-weight="800" fill="#0F172A">Meeting notes</text>
+                <text x="82" y="144" font-size="12" fill="#64748B">Team Handbook</text>
+                <g font-size="14" font-weight="700" fill="#1F4FC2">
+                  <rect x="76" y="160" width="258" height="36" rx="8" fill="#EAF1FF" stroke="#93B4FF"/>
+                  <rect x="76" y="204" width="258" height="36" rx="8" fill="#EAF1FF" stroke="#93B4FF"/>
+                  <rect x="76" y="248" width="258" height="36" rx="8" fill="#EAF1FF" stroke="#93B4FF"/>
+                  <g fill="#3B6CF6"><rect x="90" y="170" width="16" height="16" rx="4"/><rect x="90" y="214" width="16" height="16" rx="4"/><rect x="90" y="258" width="16" height="16" rx="4"/></g>
+                  <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M94 178 l3 3 l5.5 -6"/><path d="M94 222 l3 3 l5.5 -6"/><path d="M94 266 l3 3 l5.5 -6"/></g>
+                  <g fill="none" stroke="#5B86F0" stroke-width="1.4"><rect x="116" y="170" width="12" height="16" rx="2"/><rect x="116" y="214" width="12" height="16" rx="2"/><rect x="116" y="258" width="12" height="16" rx="2"/></g>
+                  <text x="140" y="183">2026-01 All hands</text>
+                  <text x="140" y="227">2026-02 All hands</text>
+                  <text x="140" y="271">2026-03 All hands</text>
+                </g>
+                <rect x="76" y="292" width="258" height="36" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="90" y="302" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+                <rect x="116" y="302" width="12" height="16" rx="2" fill="none" stroke="#94A3B8" stroke-width="1.4"/>
+                <text x="140" y="315" font-size="14" font-weight="600" fill="#1E293B">2026-04 All hands</text>
+              </g>
+
+              <!-- Move to… -->
+              <g fill="none" stroke="url(#po3Line)" stroke-width="2" stroke-linecap="round">
+                <path d="M334 222 C 360 222, 356 228, 380 228"/>
+                <path d="M508 228 C 560 228, 560 164, 616 164"/>
+              </g>
+              <rect x="380" y="208" width="128" height="40" rx="20" fill="url(#po3Bar)"/>
+              <text x="444" y="233" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Move to&#8230;</text>
+
+              <!-- To: the top level of Archive, another space -->
+              <g font-family="Inter,sans-serif">
+                <rect x="600" y="74" width="272" height="304" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <text x="622" y="106" font-size="16" font-weight="800" fill="#0F172A">Archive</text>
+                <text x="622" y="126" font-size="12" fill="#64748B">Another space</text>
+                <rect x="616" y="146" width="240" height="36" rx="8" fill="#EAF1FF" stroke="#93B4FF"/>
+                <rect x="630" y="156" width="12" height="16" rx="2" fill="none" stroke="#3B6CF6" stroke-width="1.4"/>
+                <text x="654" y="169" font-size="14.5" font-weight="700" fill="#1F4FC2">Top level of Archive</text>
+                <g font-size="13.5" font-weight="600" fill="#2D5BD8">
+                  <rect x="640" y="190" width="216" height="32" rx="8" fill="#F3F7FF" stroke="#C3D5FF"/>
+                  <rect x="640" y="230" width="216" height="32" rx="8" fill="#F3F7FF" stroke="#C3D5FF"/>
+                  <rect x="640" y="270" width="216" height="32" rx="8" fill="#F3F7FF" stroke="#C3D5FF"/>
+                  <g fill="none" stroke="#5B86F0" stroke-width="1.3"><rect x="654" y="198" width="11" height="15" rx="2"/><rect x="654" y="238" width="11" height="15" rx="2"/><rect x="654" y="278" width="11" height="15" rx="2"/></g>
+                  <text x="676" y="211">2026-01 All hands</text>
+                  <text x="676" y="251">2026-02 All hands</text>
+                  <text x="676" y="291">2026-03 All hands</text>
+                </g>
+                <rect x="616" y="314" width="240" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="630" y="322" width="11" height="15" rx="2" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+                <text x="652" y="335" font-size="13.5" font-weight="600" fill="#1E293B">2025</text>
+              </g>
+            </svg>
+          </div>
+          <div class="highlight-card-copy">
+            <p class="highlight-num">Move To&hellip;</p>
+            <h3>Move pages to another parent or space</h3>
+            <p>Pick any space you can reach and the page to put them under. Child pages go with their parent, and a clashing title can be renamed on the way.</p>
+          </div>
+        </div>
+
+        <!-- 3 · SORT + KEEP SORTED — the Marketplace hero's "as it is → A to Z" figure. -->
         <div class="highlight-card reveal">
           <div class="highlight-card-media zoomable">
             <button type="button" class="zoom-btn" aria-label="Open the sort figure full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span class="zoom-btn-label">Expand</span></button>
@@ -933,170 +1078,32 @@
             </svg>
           </div>
           <div class="highlight-card-copy">
-            <p class="highlight-num">Sort</p>
-            <h3>Sort child pages in one step</h3>
-            <p>A to Z, Z to A, newest, oldest or recently updated &mdash; for the pages you pick, or every level below. Numbers sort as numbers, so 2 comes before 10.</p>
+            <p class="highlight-num">Sort and Keep Sorted</p>
+            <h3>Sort child pages and keep them in order</h3>
+            <p>Sort A to Z, Z to A, newest, oldest or recently updated. Then turn on Keep sorted for a page, folder or space, and new and renamed pages move into place on their own, usually within seconds. It can take longer on busy sites.</p>
+            <a class="highlight-link" href="/resources/documentation/pageorder/guide/keep-sorted">How Keep sorted works &rarr;</a>
           </div>
         </div>
 
-        <!-- 2 · DRAG AND DROP -->
-        <div class="highlight-card reveal">
-          <div class="highlight-card-media zoomable">
-            <button type="button" class="zoom-btn" aria-label="Open the drag and drop figure full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span class="zoom-btn-label">Expand</span></button>
-            <svg viewBox="0 0 920 413" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Five selected pages dragged together as one card, landing on a drop line between two pages under Policies">
-              <defs>
-                <pattern id="po2Dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1.1" fill="#CBD5E1" opacity="0.5"/></pattern>
-                <linearGradient id="po2Line" gradientUnits="userSpaceOnUse" x1="290" y1="0" x2="618" y2="0"><stop offset="0" stop-color="#3B6CF6"/><stop offset="1" stop-color="#7B4FE8"/></linearGradient>
-                <filter id="po2Shadow" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1E293B" flood-opacity="0.14"/></filter>
-              </defs>
-              <rect width="920" height="413" fill="#F4F7FC"/><rect width="920" height="413" fill="url(#po2Dots)"/>
-              <circle cx="36" cy="34" r="4" fill="#3B6CF6"/>
-              <text x="50" y="39" font-family="Inter,sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#3B6CF6">DRAG AND DROP</text>
-
-              <!-- Selected group -->
-              <text x="72" y="104" font-family="Inter,sans-serif" font-size="13" font-weight="700" letter-spacing="1.6" fill="#3B6CF6">SELECTED</text>
-              <g font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#1F4FC2">
-                <rect x="72" y="118" width="218" height="38" rx="9" fill="#EAF1FF" stroke="#93B4FF"/>
-                <rect x="72" y="166" width="218" height="38" rx="9" fill="#EAF1FF" stroke="#93B4FF"/>
-                <rect x="72" y="214" width="218" height="38" rx="9" fill="#EAF1FF" stroke="#93B4FF"/>
-                <g fill="#3B6CF6"><rect x="88" y="129" width="16" height="16" rx="4"/><rect x="88" y="177" width="16" height="16" rx="4"/><rect x="88" y="225" width="16" height="16" rx="4"/></g>
-                <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M92 137 l3 3 l5.5 -6"/><path d="M92 185 l3 3 l5.5 -6"/><path d="M92 233 l3 3 l5.5 -6"/></g>
-                <g fill="none" stroke="#5B86F0" stroke-width="1.4"><rect x="114" y="129" width="12" height="16" rx="2"/><rect x="114" y="177" width="12" height="16" rx="2"/><rect x="114" y="225" width="12" height="16" rx="2"/></g>
-                <text x="138" y="142">Benefits</text>
-                <text x="138" y="190">Expenses</text>
-                <text x="138" y="238">Holidays</text>
-              </g>
-              <text x="76" y="280" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#64748B">+ 2 more selected</text>
-
-              <!-- Path: group → drag card → drop line -->
-              <g fill="none" stroke="url(#po2Line)" stroke-width="2" stroke-linecap="round">
-                <path d="M290 185 C 320 185, 322 176, 352 176"/>
-                <path d="M532 176 C 580 176, 572 262, 618 262"/>
-              </g>
-
-              <!-- The drag card: what the app shows under the pointer -->
-              <g filter="url(#po2Shadow)">
-                <rect x="358" y="162" width="180" height="40" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
-                <rect x="352" y="156" width="180" height="40" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
-              </g>
-              <g font-family="Inter,sans-serif">
-                <rect x="366" y="168" width="12" height="16" rx="2" fill="none" stroke="#64748B" stroke-width="1.4"/>
-                <text x="388" y="181" font-size="15" font-weight="700" fill="#1E293B">Benefits</text>
-                <rect x="452" y="166" width="70" height="20" rx="10" fill="#3B6CF6"/>
-                <text x="487" y="180" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">+4 more</text>
-              </g>
-
-              <!-- Where it lands -->
-              <g font-family="Inter,sans-serif">
-                <rect x="604" y="84" width="264" height="282" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
-                <text x="626" y="116" font-size="16" font-weight="800" fill="#0F172A">Policies</text>
-                <text x="626" y="136" font-size="12" fill="#64748B">12 child pages</text>
-                <g font-size="14.5" font-weight="600" fill="#1E293B">
-                  <rect x="618" y="152" width="236" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-                  <rect x="618" y="196" width="236" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-                  <rect x="618" y="278" width="236" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-                  <rect x="618" y="322" width="236" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0" opacity="0.6"/>
-                  <g fill="none" stroke="#94A3B8" stroke-width="1.4"><rect x="632" y="161" width="12" height="16" rx="2"/><rect x="632" y="205" width="12" height="16" rx="2"/><rect x="632" y="287" width="12" height="16" rx="2"/><rect x="632" y="331" width="12" height="16" rx="2" opacity="0.6"/></g>
-                  <text x="656" y="174">Code of conduct</text>
-                  <text x="656" y="218">Equipment</text>
-                  <text x="656" y="300">Learning budget</text>
-                  <text x="656" y="344" opacity="0.6">Onboarding</text>
-                </g>
-                <rect x="618" y="260" width="236" height="3.5" rx="1.75" fill="#3B6CF6"/>
-                <circle cx="618" cy="262" r="5.5" fill="#FFFFFF" stroke="#3B6CF6" stroke-width="2.5"/>
-              </g>
-            </svg>
-          </div>
+        <!-- 4 · GREEN ICON — text only: no figure for it yet. -->
+        <div class="highlight-card highlight-card--text reveal">
           <div class="highlight-card-copy">
-            <p class="highlight-num">Drag and Drop</p>
-            <h3>Drag many pages into place at once</h3>
-            <p>Drag across pages to select a group, then drop it on a new spot or onto another page. Nothing changes in Confluence until you save.</p>
-          </div>
-        </div>
-
-        <!-- 3 · MOVE TO… -->
-        <div class="highlight-card reveal">
-          <div class="highlight-card-media zoomable">
-            <button type="button" class="zoom-btn" aria-label="Open the Move to figure full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span class="zoom-btn-label">Expand</span></button>
-            <svg viewBox="0 0 920 413" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three meeting notes selected in Team Handbook, sent with Move to into the top level of another space, Archive">
-              <defs>
-                <pattern id="po3Dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1.1" fill="#CBD5E1" opacity="0.5"/></pattern>
-                <linearGradient id="po3Bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B6CF6"/><stop offset="1" stop-color="#7B4FE8"/></linearGradient>
-                <linearGradient id="po3Line" gradientUnits="userSpaceOnUse" x1="346" y1="0" x2="616" y2="0"><stop offset="0" stop-color="#3B6CF6"/><stop offset="1" stop-color="#7B4FE8"/></linearGradient>
-              </defs>
-              <rect width="920" height="413" fill="#F4F7FC"/><rect width="920" height="413" fill="url(#po3Dots)"/>
-              <circle cx="36" cy="34" r="4" fill="#3B6CF6"/>
-              <text x="50" y="39" font-family="Inter,sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#3B6CF6">MOVE TO&#8230;</text>
-
-              <!-- From: Meeting notes in Team Handbook -->
-              <g font-family="Inter,sans-serif">
-                <rect x="60" y="92" width="290" height="276" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
-                <text x="82" y="124" font-size="16" font-weight="800" fill="#0F172A">Meeting notes</text>
-                <text x="82" y="144" font-size="12" fill="#64748B">Team Handbook</text>
-                <g font-size="14" font-weight="700" fill="#1F4FC2">
-                  <rect x="76" y="160" width="258" height="36" rx="8" fill="#EAF1FF" stroke="#93B4FF"/>
-                  <rect x="76" y="204" width="258" height="36" rx="8" fill="#EAF1FF" stroke="#93B4FF"/>
-                  <rect x="76" y="248" width="258" height="36" rx="8" fill="#EAF1FF" stroke="#93B4FF"/>
-                  <g fill="#3B6CF6"><rect x="90" y="170" width="16" height="16" rx="4"/><rect x="90" y="214" width="16" height="16" rx="4"/><rect x="90" y="258" width="16" height="16" rx="4"/></g>
-                  <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M94 178 l3 3 l5.5 -6"/><path d="M94 222 l3 3 l5.5 -6"/><path d="M94 266 l3 3 l5.5 -6"/></g>
-                  <g fill="none" stroke="#5B86F0" stroke-width="1.4"><rect x="116" y="170" width="12" height="16" rx="2"/><rect x="116" y="214" width="12" height="16" rx="2"/><rect x="116" y="258" width="12" height="16" rx="2"/></g>
-                  <text x="140" y="183">2026-01 All hands</text>
-                  <text x="140" y="227">2026-02 All hands</text>
-                  <text x="140" y="271">2026-03 All hands</text>
-                </g>
-                <rect x="76" y="292" width="258" height="36" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-                <rect x="90" y="302" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
-                <rect x="116" y="302" width="12" height="16" rx="2" fill="none" stroke="#94A3B8" stroke-width="1.4"/>
-                <text x="140" y="315" font-size="14" font-weight="600" fill="#1E293B">2026-04 All hands</text>
-              </g>
-
-              <!-- Move to… -->
-              <g fill="none" stroke="url(#po3Line)" stroke-width="2" stroke-linecap="round">
-                <path d="M334 222 C 360 222, 356 228, 380 228"/>
-                <path d="M508 228 C 560 228, 560 164, 616 164"/>
-              </g>
-              <rect x="380" y="208" width="128" height="40" rx="20" fill="url(#po3Bar)"/>
-              <text x="444" y="233" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Move to&#8230;</text>
-
-              <!-- To: the top level of Archive, another space -->
-              <g font-family="Inter,sans-serif">
-                <rect x="600" y="74" width="272" height="304" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
-                <text x="622" y="106" font-size="16" font-weight="800" fill="#0F172A">Archive</text>
-                <text x="622" y="126" font-size="12" fill="#64748B">Another space</text>
-                <rect x="616" y="146" width="240" height="36" rx="8" fill="#EAF1FF" stroke="#93B4FF"/>
-                <rect x="630" y="156" width="12" height="16" rx="2" fill="none" stroke="#3B6CF6" stroke-width="1.4"/>
-                <text x="654" y="169" font-size="14.5" font-weight="700" fill="#1F4FC2">Top level of Archive</text>
-                <g font-size="13.5" font-weight="600" fill="#2D5BD8">
-                  <rect x="640" y="190" width="216" height="32" rx="8" fill="#F3F7FF" stroke="#C3D5FF"/>
-                  <rect x="640" y="230" width="216" height="32" rx="8" fill="#F3F7FF" stroke="#C3D5FF"/>
-                  <rect x="640" y="270" width="216" height="32" rx="8" fill="#F3F7FF" stroke="#C3D5FF"/>
-                  <g fill="none" stroke="#5B86F0" stroke-width="1.3"><rect x="654" y="198" width="11" height="15" rx="2"/><rect x="654" y="238" width="11" height="15" rx="2"/><rect x="654" y="278" width="11" height="15" rx="2"/></g>
-                  <text x="676" y="211">2026-01 All hands</text>
-                  <text x="676" y="251">2026-02 All hands</text>
-                  <text x="676" y="291">2026-03 All hands</text>
-                </g>
-                <rect x="616" y="314" width="240" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-                <rect x="630" y="322" width="11" height="15" rx="2" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
-                <text x="652" y="335" font-size="13.5" font-weight="600" fill="#1E293B">2025</text>
-              </g>
-            </svg>
-          </div>
-          <div class="highlight-card-copy">
-            <p class="highlight-num">Move To&hellip;</p>
-            <h3>Move pages to another parent or space</h3>
-            <p>Pick any space you can reach and the page to put them under. Child pages go with their parent, and a clashing title can be renamed on the way.</p>
+            <p class="highlight-num">Kept Sorted</p>
+            <h3>See which lists are kept sorted</h3>
+            <p>A green icon marks kept-sorted lists in Page Order&rsquo;s own page tree, and the Keep sorted tab lists every one and lets you turn it off. Confluence&rsquo;s own sidebar does not show the icon. If you want a note on the pages themselves, switch on Show Kept sorted labels on pages. It is off by default.</p>
           </div>
         </div>
       </div>
 
       <!-- Details strip: what the highlights above do not say. -->
       <div class="pp-specs reveal">
-        <div class="pp-spec"><b>1,000 moves</b><span>Per save, each one listed before you save. Sorting every level below is capped at 500 parents instead.</span></div>
-        <div class="pp-spec"><b>Your permissions</b><span>It acts as you, so people only move pages they could already move.</span></div>
-        <div class="pp-spec"><b>Stores nothing</b><span>No database and no background jobs. A save runs while your tab is open.</span></div>
-        <div class="pp-spec"><b>Runs on Atlassian</b><span>Built on Forge &mdash; no external servers, no data leaving Confluence.</span></div>
+        <div class="pp-spec"><b>500 moves</b><span>Per save, each one listed before you save. Sorting every level below is capped at 500 parents instead.</span></div>
+        <div class="pp-spec"><b>Who acts</b><span>Your moves and saves run as you, so you only move pages you could already move. Keep sorted runs in the background as the app, and checks your permission when you set it.</span></div>
+        <div class="pp-spec"><b>IDs and settings only</b><span>Keep sorted saves page, folder and space IDs and its settings in Atlassian&rsquo;s Forge storage on your site. It never stores page titles, names, emails or page content.</span></div>
+        <div class="pp-spec"><b>Runs on Atlassian</b><span>Built on Forge &mdash; no external servers, no data leaving Atlassian.</span></div>
       </div>
       <a class="pp-specs-link" href="/resources/documentation/pageorder/limits">Every limit, and what happens at each &rarr;</a>
+      <a class="pp-specs-link" style="margin-top:10px;" href="/security#apps">Permissions and stored data, app by app &rarr;</a>
     </div>
   </section>
 
@@ -1106,20 +1113,20 @@
       <header class="section-header reveal">
         <p class="eyebrow"><span>How It Works</span></p>
         <h2 class="section-title" id="hiw-heading">Arrange it first. Save when it looks right.</h2>
-        <p class="section-desc">Nothing touches Confluence until you press Save &mdash; every move waits in Unsaved changes first.</p>
+        <p class="section-desc">Nothing touches Confluence until you press Save &mdash; every move is listed in the Save bar first. Keep sorted is the one exception: once it is on, it moves pages by itself.</p>
       </header>
       <div class="hiw-interactive">
         <div class="hiw-tab-list" role="tablist" aria-label="Steps">
           <button class="hiw-tab-btn active" role="tab" aria-selected="true" aria-controls="hiw-panel-0" data-index="0">
             <span class="hiw-tab-num">01</span>
             <div class="hiw-tab-title">Open</div>
-            <p class="hiw-tab-desc">Organize Child Pages in any page&rsquo;s &bull;&bull;&bull; menu, Page Order in the space sidebar, or Apps.</p>
+            <p class="hiw-tab-desc">Organize Child Pages in any page&rsquo;s &bull;&bull;&bull; menu, Page Order for Confluence in the space sidebar, or Apps.</p>
             <div class="hiw-tab-progress"></div>
           </button>
           <button class="hiw-tab-btn" role="tab" aria-selected="false" aria-controls="hiw-panel-1" data-index="1">
             <span class="hiw-tab-num">02</span>
             <div class="hiw-tab-title">Sort</div>
-            <p class="hiw-tab-desc">Sort all, or select pages and sort just those. Every move shows in Unsaved changes.</p>
+            <p class="hiw-tab-desc">Sort all, or select pages and sort just those. Every move shows in the Save bar. Switch on Keep sorted to keep that list in order.</p>
             <div class="hiw-tab-progress"></div>
           </button>
           <button class="hiw-tab-btn" role="tab" aria-selected="false" aria-controls="hiw-panel-2" data-index="2">
@@ -1142,7 +1149,7 @@
               <img src="/assets/img/Page%20Order%20Assets/Open%20-%20Light%20(2000%20x%201088%20px).webp" alt="Step 1 — Open: Organize Child Pages on the Team Handbook space, with the page tree on the left" loading="lazy" width="2000" height="1088">
             </div>
             <div class="hiw-panel" id="hiw-panel-1">
-              <img src="/assets/img/Page%20Order%20Assets/Sort%20-%20Light%20(2000%20x%201088%20px).webp" alt="Step 2 — Sort: the Sort all menu over Policies, with 8 page moves in Unsaved changes" loading="lazy" width="2000" height="1088">
+              <img src="/assets/img/Page%20Order%20Assets/Sort%20-%20Light%20(2000%20x%201088%20px).webp" alt="Step 2 — Sort: the Sort all menu over Policies, listing A to Z, Z to A, newest first, oldest first and recently updated first, with a Sort numbers by value option" loading="lazy" width="2000" height="1088">
             </div>
             <div class="hiw-panel" id="hiw-panel-2">
               <img src="/assets/img/Page%20Order%20Assets/Drag%20-%20Light%20(2000%20x%201088%20px).webp" alt="Step 3 — Drag: five selected pages dragged as one, with a line showing where they land" loading="lazy" width="2000" height="1088">
@@ -1225,28 +1232,42 @@
             <span class="faq-btn-text">Does it follow Confluence permissions?</span>
             <span class="faq-chevron">&#x25BE;</span>
           </button>
-          <div class="faq-answer">Yes. Page Order acts as you, so you only see pages you can already see, and only move pages you could already move by hand. Restricted pages stay out of reach.</div>
+          <div class="faq-answer">Yes. Your moves and saves run as you, so you only see pages you can already see, and only move pages you could already move by hand. Restricted pages stay out of reach. Keep sorted runs in the background as the app, not as a person, so only people who can move pages in the space can turn it on or change it, and Page Order checks that when they do.</div>
         </div>
         <div class="faq-item reveal">
           <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
             <span class="faq-btn-text">How many pages can I move at once?</span>
             <span class="faq-chevron">&#x25BE;</span>
           </button>
-          <div class="faq-answer">Up to <b>1,000</b> page moves per save. Confluence can&rsquo;t move a page with more than 1,000 pages beneath it &mdash; not even with its own Move &mdash; so neither can the app. <a href="/resources/documentation/pageorder/limits">See every limit</a>.</div>
+          <div class="faq-answer">Up to <b>500</b> page moves per save. Confluence can&rsquo;t move a page with more than 1,000 pages beneath it &mdash; not even with its own Move &mdash; so neither can the app. <a href="/resources/documentation/pageorder/limits">See every limit</a>.</div>
         </div>
         <div class="faq-item reveal">
           <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
             <span class="faq-btn-text">What if I close the tab while it&rsquo;s saving?</span>
             <span class="faq-chevron">&#x25BE;</span>
           </button>
-          <div class="faq-answer">The save stops there. Pages already moved stay moved, and nothing else is kept. Open it again and the list shows the order as it is now &mdash; sort or move again and save, and only what is still out of place moves.</div>
+          <div class="faq-answer">The save stops there. Pages already moved stay moved. Open it again and the list shows the order as it is now &mdash; sort or move again and save, and only what is still out of place moves.</div>
         </div>
         <div class="faq-item reveal">
           <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
             <span class="faq-btn-text">Is my Confluence data secure?</span>
             <span class="faq-chevron">&#x25BE;</span>
           </button>
-          <div class="faq-answer">Yes. Built on Atlassian Forge, it runs entirely on Atlassian&rsquo;s own infrastructure. It stores nothing and sends nothing outside Confluence.</div>
+          <div class="faq-answer">Yes. Built on Atlassian Forge, it runs entirely on Atlassian&rsquo;s own infrastructure and sends nothing to any outside server. Keep sorted stores only page, folder and space IDs and its settings, in Atlassian&rsquo;s Forge storage on your site. It never stores page titles, names, emails or page content. <a href="/security#apps">See the permissions and stored data</a>.</div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
+            <span class="faq-btn-text">Does Keep sorted work when no one has Page Order open?</span>
+            <span class="faq-chevron">&#x25BE;</span>
+          </button>
+          <div class="faq-answer">Yes. Once it is on, new and renamed pages move into place on their own, usually within seconds. It can take longer on busy sites. <a href="/resources/documentation/pageorder/guide/keep-sorted">How Keep sorted works</a>.</div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
+            <span class="faq-btn-text">Do I need to approve anything when I update?</span>
+            <span class="faq-chevron">&#x25BE;</span>
+          </button>
+          <div class="faq-answer">Only if you are updating from 3.3.0. Version 4.0.0 added two permissions for Keep sorted: <code>storage:app</code>, so it can save its settings in Atlassian&rsquo;s Forge storage, and <code>read:confluence-content.summary</code>, so it can hear about page changes. Existing customers are asked to accept them when they update. Version 4.1.0 adds no new permissions.</div>
         </div>
         <div class="faq-item reveal">
           <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
@@ -1360,7 +1381,7 @@
 <script>
   // Hero demo — the organizer, looped. Opens on the ready-to-save frame,
   // then replays: sweep to tick three pages → drag them into another page →
-  // Unsaved changes → Save changes → "Moving pages… k of 3" → Saved.
+  // the Save bar (Discard / Save) → "Saving · Moving pages to Time off… k of 3" → Saved.
   (function () {
     const pd = document.getElementById('pd');
     if (!pd) return;
@@ -1377,7 +1398,7 @@
     pd.querySelectorAll('.pd-moves').forEach(el => { el.textContent = MOVES; });
 
     const count = pd.querySelector('#pdCount'), sortLabel = pd.querySelector('#pdSortLabel');
-    const side = pd.querySelector('#pdSide'), save = pd.querySelector('#pdSave');
+    const bar = pd.querySelector('#pdBar'), save = pd.querySelector('#pdSave');
     const prog = pd.querySelector('#pdProg'), progText = pd.querySelector('#pdProgText');
     const cursor = pd.querySelector('#poCursor'), card = pd.querySelector('#pdCard');
     card.querySelector('.pd-ct').textContent = GRAB;
@@ -1404,13 +1425,11 @@
     }
     const tick = (n, on) => { byName[n].querySelector('.pd-cb').classList.toggle('on', on); byName[n].classList.toggle('sel', on); };
     const lift = on => PICK.forEach(n => byName[n].classList.toggle('lifted', on));
-    function panel(state) {
-      if (state) side.dataset.state = state;
-      pd.classList.toggle('has-side', !!state);
-    }
+    // The Save bar: 'dirty', 'saving', 'saved', or empty (nothing to say).
+    function panel(state) { bar.dataset.state = state || ''; }
     function progress(k) {
       prog.style.width = (k / MOVES * 100) + '%';
-      progText.textContent = 'Moving pages… ' + k + ' of ' + MOVES;
+      progText.textContent = 'Moving pages to ' + INTO + '… ' + k + ' of ' + MOVES;
     }
     function cursorAt(x, y) {
       cursor.classList.add('on');
@@ -1431,7 +1450,7 @@
       rows.forEach(r => r.querySelector('.pd-cb').classList.remove('on'));
     }
 
-    // The ready-to-save frame: the pages moved out, Unsaved changes open.
+    // The ready-to-save frame: the pages moved out, the Save bar showing.
     function settle() {
       reset();
       place(END, true);
@@ -1481,7 +1500,7 @@
       at(t, () => { byName[INTO].classList.add('into'); card.classList.add('into'); });
       t += 650;
 
-      // 3. Drop: the pages leave Policies, and Unsaved changes lists the move.
+      // 3. Drop: the pages leave Policies, and the Save bar lists the move.
       at(t, () => {
         card.classList.remove('on', 'into'); byName[INTO].classList.remove('into'); lift(false);
         PICK.forEach(n => tick(n, false));
@@ -1489,7 +1508,7 @@
         byName[INTO].classList.add('landed');
       });
 
-      // 4. Save changes — each move ticks the progress on.
+      // 4. Save — each move ticks the progress on.
       t += 2300;
       at(t, () => cursorTo(save, 40, 10));
       t += 520;

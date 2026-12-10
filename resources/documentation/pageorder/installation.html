@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
   <title>Page Order for Confluence — Installation</title>
-  <meta name="description" content="Installing Page Order for Confluence from the Atlassian Marketplace, the free tier for teams of 10 or fewer, uninstalling, and how to reach support.">
+  <meta name="description" content="Installing Page Order for Confluence from the Atlassian Marketplace, accepting the permissions in an update, the free tier for teams of 10 or fewer, uninstalling, and how to reach support.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/documentation/pageorder/installation">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/resources/documentation/pageorder/installation">
   <meta property="og:title" content="Page Order for Confluence — Installation">
-  <meta property="og:description" content="Installing Page Order for Confluence from the Atlassian Marketplace, the free tier for teams of 10 or fewer, uninstalling, and how to reach support.">
+  <meta property="og:description" content="Installing Page Order for Confluence from the Atlassian Marketplace, accepting the permissions in an update, the free tier for teams of 10 or fewer, uninstalling, and how to reach support.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Page Order for Confluence — documentation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Page Order for Confluence — Installation">
-  <meta name="twitter:description" content="Installing Page Order for Confluence from the Atlassian Marketplace, the free tier for teams of 10 or fewer, uninstalling, and how to reach support.">
+  <meta name="twitter:description" content="Installing Page Order for Confluence from the Atlassian Marketplace, accepting the permissions in an update, the free tier for teams of 10 or fewer, uninstalling, and how to reach support.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -209,7 +209,7 @@
       <h1 style="text-align:center;">Installation</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Installing it, licensing, and how to reach us.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v3.3.0 &mdash; Latest</span>
+        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v4.1.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -248,21 +248,27 @@
 <ol>
 <li>Open <a href="https://marketplace.atlassian.com/apps/1059993353" target="_blank" rel="noopener">Page Order for Confluence</a> on the Atlassian Marketplace, or search for it from <strong>Apps &rarr; Explore more apps</strong> inside Confluence.</li>
 <li>Click <strong>Try it free</strong> and choose your Confluence Cloud site.</li>
-<li>Accept the permissions it asks for: move pages, rename a page whose title is already used in the space it is moving to, read the page tree&rsquo;s order, read pages, folders and spaces, and search. Nothing else is requested, not even app storage &mdash; see <a href="/resources/documentation/pageorder/specs#permissions">Permissions required</a> for what each one does.</li>
-<li>Open it from <strong>Organize Child Pages</strong> in any page&rsquo;s <strong>&bull;&bull;&bull;</strong> menu, from <strong>Page Order</strong> in a space&rsquo;s sidebar, or from <strong>Page Order for Confluence</strong> under <strong>Apps</strong>.</li>
+<li>Accept the permissions it asks for: move pages, rename a page whose title is already used in the space it is moving to, read the page tree&rsquo;s order, read pages, folders and spaces, search, store Keep sorted&rsquo;s settings in Atlassian&rsquo;s own storage, and hear when pages change. Nothing else is requested &mdash; see <a href="/resources/documentation/pageorder/specs#permissions">Permissions required</a> for what each one does.</li>
+<li>Open it from <strong>Organize Child Pages</strong> in any page&rsquo;s <strong>&bull;&bull;&bull;</strong> menu, from <strong>Page Order for Confluence</strong> in a space&rsquo;s sidebar, or from <strong>Page Order for Confluence</strong> under <strong>Apps</strong>.</li>
 </ol>
-<p>There is nothing to set up after that. The app has no settings screen: what each person can do with it is decided by the Confluence permissions they already have &mdash; see the <a href="/resources/documentation/pageorder/admin">Admin guide</a>.</p>
+<p>There is nothing to set up after that. The app has no settings screen: what each person can do with it, Keep sorted included, is decided by the Confluence permissions they already have &mdash; see the <a href="/resources/documentation/pageorder/admin">Admin guide</a>. Keep sorted starts off, and no list is kept sorted until someone turns it on.</p>
+
+<h3 id="updating" style="scroll-margin-top:100px;">Updating from an earlier version</h3>
+<p>Version 4.0.0 added Keep sorted and two permissions: <code>storage:app</code>, so Keep sorted can store its settings in Atlassian&rsquo;s own storage, and <code>read:confluence-content.summary</code>, so it can hear when pages change. A site that already has Page Order has to accept them before it gets the update, and only a Confluence site administrator can. The steps are in the <a href="/resources/documentation/pageorder/admin#accept-update">Admin guide</a>.</p>
 
 <h3 id="licensing" style="scroll-margin-top:100px;">Licensing and the free tier</h3>
 <div class="doc-tip">
 <p><strong>Free for teams of 10 or fewer.</strong> Above that, paid tiers are billed through the Atlassian Marketplace on your existing Atlassian invoice &mdash; there is no separate DataPingo account to create and no card to enter with us.</p>
 </div>
 <p>Page Order is billed per user, on graduated tiers. The free tier covers sites with 10 users or fewer; from 11 users, every user is billed. The <a href="/products/page-order#pricing-heading">pricing calculator</a> on the product page estimates the cost for your user count.</p>
-<p>If the site&rsquo;s subscription is not active, the app says so as soon as it opens, wherever it is opened from: <span class="ui">Page Order needs an active subscription on this site. Ask your Confluence admin to start a trial or subscribe from Manage apps.</span> Pages you have already saved stay exactly where they are.</p>
+<p>If the site&rsquo;s subscription is not active, the app says so as soon as it opens, wherever it is opened from: <span class="ui">This site&rsquo;s Page Order licence isn&rsquo;t active. Page Order is free for teams of 10 or fewer. A Confluence admin can subscribe on the Marketplace Pricing page.</span> Pages you have already saved stay exactly where they are.</p>
 
 <h3 id="uninstalling" style="scroll-margin-top:100px;">Uninstalling</h3>
-<p>Uninstall from <strong>Apps &rarr; Manage apps</strong>. There is nothing to clean up: the app stores nothing, so no data is left behind in Confluence or anywhere else. Pages stay where your last save put them, in Confluence&rsquo;s own page tree order.</p>
-<p>The only thing the app ever keeps is a setting in each person&rsquo;s browser for whether the page tree is shown. It lives in that browser, not in Confluence.</p>
+<p>Uninstall from <strong>Apps &rarr; Manage apps</strong>. Pages stay where your last save, or Keep sorted, put them, in Confluence&rsquo;s own page tree order, and nothing keeps sorting them.</p>
+<ul>
+<li><strong>Keep sorted&rsquo;s settings</strong> (IDs, sort settings, pins, timestamps and counts) live in the app&rsquo;s Forge storage inside Atlassian. Atlassian keeps that storage for 28 days after an uninstall and then deletes it. If you install the app again, it starts with no kept lists.</li>
+<li><strong>Labels</strong> are the one thing left in Confluence. If <span class="ui">Show Kept sorted labels on pages</span> was on, the labels are small properties on the pages, and an uninstall does not remove them. To take them off first, turn that setting off, or use <span class="ui">Turn off all</span> on the <span class="ui">Keep sorted</span> tab, before you uninstall.</li>
+</ul>
 </section>
 
 <section id="support" style="scroll-margin-top:100px;">

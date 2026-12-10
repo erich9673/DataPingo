@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
   <title>Page Order for Confluence — Admin guide</title>
-  <meta name="description" content="Page Order has no settings of its own. These are the Confluence permissions it runs under, how page restrictions apply, and how licensing works.">
+  <meta name="description" content="The Confluence permissions Page Order runs under, who can change Keep sorted, the nine scopes it asks for and how to accept the update, how page restrictions apply, and how licensing works.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/documentation/pageorder/admin">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/resources/documentation/pageorder/admin">
   <meta property="og:title" content="Page Order for Confluence — Admin guide">
-  <meta property="og:description" content="Page Order has no settings of its own. These are the Confluence permissions it runs under, how page restrictions apply, and how licensing works.">
+  <meta property="og:description" content="The Confluence permissions Page Order runs under, who can change Keep sorted, the nine scopes it asks for and how to accept the update, how page restrictions apply, and how licensing works.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Page Order for Confluence — documentation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Page Order for Confluence — Admin guide">
-  <meta name="twitter:description" content="Page Order has no settings of its own. These are the Confluence permissions it runs under, how page restrictions apply, and how licensing works.">
+  <meta name="twitter:description" content="The Confluence permissions Page Order runs under, who can change Keep sorted, the nine scopes it asks for and how to accept the update, how page restrictions apply, and how licensing works.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -207,9 +207,9 @@
         <img src="/assets/img/Page Order Assets/Page Order for Confluence (144 x 144 px).png" alt="Page Order for Confluence" style="width:64px;height:64px;border-radius:14px;box-shadow:0 0 32px rgba(59,106,232,0.25);" width="80" height="80">
       </div>
       <h1 style="text-align:center;">Admin guide</h1>
-      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">The app has no settings of its own. This is what an administrator controls around it.</p>
+      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">The app has one setting of its own, for labels. This is what an administrator controls around it.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v3.3.0 &mdash; Latest</span>
+        <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v4.1.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -242,10 +242,11 @@
     </aside>
 
     <div class="doc-content">
-<section id="acts-as-you" style="scroll-margin-top:100px;">
-<h2>The app acts as you, never as itself</h2>
-<p>Every read, move and rename is made with <strong>your</strong> Confluence account: in the browser while you arrange pages, and in the app&rsquo;s backend while a save runs, acting for the person whose tab started it. The app has no service account, no elevated identity and no way to act for someone who is not using it &mdash; if Confluence would refuse you, it refuses the app.</p>
-<p>That is why there is nothing to configure. Your existing Confluence permissions already describe exactly what the app can do, and it never does more than you could do by hand. Two people opening the same parent can see different pages and be allowed different things.</p>
+<section id="who-acts" style="scroll-margin-top:100px;">
+<h2>Who acts: you, or the app</h2>
+<p>Saves from the organizer &mdash; a sort, a drag, <span class="ui">Move to&hellip;</span> &mdash; are made with <strong>your</strong> Confluence account: in the browser while you arrange pages, and in the app&rsquo;s backend while a save runs, acting for the person whose tab started it. If Confluence would refuse you, it refuses the save.</p>
+<p><strong>Keep sorted is different.</strong> Once it is on, the sorting runs in the background as the app, not as a person, so it carries on when nobody has Page Order open. Your permission is checked when you set it up or change it, as you, and nothing is stored if you couldn&rsquo;t move those pages by hand. There is no impersonation: the app never acts as a named person.</p>
+<p>That is why there is almost nothing to configure. What a person can set up is decided by their own space permissions, and the app is held back by page restrictions like anyone else. Two people opening the same parent can see different pages and be allowed different things.</p>
 </section>
 
 <section id="space-permissions" style="scroll-margin-top:100px;">
@@ -255,7 +256,7 @@
 <thead><tr><th>To</th><th>What you need</th><th>Without it</th></tr></thead>
 <tbody>
 <tr><td>See a space and its pages</td><td>Permission to view the space</td><td>The space is not listed under <strong>Choose a space to organize</strong> or in <strong>Move to&hellip;</strong>, and its pages never appear.</td></tr>
-<tr><td>Change the order, or move pages out of a space</td><td><strong>Space admin</strong>, or <strong>Manage all content</strong> on sites that use space roles &mdash; what Confluence&rsquo;s own Move needs</td><td>You see the order but can&rsquo;t select, drag, sort or save, and a banner says why.</td></tr>
+<tr><td>Change the order, move pages out of a space, or turn Keep sorted on, off or back on</td><td><strong>Space admin</strong>, or <strong>Manage all content</strong> on sites that use space roles &mdash; what Confluence&rsquo;s own Move needs</td><td>You see the order but can&rsquo;t select, drag, sort, save or change Keep sorted, and a banner says why.</td></tr>
 <tr><td>Move pages into another space</td><td>Whatever Confluence asks of you there, checked as each page moves</td><td>Those moves are refused at save and named in the result. Everything else in the save still goes ahead.</td></tr>
 </tbody>
 </table>
@@ -270,6 +271,20 @@
 <li><strong>A page you can view but Confluence won&rsquo;t let you move</strong> is tried at save, refused, and left where it is. The pages around it still move, and the result names it: <span class="ui">6 pages moved. 2 pages couldn&rsquo;t be moved: &ldquo;Travel&rdquo;, &ldquo;Security&rdquo;. They may be restricted, or you may not have permission.</span></li>
 </ul>
 <p>One refused page never stops the rest of a save. Each page is moved on its own, so a save does everything you are allowed to do and lists what it couldn&rsquo;t.</p>
+<p>Keep sorted runs as the app, so a restricted page is a page the <em>app</em> can&rsquo;t move. Keep sorted leaves it where it is, sorts the other pages around it, and the list says so: <span class="ui">&ldquo;Travel&rdquo; is restricted, so Page Order can&rsquo;t move it. The other pages stay sorted around it.</span> If the app loses access to a whole space, sorting there pauses: <span class="ui">Page Order can&rsquo;t move pages in Team Handbook any more, so nothing here is being sorted.</span> A space admin can give Page Order access in the space&rsquo;s permissions.</p>
+</section>
+
+<section id="keep-sorted-admin" style="scroll-margin-top:100px;">
+<h2>Keep sorted, for admins</h2>
+<p>Keep sorted keeps a page, folder or space in order on its own. New and renamed pages move into place usually within seconds, and it can take longer on a busy site. Here is what matters for running it.</p>
+<ul>
+<li><strong>Who can change it.</strong> Anyone who can move pages in the space: a space admin, or <span class="ui">Manage all content</span> where space roles are on. Everyone else can see what is kept sorted but not change it.</li>
+<li><strong>Where to see it.</strong> The <span class="ui">Keep sorted</span> tab in Page Order lists every kept list in a space: its order, what governs it, and its status. A list kept by a rule set further up says so: <span class="ui">Kept sorted, by a rule set further up</span>. A green icon marks kept lists in Page Order&rsquo;s own page tree. Confluence&rsquo;s own sidebar does not show it.</li>
+<li><strong>The label in Confluence.</strong> <span class="ui">Show Kept sorted labels on pages</span> adds a &ldquo;Kept sorted&rdquo; note under the title of kept pages. It is a space setting and it is off by default.</li>
+<li><strong>Turning it off.</strong> You can turn a list off, or use <span class="ui">Turn off all</span> to turn off every kept list you are shown in a space. Pages stay where Keep sorted last put them. <span class="ui">Revert to default</span> turns a list off and puts it back in Confluence&rsquo;s default order, by date created, oldest first.</li>
+<li><strong>If it pauses.</strong> When something keeps rearranging a list, by hand or by another app, Keep sorted stops instead of fighting it and says <span class="ui">Keep sorted is paused.</span> Find what is rearranging the list, then choose <span class="ui">Turn back on</span>.</li>
+<li><strong>What it stores.</strong> IDs, sort settings, pins, timestamps and counts, in Atlassian&rsquo;s own Forge storage. Never page titles, names, account IDs or page content. See <a href="/resources/documentation/pageorder/technical#what-it-stores">App technical information</a>.</li>
+</ul>
 </section>
 
 <section id="confluence-rules" style="scroll-margin-top:100px;">
@@ -278,15 +293,15 @@
 <ul>
 <li><strong>More than 1,000 items beneath a page.</strong> Confluence won&rsquo;t move a page like that at all, not even with its own Move, so it can&rsquo;t go into another page or space. The app marks it <span class="ui">Too big to move out</span>. It can still be dragged up or down among its siblings: the pages around it move instead. Two pages like that can&rsquo;t swap places, so they keep their current order and everything else is arranged around them.</li>
 <li><strong>Titles are unique within a space, ignoring case.</strong> Moving a page into a space that already has its title is refused, so the app asks first: <strong>Rename and move</strong>, to a free title such as &ldquo;Travel (1)&rdquo; like the one Confluence&rsquo;s own Move suggests, or <strong>Leave it out</strong>.</li>
-<li><strong>A page can&rsquo;t go inside one of its own child pages.</strong> That move is left out, and the panel beside the list says why.</li>
+<li><strong>A page can&rsquo;t go inside one of its own child pages.</strong> That move is left out, and the Save bar says why.</li>
 </ul>
 <p>Every limit, and what happens at each, is on the <a href="/resources/documentation/pageorder/limits">Limits</a> page.</p>
 </section>
 
 <section id="install-access" style="scroll-margin-top:100px;">
 <h2>Installation and access</h2>
-<p>Page Order is an <strong>Atlassian Forge</strong> app. It installs site-wide and needs a Confluence site administrator, because Forge apps cannot be installed per space. Once installed it is available to everyone, and what each person can change is decided by their own space permissions, above. There is no settings screen and no admin page.</p>
-<p>It requests seven scopes, and nothing else:</p>
+<p>Page Order is an <strong>Atlassian Forge</strong> app. It installs site-wide and needs a Confluence site administrator, because Forge apps cannot be installed per space. Once installed it is available to everyone, and what each person can change is decided by their own space permissions, above. There is no admin page; the only setting is <span class="ui">Show Kept sorted labels on pages</span>, on the <span class="ui">Keep sorted</span> tab.</p>
+<p>It requests nine scopes, and nothing else:</p>
 <ul>
 <li><span class="scope-flag">write:confluence-content</span> &mdash; to move pages, with Confluence&rsquo;s move API</li>
 <li><span class="scope-flag">write:page:confluence</span> &mdash; to rename a page whose title is already used in the space it is moving to</li>
@@ -295,15 +310,26 @@
 <li><span class="scope-flag">read:folder:confluence</span> &mdash; to read folders&rsquo; titles, parents and dates</li>
 <li><span class="scope-flag">read:space:confluence</span> &mdash; to list spaces, and check whether you can move pages in one</li>
 <li><span class="scope-flag">search:confluence</span> &mdash; to find a page by title in <strong>Move to&hellip;</strong>, count what is beneath a page, and show when each space was last updated</li>
+<li><span class="scope-flag">storage:app</span> &mdash; so Keep sorted can store its settings (IDs, sort settings, pins, timestamps and counts) in Atlassian&rsquo;s own Forge storage</li>
+<li><span class="scope-flag">read:confluence-content.summary</span> &mdash; so Keep sorted hears when a page or folder is created, renamed, moved or otherwise changed, and knows when a kept list needs sorting</li>
 </ul>
-<p>It has no app storage, no database, no triggers and no background jobs, and it sends nothing outside Atlassian &mdash; it carries the <em>Runs on Atlassian</em> badge, so there is no external server to allow-list. A save runs only while the tab that started it stays open. Uninstalling from <strong>Apps &rarr; Manage apps</strong> leaves nothing behind, because nothing was stored; pages stay where the last save put them.</p>
+<p>The last two came with version 4.0.0, the one that added Keep sorted. Page Order doesn&rsquo;t read what is written on a page. It has no impersonation and sends nothing outside Atlassian &mdash; it carries the <em>Runs on Atlassian</em> badge, so there is no external server to allow-list.</p>
+<p>Unlike the organizer, Keep sorted does store things and does run in the background: it keeps its settings in Forge storage, listens for page changes, and sorts from a queue as the app. A save from the organizer still runs only while the tab that started it stays open.</p>
+<h3 id="accept-update" style="scroll-margin-top:100px;">Accepting the updated permissions</h3>
+<p>Because 4.0.0 added two scopes, a site that already has Page Order has to accept them before it gets the update. Only a Confluence site administrator can do that.</p>
+<ol>
+<li>Open <strong>Apps &rarr; Manage apps</strong> and find <strong>Page Order for Confluence</strong>.</li>
+<li>When the update is offered, read the permissions listed, including <code>storage:app</code> and <code>read:confluence-content.summary</code>, and accept them.</li>
+</ol>
+<p>Nobody else needs to do anything. Keep sorted starts off: no list is kept sorted until someone turns it on.</p>
+<p>Uninstalling from <strong>Apps &rarr; Manage apps</strong> removes the app. Pages stay where the last save, or Keep sorted, put them. Atlassian keeps the app&rsquo;s Forge storage for 28 days and then deletes it, and a reinstall starts with no kept lists. See <a href="/resources/documentation/pageorder/installation#uninstalling">Installation</a>.</p>
 <p>The step-by-step install is under <a href="/resources/documentation/pageorder/installation">Get started &rarr; Installation</a>.</p>
 </section>
 
 <section id="licensing" style="scroll-margin-top:100px;">
 <h2>Licensing</h2>
 <p>Page Order is <strong>free for teams of 10 users or fewer</strong>, and billed per user through the Atlassian Marketplace above that, on your existing Atlassian invoice. Billing is Atlassian&rsquo;s &mdash; the app never sees a payment detail, and there is nothing to set up inside it.</p>
-<p>The licence is checked every time the app opens. If the site&rsquo;s subscription is not active &mdash; a trial that ended, or a subscription that lapsed &mdash; every way in shows <span class="ui">Page Order needs an active subscription on this site. Ask your Confluence admin to start a trial or subscribe from Manage apps.</span> and nothing can be sorted or moved. Pages already saved are unaffected: their order is Confluence&rsquo;s own.</p>
+<p>The licence is checked every time the app opens. If the site&rsquo;s subscription is not active &mdash; a trial that ended, or a subscription that lapsed &mdash; every way in shows <span class="ui">This site&rsquo;s Page Order licence isn&rsquo;t active. Page Order is free for teams of 10 or fewer. A Confluence admin can subscribe on the Marketplace Pricing page.</span> and nothing can be sorted or moved. Pages already saved are unaffected: their order is Confluence&rsquo;s own. Keep sorted does nothing until the subscription is active again.</p>
 </section>
       <nav class="doc-prevnext" data-doc-prevnext></nav>
     </div>
