@@ -140,18 +140,20 @@
     }
     .product-hero-note svg { flex-shrink: 0; opacity: 0.85; }
 
-    /* BPC — hero demo, rebuilt 2026-09-28 on the app's own four steps.
-       The old demo was a source card over 25 blank tiles: it showed "25" but
-       hid the two things the product is actually for — every copy gets its
-       OWN title, and they all land where you chose. So this is the app's flow
-       at hero size: Source → Copies ("Name the copies", titled rows) →
-       Location (a destination) → Done (every copy with an Open link).
-       Project B to Project Z is exactly 25 copies of Project A.
-       It opens on a finished frame and replays; click Create to rerun. */
-    .bpc-clone { width: 100%; max-width: 620px; margin-left: auto; user-select: none; position: relative; }
+    /* BPC — hero demo. The app's own four steps, one full screen each:
+       Source (search, pick a page) → Copies (count, titles, clone summary) →
+       Location (space, placement, parent) → Done (a link per copy).
+       Checked screen by screen against the running app. */
+    .bpc-clone { width: 100%; max-width: 620px; margin-left: auto; user-select: none; position: relative;
+      container-type: inline-size; --d-fill: var(--pp-fill); --d-acc: var(--pp-acc); --d-ink: var(--pp-fill-ink);
+      --d-line: rgba(148,163,184,0.18); --d-mute: #8B97AB; --d-soft: #A9B6C8; }
     .bd { position: relative; background: rgba(8,14,26,0.92); border: 1px solid var(--pp-line, rgba(124,192,250,0.45));
-      border-radius: 16px; padding: 16px 18px; box-shadow: 0 26px 60px rgba(0,0,0,0.5); }
-    .bd-rail { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+      border-radius: 16px; padding: 14px; box-shadow: 0 26px 60px rgba(0,0,0,0.5); text-align: left; line-height: 1.35; }
+    .bd ul, .bd ol { list-style: none; margin: 0; padding: 0; }
+    .bd em { font-style: normal; }
+    .bd svg { flex-shrink: 0; }
+
+    .bd-rail { display: flex; align-items: center; gap: 8px; margin: 2px 4px 12px; }
     .bd-step { display: flex; align-items: center; gap: 6px; font-size: 0.66rem; font-weight: 600; color: #7F8CA1;
       white-space: nowrap; transition: color 0.25s; }
     .bd-step i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #334155; font-style: normal;
@@ -159,105 +161,159 @@
       transition: background 0.25s, border-color 0.25s, color 0.25s; }
     .bd-step i svg { width: 10px; height: 10px; display: none; }
     .bd-step.on { color: var(--white); }
-    .bd-step.on i { background: var(--pp-fill); border-color: var(--pp-fill); color: var(--pp-fill-ink); }
+    .bd-step.on i { background: var(--d-fill); border-color: var(--d-fill); color: var(--d-ink); }
     .bd-step.done { color: #B8C4D6; }
     .bd-step.done i { background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.5); color: #6EE7A8; }
     .bd-step.done i b { display: none; } .bd-step.done i svg { display: block; }
-    .bd-rail .sep { flex: 1; height: 1px; background: var(--border); min-width: 10px; }
+    .bd-rail .sep { flex: 1; height: 1px; background: var(--d-line); min-width: 8px; }
 
-    .bd-body { position: relative; }
-    .bd-work, .bd-done { transition: opacity 0.35s ease; }
-    .bd-done { position: absolute; inset: 0; opacity: 0; pointer-events: none; display: flex; flex-direction: column;
-      justify-content: center; gap: 12px; }
-    .bd.is-done .bd-work { opacity: 0; }
-    .bd.is-done .bd-done { opacity: 1; }
+    /* All four screens share one grid cell, so the card never changes height. */
+    .bd-stage { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .bd-screen { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0;
+      opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0s linear 0.2s; }
+    .bd-screen.on { opacity: 1; visibility: visible; transition: opacity 0.2s ease; }
+    .bd-cols { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+    .bd-card { border: 1px solid var(--d-line); border-radius: 11px; background: rgba(255,255,255,0.025); padding: 12px; min-width: 0; }
+    .bd-fill { flex: 1; }
+    .bd-h { margin-bottom: 10px; }
+    .bd-h b { display: block; font-size: 0.88rem; font-weight: 700; color: var(--white); }
+    .bd-h span { display: block; font-size: 0.66rem; color: var(--d-mute); }
+    .bd-lbl { display: block; font-size: 0.62rem; font-weight: 600; color: var(--d-soft); margin: 9px 0 4px; }
+    .bd-h + .bd-lbl { margin-top: 0; }
 
-    .bd-src { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 11px;
-      border: 1px solid var(--border); background: rgba(255,255,255,0.02); margin-bottom: 14px; }
-    .bd-ic { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(56,150,240,0.12); color: var(--pp-acc); }
-    .bd-ic svg { width: 15px; height: 15px; }
-    .bd-src small, .bd-dest small { display: block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: #7F8CA1; }
-    .bd-src > div, .bd-dest > div { flex: 1; min-width: 0; }
-    .bd-src b, .bd-dest b { display: block; font-size: 0.86rem; font-weight: 700; color: var(--white);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bd-chip { margin-left: auto; font-size: 0.62rem; font-weight: 600; color: #A9B6C8; border: 1px solid var(--border);
-      border-radius: 6px; padding: 3px 8px; white-space: nowrap; }
+    /* Source */
+    .bd-input, .bd-combo, .bd-titles .f { display: flex; align-items: center; gap: 8px; height: 31px; padding: 0 10px;
+      border-radius: 7px; border: 1px solid var(--d-line); background: rgba(8,14,26,0.6); font-size: 0.72rem;
+      color: var(--white); transition: border-color 0.2s; }
+    .bd-input svg { width: 13px; height: 13px; color: var(--d-mute); }
+    .bd-input.focus, .bd-combo.focus, .bd-titles .f.focus { border-color: var(--d-fill); }
+    .bd-input .q:empty::before, .bd-combo .v:empty::before, .bd-titles .t:empty::before { content: attr(data-ph); color: #5E6B80; }
+    .bd-filter { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 10px; }
+    .bd-pill { display: inline-flex; align-items: center; gap: 14px; border: 1px solid var(--d-line); border-radius: 7px;
+      padding: 4px 9px; font-size: 0.66rem; color: var(--white); }
+    .bd-pill svg { width: 11px; height: 11px; color: var(--d-mute); }
+    .bd-link { font-size: 0.64rem; font-weight: 600; color: var(--d-acc); }
+    .bd-tr { display: flex; align-items: center; gap: 8px; padding: 0 8px; height: 33px; border-bottom: 1px solid var(--d-line);
+      font-size: 0.72rem; }
+    .bd-th { height: 24px; font-size: 0.6rem; font-weight: 600; color: var(--d-mute); border-top: 1px solid var(--d-line); }
+    .bd-tr .nm { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; }
+    .bd-tr .nm svg { width: 12px; height: 12px; color: var(--d-mute); }
+    .bd-tr .nm em { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--white); font-weight: 600; }
+    .bd-th .nm { color: var(--d-mute); }
+    .bd-tr .sp { width: 70px; font-size: 0.64rem; color: var(--d-mute); }
+    .bd-tr .md { width: 58px; font-size: 0.62rem; color: var(--d-mute); font-variant-numeric: tabular-nums; }
+    .bd-tr .sel-btn { width: 50px; text-align: right; font-size: 0.66rem; font-weight: 700; color: var(--d-acc); white-space: nowrap; }
+    .bd-pages li { transition: background 0.2s; }
+    .bd-pages li.out { display: none; }
+    .bd-pages li.sel { background: rgba(124,192,250,0.14); }
 
-    .bd-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
-    .bd-head b { font-size: 0.84rem; font-weight: 700; color: var(--white); }
-    .bd-head .ct { font-size: 0.7rem; color: #A9B6C8; }
-    .bd-head .ct em { font-style: normal; font-weight: 700; color: var(--pp-acc); font-variant-numeric: tabular-nums; }
-    .bd-head .acts { margin-left: auto; font-size: 0.64rem; font-weight: 600; color: var(--pp-acc); white-space: nowrap; }
-    .bd-titles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-    .bd-titles li { display: flex; align-items: center; gap: 9px; }
-    .bd-titles .n { width: 14px; text-align: right; font-size: 0.62rem; color: #7F8CA1; font-variant-numeric: tabular-nums; flex-shrink: 0; }
-    .bd-titles .f { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 31px; padding: 0 10px;
-      border-radius: 7px; border: 1px solid var(--border); background: rgba(255,255,255,0.02);
-      font-size: 0.76rem; color: var(--white); transition: border-color 0.2s; }
-    .bd-titles .f.focus { border-color: var(--pp-fill); }
+    /* Copies */
+    .bd-count { display: flex; align-items: center; gap: 10px; }
+    .bd-slider { --pos: 29.2%; flex: 1; height: 4px; border-radius: 4px; background: #24324A; position: relative; }
+    .bd-slider::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--pos); border-radius: 4px; background: var(--d-fill); }
+    .bd-slider i { position: absolute; left: var(--pos); top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--d-acc); }
+    .bd-num { width: 40px; text-align: center; border: 1px solid var(--d-line); border-radius: 7px; padding: 4px 0; font-size: 0.74rem; font-weight: 700; color: var(--white); }
+    .bd-range { font-size: 0.62rem; color: var(--d-mute); }
+    .bd-lblrow { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .bd-lblrow .acts { font-size: 0.6rem; font-weight: 600; color: var(--d-acc); white-space: nowrap; }
+    .bd-titles { display: flex; flex-direction: column; gap: 4px; }
+    .bd-titles li.hid { visibility: hidden; }
+    .bd-titles li { display: flex; align-items: center; gap: 7px; }
+    .bd-titles .n { width: 9px; font-size: 0.6rem; color: #7F8CA1; }
+    .bd-titles .f { flex: 1; min-width: 0; height: 24px; border-radius: 6px; font-size: 0.68rem; padding: 0 8px; }
     .bd-titles .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bd-titles .t:empty::before { content: attr(data-ph); color: #5E6B80; }
-    .bd-titles .ok { width: 15px; height: 15px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center;
-      justify-content: center; background: rgba(52,211,153,0.16); color: #6EE7A8; opacity: 0; transform: scale(0.6);
-      transition: opacity 0.2s, transform 0.2s; }
-    .bd-titles .ok svg { width: 9px; height: 9px; }
-    .bd-titles li.copied .ok { opacity: 1; transform: none; }
-    .bd-more { font-size: 0.66rem; color: #8B97AB; padding: 7px 0 0 23px; }
-    .bd-more b { color: #A9B6C8; font-weight: 600; }
 
-    .bd-dest { display: flex; align-items: center; gap: 11px; margin-top: 12px; padding: 10px 12px; border-radius: 11px;
-      border: 1px dashed #2A3A52; transition: border-color 0.3s, background 0.3s; }
-    .bd-dest b { transition: opacity 0.3s; }
-    .bd-dest.set { border-style: solid; border-color: var(--border); background: rgba(255,255,255,0.02); }
-    .bd-dest:not(.set) b, .bd-dest:not(.set) .bd-chip { opacity: 0; }
-    .bd-dest .bd-ic { background: rgba(255,255,255,0.05); color: #A9B6C8; }
+    /* Clone summary, beside Copies and Location as in the app */
+    .bd-sum-t { display: block; font-size: 0.62rem; font-weight: 600; color: var(--d-mute); margin-bottom: 8px; }
+    .bd-sum-row { display: flex; gap: 7px; align-items: flex-start; }
+    .bd-sum-row .ic { width: 13px; height: 13px; margin-top: 2px; color: var(--d-acc); }
+    .bd-sum-row > div { min-width: 0; }
+    .bd-sum-row small { display: block; font-size: 0.58rem; color: var(--d-mute); }
+    .bd-sum-row b { display: block; font-size: 0.68rem; font-weight: 700; color: var(--white); overflow-wrap: anywhere; }
+    .bd-sum-n { display: flex; align-items: center; gap: 9px; margin: 11px 0; font-size: 0.66rem; color: var(--d-soft); }
+    .bd-stack { position: relative; width: 44px; height: 34px; flex-shrink: 0; }
+    .bd-stack i, .bd-stack em { position: absolute; width: 28px; height: 34px; border-radius: 5px; border: 1px solid var(--d-line); background: rgba(255,255,255,0.03); }
+    .bd-stack i:nth-child(2) { left: 8px; }
+    .bd-stack em { left: 16px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700;
+      color: var(--d-acc); background: #13294A; border-color: var(--d-fill); }
+    .bd-rule { border-top: 1px solid var(--d-line); padding-top: 9px; }
+    .bd-sum-total { border-top: 1px solid var(--d-line); margin-top: 9px; padding-top: 9px; font-size: 0.64rem; color: var(--d-mute); }
+    .bd-sum-total em { font-size: 1.05rem; font-weight: 800; color: var(--white); margin-right: 3px; }
 
-    .bd-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
-    .bd-stat { font-size: 0.78rem; font-weight: 600; color: var(--slate); font-variant-numeric: tabular-nums; }
-    .bd-stat b { color: var(--pp-acc); font-weight: 700; }
-    .bd.is-done .bd-foot { opacity: 0; }
-    .bd-foot { transition: opacity 0.3s ease; }
-    .bpc-create { border: none; cursor: pointer; font-family: inherit; font-size: 0.8rem; font-weight: 700;
-      color: var(--pp-fill-ink); background: var(--pp-fill); border-radius: 9px; padding: 9px 16px;
-      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; position: relative;
-      transition: transform 0.12s, box-shadow 0.15s, filter 0.15s; }
+    /* Location */
+    .bd-combo { position: relative; justify-content: space-between; }
+    .bd-combo .v { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bd-combo .chev { width: 12px; height: 12px; color: var(--d-mute); }
+    .bd-menu { position: absolute; left: -1px; right: -1px; top: calc(100% + 4px); z-index: 3; border: 1px solid #2A3A52;
+      border-radius: 8px; background: #111B2D; box-shadow: 0 14px 28px rgba(0,0,0,0.55); opacity: 0; visibility: hidden; }
+    .bd .bd-menu { padding: 4px 0; }
+    .bd-menu li { padding: 6px 11px; font-size: 0.7rem; color: var(--white); }
+    .bd-menu li.hover { background: rgba(124,192,250,0.16); }
+    .bd-combo.open .bd-menu { opacity: 1; visibility: visible; }
+    .bd-org { transition: opacity 0.3s ease; }
+    .bd-org.hide { opacity: 0; visibility: hidden; }
+    .bd-opt { display: flex; align-items: flex-start; gap: 8px; border: 1px solid var(--d-line); border-radius: 8px; padding: 6px 9px; margin-bottom: 5px; }
+    .bd-opt i { width: 11px; height: 11px; margin-top: 2px; border-radius: 50%; border: 1px solid #475569; flex-shrink: 0; }
+    .bd-opt b { display: block; font-size: 0.68rem; font-weight: 700; color: var(--white); }
+    .bd-opt span { display: block; font-size: 0.6rem; color: var(--d-mute); }
+    .bd-opt.on { border-color: var(--d-fill); background: rgba(56,150,240,0.14); }
+    .bd-opt.on i { border: 3px solid var(--d-acc); }
+    .bd-opt.on b, .bd-opt.on span { color: var(--d-acc); }
+
+    /* Footer of Copies and Location */
+    .bd-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; }
+    .bd-back { border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 0.7rem; color: var(--white); }
+    .bd-btn, .bpc-create { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; border: none; border-radius: 8px;
+      padding: 8px 14px; font-family: inherit; font-size: 0.74rem; font-weight: 700; color: var(--d-ink); background: var(--d-fill);
+      position: relative; transition: transform 0.12s, filter 0.15s, background 0.25s, color 0.25s; }
+    .bpc-create { cursor: pointer; }
     .bpc-create svg { width: 13px; height: 13px; }
     .bpc-create:hover { filter: brightness(1.08); }
-    .bpc-create.pressed { transform: scale(0.97); }
-    .bpc-create:focus-visible { outline: 2px solid var(--pp-acc); outline-offset: 3px; }
+    .bd .bd-btn.off, .bd .bpc-create.off { background: #1E293B; color: #64748B; box-shadow: none; }
+    .bd .pressed { transform: scale(0.96); }
+    .bpc-create:focus-visible { outline: 2px solid var(--d-acc); outline-offset: 3px; }
 
-    .bd-done-head { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; margin-bottom: 4px; }
-    .bd-okbig { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      background: rgba(52,211,153,0.16); color: #6EE7A8; }
+    /* Done */
+    .bd-donecard { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .bd-okbig { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: rgba(52,211,153,0.16); color: #6EE7A8; margin-bottom: 8px; }
     .bd-okbig svg { width: 18px; height: 18px; }
-    .bd-done-head b { font-size: 1rem; font-weight: 700; color: var(--white); }
-    .bd-done-head span { font-size: 0.7rem; color: #8B97AB; }
-    .bd-links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-    .bd-links li { display: flex; align-items: center; gap: 9px; padding: 8px 4px; border-bottom: 1px solid var(--border);
-      font-size: 0.76rem; color: var(--white); opacity: 0; transform: translateY(4px); transition: opacity 0.3s, transform 0.3s; }
+    .bd-done-t { font-size: 1rem; font-weight: 700; color: var(--white); }
+    .bd-done-s { font-size: 0.68rem; color: var(--d-mute); }
+    .bd .bd-links { align-self: stretch; margin: 10px 0; border: 1px solid var(--d-line); border-radius: 9px; }
+    .bd-links li { display: flex; align-items: center; gap: 8px; padding: 5px 10px; font-size: 0.7rem; color: var(--white); text-align: left;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.3s, transform 0.3s; }
+    .bd-links li + li { border-top: 1px solid var(--d-line); }
     .bd-links li.in { opacity: 1; transform: none; }
-    .bd-links svg.doc { width: 13px; height: 13px; color: #8B97AB; flex-shrink: 0; }
-    .bd-links .open { margin-left: auto; font-size: 0.68rem; font-weight: 600; color: var(--pp-acc); }
-    .bd-done .bd-more { text-align: center; padding: 0; }
+    .bd-links .doc { width: 12px; height: 12px; color: var(--d-acc); }
+    .bd-links em { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bd-links .open { font-size: 0.66rem; font-weight: 700; color: var(--d-acc); white-space: nowrap; }
 
     .bpc-cursor { position: absolute; top: 0; left: 0; width: 18px; height: 18px; z-index: 6; opacity: 0;
-      transition: transform 0.55s cubic-bezier(0.33,0.9,0.28,1), opacity 0.25s ease; pointer-events: none;
+      transition: transform 0.36s cubic-bezier(0.33,0.9,0.28,1), opacity 0.2s ease; pointer-events: none;
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
     .bpc-cursor.on { opacity: 1; }
     .bpc-cursor svg { width: 18px; height: 18px; display: block; transition: transform 0.12s ease; }
     .bpc-cursor.tap svg { transform: scale(0.8); }
 
-    @media (prefers-reduced-motion: reduce) {
-      .bpc-cursor { display: none; }
-      .bd-work, .bd-done, .bd-links li, .bd-titles .ok { transition: none; }
+    /* Mid widths: give the title fields more room than the summary. */
+    @container (max-width: 560px) {
+      .bd-cols { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+      .bd-titles .f { font-size: 0.65rem; }
     }
-    @media (max-width: 520px) {
-      .bd-head .acts, .bd-src .bd-chip, .bd-dest .bd-chip { display: none; }
+
+    /* Narrow demo (phones, small tablets): one column, no side summary. */
+    @container (max-width: 500px) {
+      .bd-cols { grid-template-columns: minmax(0, 1fr); }
+      .bd-sum, .bd-tr .sp, .bd-tr .md, .bd-lblrow .acts, .bd-opt span { display: none; }
       .bd-step span { display: none; }
       .bd-step.on span { display: inline; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .bpc-cursor { display: none; }
+      .bd-screen, .bd-screen.on, .bd-org, .bd-links li { transition: none; }
+    }
+
     @media (max-width: 900px) {
       /* Stack, and slot the demo between the H1 and the description.
          The demo is a sibling of .product-hero-text, so display:contents
@@ -914,30 +970,82 @@
         </div>
       </div>
 
-      <!-- Hero demo: the app's four steps — one page in, 25 named copies out. -->
-      <div class="bpc-clone" role="img" aria-label="Bulk Page Cloner: the source page Q3 Report — Project A is cloned into 25 copies, each with its own title from Project B to Project Z, placed under Marketing › Reports › Q3 2026, and each copy is listed with a link to open it.">
+      <!-- Hero demo: the app's four steps, one screen each, as the app shows them. -->
+      <div class="bpc-clone" role="img" aria-label="Bulk Page Cloner in four steps. Source: search for and select the page Monthly Performance Report - July 2026. Copies: set eight copies and name them for August 2026 to March 2027. Location: choose the Marketing space and place the copies under the existing page Monthly Performance Reports. Done: eight pages created, each with a link to open it.">
         <div class="bd" id="bd">
           <div class="bd-rail" aria-hidden="true"><div class="bd-step" data-s="0"><i><b>1</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i><span>Source</span></div><span class="sep"></span><div class="bd-step" data-s="1"><i><b>2</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i><span>Copies</span></div><span class="sep"></span><div class="bd-step" data-s="2"><i><b>3</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i><span>Location</span></div><span class="sep"></span><div class="bd-step" data-s="3"><i><b>4</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i><span>Done</span></div></div>
-          <div class="bd-body">
-            <div class="bd-work">
-              <div class="bd-src"><span class="bd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><div><small>Source page</small><b>Q3 Report — Project A</b></div><span class="bd-chip">Marketing</span></div>
-              <div class="bd-head"><b>Name the copies</b><span class="ct"><em>25</em> copies</span><span class="acts">Auto-number · Copy first to all</span></div>
-              <ol class="bd-titles" id="bdTitles"><li><span class="n">1</span><span class="f"><span class="t" data-ph="Title for copy 1">Q3 Report — Project B</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span></li><li><span class="n">2</span><span class="f"><span class="t" data-ph="Title for copy 2">Q3 Report — Project C</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span></li><li><span class="n">3</span><span class="f"><span class="t" data-ph="Title for copy 3">Q3 Report — Project D</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span></li><li><span class="n">4</span><span class="f"><span class="t" data-ph="Title for copy 4">Q3 Report — Project E</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span></li><li><span class="n">5</span><span class="f"><span class="t" data-ph="Title for copy 5">Q3 Report — Project F</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span></li><li><span class="n">6</span><span class="f"><span class="t" data-ph="Title for copy 6">Q3 Report — Project G</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span></li></ol>
-              <div class="bd-more" id="bdMore">+ <b>19 more titles</b> &mdash; Project H to Project Z</div>
-              <div class="bd-dest set" id="bdDest"><span class="bd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Destination</small><b>Marketing › Reports › Q3 2026</b></div><span class="bd-chip">Under a parent</span></div>
+          <div class="bd-stage">
+
+            <div class="bd-screen">
+              <div class="bd-card bd-fill">
+                <div class="bd-h"><b>Choose a page to clone</b><span>Pick the page you want to copy, or paste its link.</span></div>
+                <div class="bd-input" id="bdSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="q" id="bdQuery" data-ph="Search page titles"></span></div>
+                <div class="bd-filter"><span class="bd-pill">All Spaces <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span><span class="bd-link">Have a link? Paste a page URL</span></div>
+                <div class="bd-tr bd-th"><span class="nm">Page</span><span class="sp">Space</span><span class="md">Modified</span><span class="sel-btn"></span></div>
+                <ul class="bd-pages" id="bdPages"><li class="bd-tr"><span class="nm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Launch Checklist</em></span><span class="sp">Product</span><span class="md">12/9/2026</span><span class="sel-btn">Select →</span></li><li class="bd-tr"><span class="nm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Product Roadmap</em></span><span class="sp">Product</span><span class="md">12/8/2026</span><span class="sel-btn">Select →</span></li><li class="bd-tr" data-q="1" id="bdTarget"><span class="nm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Monthly Performance Report - July 2026</em></span><span class="sp">Marketing</span><span class="md">12/8/2026</span><span class="sel-btn">Select →</span></li><li class="bd-tr" data-q="1"><span class="nm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Quarterly Report - Q2 2026</em></span><span class="sp">Marketing</span><span class="md">12/7/2026</span><span class="sel-btn">Select →</span></li><li class="bd-tr"><span class="nm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Inventory Review</em></span><span class="sp">Operations</span><span class="md">12/4/2026</span><span class="sel-btn">Select →</span></li><li class="bd-tr" data-q="1"><span class="nm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Partner Channel Report - July 2026</em></span><span class="sp">Marketing</span><span class="md">12/3/2026</span><span class="sel-btn">Select →</span></li></ul>
+              </div>
             </div>
-            <div class="bd-done" aria-hidden="true">
-              <div class="bd-done-head"><span class="bd-okbig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><b>25 pages created</b><span>In Marketing › Reports › Q3 2026</span></div>
-              <ul class="bd-links" id="bdLinks"><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Q3 Report — Project B<span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Q3 Report — Project C<span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Q3 Report — Project D<span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Q3 Report — Project E<span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Q3 Report — Project F<span class="open">Open ↗</span></li></ul>
-              <div class="bd-more">+ 20 more, each with its own link</div>
+
+            <div class="bd-screen">
+              <div class="bd-cols">
+                <div class="bd-card">
+                  <div class="bd-h"><b>Name the copies</b><span>How many, and what should each be called?</span></div>
+                  <span class="bd-lbl">Number of copies</span>
+                  <div class="bd-count"><span class="bd-slider" id="bdSlider"><i></i></span><span class="bd-num js-count">8</span><span class="bd-range">1–25</span></div>
+                  <div class="bd-lblrow"><span class="bd-lbl">Page titles</span><span class="acts">Auto-number · Copy first to all</span></div>
+                  <ol class="bd-titles" id="bdTitles"><li><span class="n">1</span><span class="f"><span class="t" data-ph="Name copy 1">Monthly Performance Report - August 2026</span></span></li><li><span class="n">2</span><span class="f"><span class="t" data-ph="Name copy 2">Monthly Performance Report - September 2026</span></span></li><li><span class="n">3</span><span class="f"><span class="t" data-ph="Name copy 3">Monthly Performance Report - October 2026</span></span></li><li><span class="n">4</span><span class="f"><span class="t" data-ph="Name copy 4">Monthly Performance Report - November 2026</span></span></li><li><span class="n">5</span><span class="f"><span class="t" data-ph="Name copy 5">Monthly Performance Report - December 2026</span></span></li><li><span class="n">6</span><span class="f"><span class="t" data-ph="Name copy 6">Monthly Performance Report - January 2027</span></span></li><li><span class="n">7</span><span class="f"><span class="t" data-ph="Name copy 7">Monthly Performance Report - February 2027</span></span></li><li><span class="n">8</span><span class="f"><span class="t" data-ph="Name copy 8">Monthly Performance Report - March 2027</span></span></li></ol>
+                </div>
+                <div class="bd-card bd-sum">
+                  <span class="bd-sum-t">Clone summary</span>
+                  <div class="bd-sum-row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><div><small>Source</small><b>Monthly Performance Report - July 2026</b></div></div>
+                  <div class="bd-sum-n"><span class="bd-stack"><i></i><i></i><em class="js-count">8</em></span><span class="js-named">8 copies, named</span></div>
+                  <div class="bd-sum-row bd-rule"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Destination</small><b class="js-dest">Marketing › Monthly Performance Reports</b></div></div>
+                  <div class="bd-sum-total"><em class="js-count">8</em> pages will be created</div>
+                </div>
+              </div>
+              <div class="bd-nav"><span class="bd-back">Back</span><span class="bd-btn" id="bdNext">Continue to location →</span></div>
             </div>
-          </div>
-          <div class="bd-foot">
-            <span class="bd-stat" id="bdStat"><b>25</b> named &middot; <b>1</b> destination</span>
-            <button type="button" class="bpc-create" id="bpcCreate" aria-label="Replay the demo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span id="bdBtn">Create 25 pages</span>
-            </button>
+
+            <div class="bd-screen on">
+              <div class="bd-cols">
+                <div class="bd-card">
+                  <div class="bd-h"><b>Set location</b><span>Choose where the copies are created.</span></div>
+                  <span class="bd-lbl">Space</span>
+                  <div class="bd-combo" id="bdSpace"><span class="v" data-ph="Select a space">Marketing</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    <ul class="bd-menu"><li>Marketing</li><li>Operations</li><li>Product</li></ul></div>
+                  <div class="bd-org" id="bdOrg">
+                    <span class="bd-lbl">Organization</span>
+                    <div class="bd-opt on"><i></i><div><b>As a child of an existing page</b><span>Copies become child pages under a parent you pick.</span></div></div>
+                    <div class="bd-opt"><i></i><div><b>As parent pages in Marketing</b><span>Copies sit at the space root.</span></div></div>
+                    <div class="bd-opt"><i></i><div><b>As child pages of a new parent</b><span>Create a new parent page, then add child pages to it.</span></div></div>
+                    <span class="bd-lbl">Parent page</span>
+                    <div class="bd-combo" id="bdParent"><span class="v" data-ph="Search parent pages">Monthly Performance Reports</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                      <ul class="bd-menu"><li>Monthly Performance Reports</li><li>Quarterly Reports</li></ul></div>
+                  </div>
+                </div>
+                <div class="bd-card bd-sum">
+                  <span class="bd-sum-t">Clone summary</span>
+                  <div class="bd-sum-row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><div><small>Source</small><b>Monthly Performance Report - July 2026</b></div></div>
+                  <div class="bd-sum-n"><span class="bd-stack"><i></i><i></i><em class="js-count">8</em></span><span class="js-named">8 copies, named</span></div>
+                  <div class="bd-sum-row bd-rule"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Destination</small><b class="js-dest">Marketing › Monthly Performance Reports</b></div></div>
+                  <div class="bd-sum-total"><em class="js-count">8</em> pages will be created</div>
+                </div>
+              </div>
+              <div class="bd-nav"><span class="bd-back">Back</span>
+                <button type="button" class="bpc-create" id="bpcCreate" aria-label="Replay the demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="bdBtn">Create 8 pages</span></button>
+              </div>
+            </div>
+
+            <div class="bd-screen">
+              <div class="bd-card bd-fill bd-donecard">
+                <span class="bd-okbig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <b class="bd-done-t">8 pages created</b>
+                <span class="bd-done-s">In Marketing</span>
+                <ul class="bd-links" id="bdLinks"><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Monthly Performance Report - August 2026</em><span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Monthly Performance Report - September 2026</em><span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Monthly Performance Report - October 2026</em><span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Monthly Performance Report - November 2026</em><span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Monthly Performance Report - December 2026</em><span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Monthly Performance Report - January 2027</em><span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Monthly Performance Report - February 2027</em><span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><em>Monthly Performance Report - March 2027</em><span class="open">Open ↗</span></li></ul>
+                <button type="button" class="bpc-create" id="bpcAgain" aria-label="Replay the demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Clone more pages</span></button>
+              </div>
+            </div>
+
           </div>
           <div class="bpc-cursor" id="bpcCursor" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff" stroke="#0b1220" stroke-width="1.2" stroke-linejoin="round"><path d="M5 2.5l14.5 8.2-6.4 1.2 3 6.6-2.7 1.2-3-6.6-4.4 4.6z"/></svg></div>
         </div>
@@ -1450,106 +1558,143 @@
 
 <script src="/js/site.js"></script>
 <script>
-  // Hero demo — the app's four steps, looped. Opens finished, then replays:
-  // name the copies → set the destination → Create → Done, with a link each.
+  // Hero demo — the app's four steps, looped, one screen each:
+  // search and select a page → name the copies → set the location → done.
   (function() {
     const bd = document.getElementById('bd');
     if (!bd) return;
-    const steps = Array.from(bd.querySelectorAll('.bd-step'));
-    const rows = Array.from(bd.querySelectorAll('#bdTitles li'));
-    const fields = rows.map(r => r.querySelector('.f'));
-    const texts = rows.map(r => r.querySelector('.t'));
+    const $ = s => bd.querySelector(s), $$ = s => Array.from(bd.querySelectorAll(s));
+    const steps = $$('.bd-step'), screens = $$('.bd-screen'), cursor = $('#bpcCursor');
+    const search = $('#bdSearch'), query = $('#bdQuery'), pages = $$('#bdPages li'), target = $('#bdTarget');
+    const fields = $$('#bdTitles .f'), texts = $$('#bdTitles .t'), next = $('#bdNext');
     const NAMES = texts.map(t => t.textContent);
-    const more = bd.querySelector('#bdMore'), dest = bd.querySelector('#bdDest');
-    const stat = bd.querySelector('#bdStat'), btn = bd.querySelector('#bpcCreate'), btnLabel = bd.querySelector('#bdBtn');
-    const links = Array.from(bd.querySelectorAll('#bdLinks li'));
-    const cursor = bd.querySelector('#bpcCursor');
+    const rows = $$('#bdTitles li'), slider = $('#bdSlider'), knob = slider.querySelector('i');
+    const DEFAULT = 3, TOTAL = NAMES.length; // the app opens at 3 copies
+    const space = $('#bdSpace'), org = $('#bdOrg'), parent = $('#bdParent');
+    const spaceVal = space.querySelector('.v'), parentVal = parent.querySelector('.v');
+    const spaceItem = space.querySelector('li'), parentItem = parent.querySelector('li');
+    const SPACE = spaceVal.textContent, PARENT = parentVal.textContent;
+    const create = $('#bpcCreate'), createLabel = $('#bdBtn'), again = $('#bpcAgain'), links = $$('#bdLinks li');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const N = 25;
 
     let timers = [];
     const clr = () => { timers.forEach(clearTimeout); timers = []; };
     const at = (ms, fn) => timers.push(setTimeout(fn, ms));
 
-    // Steps before `cur` are done, `cur` is the one in progress.
-    function rail(cur) { steps.forEach((s, i) => { s.classList.toggle('done', i < cur); s.classList.toggle('on', i === cur); }); }
-    function cursorTo(el, dx, dy) {
+    // Show screen n; steps before it are done, n is in progress.
+    function show(n) {
+      screens.forEach((s, i) => s.classList.toggle('on', i === n));
+      steps.forEach((s, i) => { s.classList.toggle('done', i < n); s.classList.toggle('on', i === n); });
+    }
+    const named = (k, n) => $$('.js-named').forEach(e => { e.textContent = k < n ? k + ' of ' + n + ' named' : n + ' copies, named'; });
+    // Slider, counter and the number of title rows move together (range 1–25).
+    function count(n) {
+      $$('.js-count').forEach(e => { e.textContent = n; });
+      slider.style.setProperty('--pos', (n - 1) / 24 * 100 + '%');
+      rows.forEach((r, i) => r.classList.toggle('hid', i >= n));
+    }
+    const dest = v => $$('.js-dest').forEach(e => { e.textContent = v; });
+    function cursorTo(el, fx, dy) {
       const a = bd.getBoundingClientRect(), b = el.getBoundingClientRect();
       cursor.classList.add('on');
-      cursor.style.transform = 'translate(' + (b.left - a.left + dx) + 'px,' + (b.top - a.top + dy) + 'px)';
+      cursor.style.transform = 'translate(' + (b.left - a.left + b.width * fx) + 'px,' + (b.top - a.top + dy) + 'px)';
     }
     function tap() { cursor.classList.add('tap'); setTimeout(() => cursor.classList.remove('tap'), 140); }
+    function press(el) { tap(); el.classList.add('pressed'); setTimeout(() => el.classList.remove('pressed'), 150); }
 
-    // The ready-to-run frame: every copy named, destination chosen.
+    // The filled-in Location screen: what the demo rests on without motion.
     function settle() {
-      bd.classList.remove('is-done');
-      rail(2);
       texts.forEach((t, i) => { t.textContent = NAMES[i]; });
-      rows.forEach(r => r.classList.remove('copied'));
-      fields.forEach(f => f.classList.remove('focus'));
-      more.style.visibility = 'visible';
-      dest.classList.add('set');
-      stat.innerHTML = '<b>25</b> named &middot; <b>1</b> destination';
-      btnLabel.textContent = 'Create 25 pages';
+      count(TOTAL); named(TOTAL, TOTAL);
+      spaceVal.textContent = SPACE; parentVal.textContent = PARENT;
+      org.classList.remove('hide');
+      dest(SPACE + ' › ' + PARENT);
+      next.classList.remove('off'); create.classList.remove('off');
+      createLabel.textContent = 'Create 8 pages';
+      cursor.classList.remove('on');
+      show(2);
+    }
+
+    // Back to an untouched app, on the Source screen.
+    function reset() {
+      query.textContent = '';
+      pages.forEach(p => p.classList.remove('out', 'sel'));
+      texts.forEach(t => { t.textContent = ''; });
+      [search, space, parent].concat(fields).forEach(el => el.classList.remove('focus', 'open'));
+      [spaceItem, parentItem].forEach(li => li.classList.remove('hover'));
+      count(DEFAULT); named(0, DEFAULT);
+      spaceVal.textContent = ''; parentVal.textContent = '';
+      org.classList.add('hide');
+      dest('—');
+      next.classList.add('off'); create.classList.add('off');
+      createLabel.textContent = 'Create 8 pages';
       links.forEach(l => l.classList.remove('in'));
       cursor.classList.remove('on');
+      show(0);
     }
 
     function play() {
       clr();
-      bd.classList.remove('is-done');
-      btn.classList.remove('pressed');
-      rail(1);
-      texts.forEach(t => { t.textContent = ''; });
-      rows.forEach(r => r.classList.remove('copied'));
-      more.style.visibility = 'hidden';
-      dest.classList.remove('set');
-      stat.innerHTML = '<b>0</b> named';
-      btnLabel.textContent = 'Create 25 pages';
-      links.forEach(l => l.classList.remove('in'));
-      cursor.classList.remove('on');
-      if (reduce) { settle(); return; }
+      if (reduce) { settle(); links.forEach(l => l.classList.add('in')); return; }
+      reset();
+      let t = 300;
+      const PACE = 1.27; // one loop is about 16 seconds
+      const step = (ms, fn) => { t += ms * PACE; at(t, fn); };
 
-      // 1. Name the copies, top to bottom — each title typed into its own row.
-      let t = 500;
-      at(t, () => cursorTo(fields[0], 40, 12));
-      t += 420;
-      at(t, () => tap());
-      rows.forEach((r, i) => {
-        const name = NAMES[i];
-        at(t, () => { fields.forEach(f => f.classList.remove('focus')); fields[i].classList.add('focus'); });
-        for (let c = 1; c <= name.length; c++) at(t + c * 14, () => { texts[i].textContent = name.slice(0, c); });
-        t += name.length * 14 + 90;
-        at(t, () => { stat.innerHTML = '<b>' + (i + 1) + '</b> named'; });
+      // 1. Source: search, then Select.
+      step(0, () => cursorTo(search, 0.3, 14));
+      step(330, () => { tap(); search.classList.add('focus'); });
+      const Q = 'report';
+      for (let c = 1; c <= Q.length; c++) step(50, () => { query.textContent = Q.slice(0, c); });
+      step(120, () => pages.forEach(p => { if (!p.dataset.q) p.classList.add('out'); }));
+      step(300, () => cursorTo(target.querySelector('.sel-btn'), 0.6, 8));
+      step(350, () => { tap(); target.classList.add('sel'); });
+      step(250, () => show(1));
+
+      // 2. Copies: drag the slider to 8, title every copy, Continue.
+      step(300, () => cursorTo(knob, 0.5, 5));
+      step(350, () => tap());
+      for (let n = DEFAULT + 1; n <= TOTAL; n++) step(80, () => { count(n); named(0, n); cursorTo(knob, 0.5, 5); });
+      step(250, () => cursorTo(fields[0], 0.45, 9));
+      step(330, () => { tap(); fields[0].classList.add('focus'); });
+      for (let c = 4; c < NAMES[0].length + 4; c += 4) step(30, () => { texts[0].textContent = NAMES[0].slice(0, c); });
+      step(0, () => named(1, TOTAL));
+      NAMES.slice(1).forEach((name, i) => step(110, () => {
+        fields.forEach(f => f.classList.remove('focus')); fields[i + 1].classList.add('focus');
+        texts[i + 1].textContent = name; named(i + 2, TOTAL);
+      }));
+      step(150, () => { fields.forEach(f => f.classList.remove('focus')); next.classList.remove('off'); });
+      step(150, () => cursorTo(next, 0.55, 14));
+      step(350, () => press(next));
+      step(180, () => show(2));
+
+      // 3. Location: space, then where in it, then the parent page.
+      step(350, () => cursorTo(space, 0.4, 14));
+      step(330, () => { tap(); space.classList.add('focus', 'open'); });
+      step(250, () => { cursorTo(spaceItem, 0.3, 10); spaceItem.classList.add('hover'); });
+      step(320, () => {
+        tap(); space.classList.remove('focus', 'open'); spaceVal.textContent = SPACE;
+        org.classList.remove('hide'); dest(SPACE);
       });
-      at(t, () => { fields.forEach(f => f.classList.remove('focus')); more.style.visibility = 'visible'; stat.innerHTML = '<b>25</b> named'; });
-
-      // 2. Location: the destination fills in.
-      t += 450;
-      at(t, () => { rail(2); cursorTo(dest, 60, 14); });
-      at(t + 380, () => { tap(); dest.classList.add('set'); stat.innerHTML = '<b>25</b> named &middot; <b>1</b> destination'; });
-
-      // 3. Create — each copy lands and ticks off; the count runs to 25.
-      t += 1100;
-      at(t, () => cursorTo(btn, 26, 14));
-      t += 420;
-      at(t, () => { tap(); btn.classList.add('pressed'); });
-      at(t + 160, () => { btn.classList.remove('pressed'); cursor.classList.remove('on'); });
-      for (let k = 1; k <= N; k++) at(t + 160 + k * 46, () => {
-        btnLabel.textContent = k < N ? 'Creating…' : 'Create 25 pages';
-        if (k <= rows.length) rows[k - 1].classList.add('copied');
+      step(700, () => cursorTo(parent, 0.4, 14));
+      step(330, () => { tap(); parent.classList.add('focus', 'open'); });
+      step(250, () => { cursorTo(parentItem, 0.4, 10); parentItem.classList.add('hover'); });
+      step(320, () => {
+        tap(); parent.classList.remove('focus', 'open'); parentVal.textContent = PARENT;
+        dest(SPACE + ' › ' + PARENT); create.classList.remove('off');
       });
-      t += 160 + N * 46 + 450;
+      step(300, () => cursorTo(create, 0.55, 14));
+      step(380, () => { press(create); createLabel.textContent = 'Creating…'; create.classList.add('off'); });
 
-      // 4. Done: every copy listed, each with its own link.
-      at(t, () => { rail(3); bd.classList.add('is-done'); });
-      links.forEach((l, k) => at(t + 250 + k * 110, () => l.classList.add('in')));
-      at(t + 4200, play);
+      // 4. Done: a link for every copy.
+      step(600, () => { cursor.classList.remove('on'); show(3); });
+      links.forEach(l => step(60, () => l.classList.add('in')));
+      step(2600, play);
     }
 
-    btn.addEventListener('click', play);
-    settle();
-    if (!reduce) setTimeout(play, 2600);
+    create.addEventListener('click', play);
+    again.addEventListener('click', play);
+    if (reduce) play(); else { settle(); play(); }
   })();
 
 
