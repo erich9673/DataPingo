@@ -35,8 +35,8 @@
 
   function loadVideo() {
     const frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/Ew8wpqPWk1M?autoplay=1&rel=0&modestbranding=1';
-    frame.title = 'Bulk Page Cloner for Confluence — Tutorial';
+    frame.src = 'https://www.youtube-nocookie.com/embed/mi1tyYVWGSQ?autoplay=1&rel=0&modestbranding=1';
+    frame.title = 'Bulk Page Cloner for Confluence — Quick Guide';
     frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     frame.allowFullscreen = true;
     host.replaceChildren(frame);

@@ -1250,6 +1250,18 @@ body.page-404 .nav-actions { display: block; }
   }
 }
 
+/* The ad landing pages (/lp/) fit one desktop screen and have one button, in the
+   left column. iubenda's full-width bottom banner sat on top of it, so there the
+   banner is a narrow card in the bottom-right corner, over the demo instead.
+   861px is where those pages switch to two columns. */
+@media (min-width: 861px) {
+  body.lp #iubenda-cs-banner { justify-content: flex-end !important; }
+  body.lp #iubenda-cs-banner .iubenda-cs-container {
+    width: 100% !important;
+    max-width: 460px !important;
+  }
+}
+
 
 /* ── Page title + subhead (Company, Partners, Resources pages) ───────────────
    The page's own name leads, in the brand blue, so every top-level page opens

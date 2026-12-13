@@ -211,7 +211,7 @@
       <div>
         <p class="lp-app"><img src="/assets/img/Bulk%20Page%20Cloner%20Assets/Bulk%20Page%20Cloner%20for%20Confluence%20(80%20x%2080%20px).png" alt="" width="80" height="80">Bulk Page Cloner for Confluence</p>
         <h1>Clone one Confluence page into 25 copies</h1>
-        <p class="lp-sub">Give every copy its own title and choose where in the page tree it is created &mdash; all on one screen, in one run.</p>
+        <p class="lp-sub">Give every copy its own title and choose where in the page tree it is created &mdash; then create them all in one run.</p>
         <ul class="lp-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Name all 25 copies before anything is created</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Macros, labels and attachments come with every copy</span></li>
@@ -234,7 +234,7 @@
               <div class="bd-dest set" id="bdDest"><span class="bd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Destination</small><b>Marketing › Reports › Q3 2026</b></div><span class="bd-chip">Under a parent</span></div>
             </div>
             <div class="bd-done" aria-hidden="true">
-              <div class="bd-done-head"><span class="bd-okbig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><b>25 copies ready</b><span>In Marketing › Reports › Q3 2026</span></div>
+              <div class="bd-done-head"><span class="bd-okbig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><b>25 pages created</b><span>In Marketing › Reports › Q3 2026</span></div>
               <ul class="bd-links" id="bdLinks"><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Q3 Report — Project B<span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Q3 Report — Project C<span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Q3 Report — Project D<span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Q3 Report — Project E<span class="open">Open ↗</span></li><li><svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Q3 Report — Project F<span class="open">Open ↗</span></li></ul>
               <div class="bd-more">+ 20 more, each with its own link</div>
             </div>
@@ -350,7 +350,7 @@
       at(t, () => { tap(); btn.classList.add('pressed'); });
       at(t + 160, () => { btn.classList.remove('pressed'); cursor.classList.remove('on'); });
       for (let k = 1; k <= N; k++) at(t + 160 + k * 46, () => {
-        btnLabel.textContent = k < N ? 'Creating ' + k + ' / ' + N : 'Create 25 pages';
+        btnLabel.textContent = k < N ? 'Creating…' : 'Create 25 pages';
         if (k <= rows.length) rows[k - 1].classList.add('copied');
       });
       t += 160 + N * 46 + 450;

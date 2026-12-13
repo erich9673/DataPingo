@@ -247,13 +247,13 @@
         <p>Everything starts from one existing page. Most problems here are the URL.</p>
         <div class="ts-item">
           <p class="ts-msg">Invalid Confluence URL format. Expected: &hellip;/wiki/spaces/SPACEKEY/pages/PAGEID/&hellip;</p>
-          <p class="ts-cause">The URL is not a Confluence page address &mdash; often a search result, a shortened link, or a URL copied from the editor rather than the page.</p>
+          <p class="ts-cause">The URL is not a Confluence page address &mdash; often a search result or a shortened link.</p>
           <p class="ts-fix">Open the page you want to clone, then copy the address straight from the browser bar. It should contain <code>/wiki/spaces/</code> and <code>/pages/</code>.</p>
         </div>
         <div class="ts-item">
           <p class="ts-msg">Page with ID &hellip; not found in space &hellip;. Make sure the URL is correct and you have access to this page.</p>
-          <p class="ts-cause">The page ID is well-formed but does not resolve &mdash; the page was moved or deleted, or it is in a space you cannot read.</p>
-          <p class="ts-fix">Open the URL in Confluence yourself. If it does not load there, the app cannot reach it either.</p>
+          <p class="ts-cause">The page could not be found from that address &mdash; often a link copied while editing the page, or a page that was moved or deleted, or is in a space you cannot read.</p>
+          <p class="ts-fix">Open the page in Confluence and copy the address while viewing it, not editing it. If it does not load there, the app cannot reach it either.</p>
         </div>
         <div class="ts-item">
           <p class="ts-msg">Please select a template page first</p>
@@ -291,8 +291,8 @@
           <p class="ts-fix">Choose one: child pages under a parent you pick, child pages under a new parent the app creates, or pages at the space root.</p>
         </div>
         <div class="ts-item">
-          <p class="ts-msg">Please enter a title for the new parent page &nbsp;/&nbsp; Failed to create parent page</p>
-          <p class="ts-cause">You chose to create a new parent but gave it no title, or the parent could not be created &mdash; usually a title conflict or missing permission in that space.</p>
+          <p class="ts-msg">Please enter a title for the new parent page &nbsp;/&nbsp; You might already have a page with the title &ldquo;&hellip;&rdquo; in your space. Please choose a different name to continue. &nbsp;/&nbsp; Failed to create parent page</p>
+          <p class="ts-cause">You chose to create a new parent but gave it no title, the title is already used in that space, or Confluence refused to create the page, for example because you lack permission there.</p>
           <p class="ts-fix">Give the parent a title that does not already exist in the space, and check you can create pages there.</p>
         </div>
       </section>
@@ -302,7 +302,7 @@
         <p>What to expect while a batch is being created.</p>
         <div class="ts-item">
           <p class="ts-msg">Loading is taking longer than expected. Please try again or contact support if this persists.</p>
-          <p class="ts-cause">Reading the space or the template page ran long &mdash; usually a very large space or a slow response from Confluence.</p>
+          <p class="ts-cause">Loading your page list ran long &mdash; usually a very large site or a slow response from Confluence.</p>
           <p class="ts-fix">Try again. If it keeps happening, use <span class="ui">Have a link? Paste a page URL</span> instead &mdash; it loads only that page&rsquo;s space. Tell us which space so we can look at it.</p>
         </div>
         <div class="ts-item">
@@ -312,7 +312,7 @@
         </div>
         <div class="ts-item">
           <p class="ts-msg">Macros or attachments did not come across</p>
-          <p class="ts-cause">Cloning copies content, formatting, images, video, macros, labels and attachments. A macro that points at the original page can still render differently in its new location.</p>
+          <p class="ts-cause">Cloning copies content, formatting, images, video, macros, labels and attachments. It does not copy comments, restrictions, page history or child pages. A macro that points at the original page can still render differently in its new location.</p>
           <p class="ts-fix">Macros that reference a specific page or space by ID keep pointing at the original. Update those on the copies, or use a macro scoped to the current page.</p>
         </div>
       </section>
@@ -327,7 +327,7 @@
         </div>
         <div class="ts-item">
           <p class="ts-msg">N pages did not receive the template&rsquo;s labels; the page content was still copied.</p>
-          <p class="ts-cause">The same cause as ordering above. The pages and their content are intact; only the labels are missing.</p>
+          <p class="ts-cause">Confluence&rsquo;s own copy refused these pages, so the app rebuilt them from its stored copy of the source and then could not add the labels. Rebuilt pages have no attachments either (see below).</p>
           <p class="ts-fix">Add the labels by hand. Affected pages are marked <span class="ui">no labels</span> in the results list, so you do not have to guess which.</p>
         </div>
         <div class="ts-item">
@@ -354,6 +354,11 @@
 
 
 
+
+      <section id="contact" style="scroll-margin-top:100px;">
+        <h2>Contact support</h2>
+        <p>Still stuck? Email <a href="mailto:support@datapingo.com">support@datapingo.com</a> or <a href="https://datapingo.atlassian.net/servicedesk/customer/portals" target="_blank" rel="noopener">open a support request</a>. Support runs Monday to Friday, 9:00 AM to 6:00 PM Eastern Time.</p>
+      </section>
 
       <nav class="doc-prevnext" data-doc-prevnext></nav>
     </div>

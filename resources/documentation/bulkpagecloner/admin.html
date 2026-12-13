@@ -258,8 +258,9 @@
             <tr><td>The <strong>destination</strong> space</td><td>Permission to add pages</td><td>The space is rejected when the copies are created.</td></tr>
           </tbody>
         </table>
-        <p>If a space is unreachable the app says so plainly rather than failing silently: <span class="ui">Space &lsquo;KEY&rsquo; not found or not accessible. Make sure you have permission to view this space.</span></p>
+        <p>If you paste a link to a page in a space you cannot view, the app says so plainly rather than failing silently: <span class="ui">Space &lsquo;KEY&rsquo; not found or not accessible. Make sure you have permission to view this space.</span></p>
         <p>The Step&nbsp;1 page search is <strong>instance-wide</strong>, not scoped to the space you are in &mdash; but it only ever lists pages you already have permission to read, so the search cannot reveal a page you could not otherwise open.</p>
+        <p><strong>Page restrictions are not copied.</strong> Copies of a restricted page start without its restrictions, so add them again if the source had them. Comments, page history and child pages are not copied either.</p>
       </section>
 
       <section id="notifications" style="scroll-margin-top:100px;">
@@ -277,7 +278,7 @@
           <li><span class="scope-flag">read:space:confluence</span> &mdash; to list the spaces you can choose from</li>
           <li><span class="scope-flag">read:label:confluence</span> &mdash; to carry the source page&rsquo;s labels onto each copy</li>
           <li><span class="scope-flag">write:confluence-content</span> &mdash; to attach the copied content</li>
-          <li><span class="scope-flag">storage:app</span> &mdash; to hold your selection between steps</li>
+          <li><span class="scope-flag">storage:app</span> &mdash; to hold a temporary copy of the source page and a short-lived cache of your page list</li>
         </ul>
         <p>The app runs entirely on Atlassian infrastructure, so no data leaves your Confluence site and there is no external server to allow-list. The step-by-step install is under <a href="/resources/documentation/bulkpagecloner/installation">Get started &rarr; Installation</a>.</p>
       </section>

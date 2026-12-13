@@ -85,7 +85,7 @@
           path: 'guide', title: 'User guide',
           blurb: 'Pick a source page, name the copies, choose where they land.',
           children: [
-            { path: 'guide/about-the-app', title: 'About the app', blurb: 'Light and dark mode, and the full video walkthrough.' },
+            { path: 'guide/about-the-app', title: 'About the app', blurb: 'Light and dark mode, and a quick video guide.' },
             { path: 'guide/step-1-source', title: 'Step 1 \u2014 Source', blurb: 'Pick the one page every copy is made from.' },
             { path: 'guide/step-2-copies', title: 'Step 2 \u2014 Copies', blurb: 'How many copies, and what each one is called.' },
             { path: 'guide/step-3-location', title: 'Step 3 \u2014 Location', blurb: 'Which space they land in, and where they sit in the tree.' },
@@ -104,13 +104,13 @@
         { path: 'faq', title: 'FAQ', blurb: 'The questions that come up before, during and after cloning.' },
         { path: 'troubleshooting', title: 'Help and support', blurb: 'Errors the app can show, and what to do about each.' },
         {
-          path: 'release-notes', title: 'Release notes', blurb: 'Every version, newest first.',
+          path: 'release-notes', title: 'Release notes', blurb: 'Every version since 7.0.0, newest first.',
           children: [
             { path: 'release-notes/v10-3-0', title: 'v10.3.0 \u2014 November 11, 2026', blurb: 'A new app icon, redrawn so it reads clearly at the small sizes Confluence uses.' },
             { path: 'release-notes/v10-2-0', title: 'v10.2.0 \u2014 September 3, 2026', blurb: 'Copies now land where you chose, the parent list shows your newest pages first, and the lapsed-license notice links straight to pricing.' },
             { path: 'release-notes/v10-1-0', title: 'v10.1.0 \u2014 August 20, 2026', blurb: 'Runs now report exactly what didn\u2019t carry over, template snapshots are deleted after each run, and the license is checked at clone time.' },
             { path: 'release-notes/v10-0-0', title: 'v10.0.0 \u2014 July 23, 2026', blurb: 'A permissions-only release that removes the unused search:confluence scope. Cloning works exactly as in 9.0.0.' },
-            { path: 'release-notes/v9-0-0', title: 'v9.0.0 \u2014 July 19, 2026', blurb: 'A maintenance release that drops the email-address permission. Cloning, the interface and data handling are unchanged.' },
+            { path: 'release-notes/v9-0-0', title: 'v9.0.0 \u2014 July 19, 2026', blurb: 'A maintenance release that drops the email-address permission and all external network access. Cloning and the interface are unchanged.' },
             { path: 'release-notes/v7-1-0', title: 'v7.1.0 \u2014 July 6, 2026', blurb: 'A ground-up redesign: a guided Source, Copies, Location, Done flow, search-first page picking, and full dark mode.' },
             { path: 'release-notes/v7-0-0', title: 'v7.0.0 \u2014 June 22, 2026', blurb: 'Images, files and embedded video now carry over to every copy, plus a searchable parent picker and faster loading in large spaces.' }
           ]
