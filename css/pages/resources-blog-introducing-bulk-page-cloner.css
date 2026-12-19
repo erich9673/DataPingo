@@ -1,0 +1,173 @@
+    /* 118px top, not 48px. The navbar is position:fixed and 69px tall, so a 48px
+       top padding put the "Back to Updates & Blogs" link underneath it: measured
+       at 375px the link sat at y=43 and a tap at its centre landed on the navbar
+       logo, i.e. "back to the blog" navigated to the home page. The site's own
+       .page-hero uses 130px for exactly this reason. */
+    .blog-post-header {
+      background: var(--black-2);
+      border-bottom: 1px solid var(--border);
+      padding: 118px 48px 40px;
+    }
+    .blog-post-header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .blog-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--teal);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 28px;
+      letter-spacing: 0.01em;
+    }
+    .blog-back-link:hover { opacity: 0.8; }
+    .blog-post-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .blog-app-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #C4B5FD;
+      text-decoration: none;
+    }
+    .blog-category-tag {
+      background: rgba(124,77,204,0.15);
+      border: 1px solid rgba(124,77,204,0.3);
+      color: #C4B5FD;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .blog-post-header h1 {
+      color: var(--white);
+      font-size: 2rem;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      line-height: 1.22;
+      margin: 0 0 22px;
+      letter-spacing: -0.01em;
+    }
+    .blog-post-byline {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.45);
+    }
+    .blog-post-byline strong { color: rgba(255,255,255,0.8); font-weight: 600; }
+    /* was rgba(255,255,255,0.2) = 1.8:1 — the byline, date and read time were
+       barely visible against the header. 0.5 measures 5.2:1. */
+    .blog-post-byline span { color: rgba(255,255,255,0.5); }
+    /* Each item stays on one line instead of breaking "Eric / Huang" into
+       columns. On a phone the "·" separators go and spacing does their job,
+       so a wrapped read time never leaves a dot dangling at a line end. */
+    .blog-post-byline { flex-wrap: wrap; row-gap: 6px; }
+    .blog-post-byline > span { white-space: nowrap; }
+    @media (max-width: 640px) {
+      .blog-post-byline { column-gap: 14px; }
+      .blog-post-byline > span:nth-child(even) { display: none; }
+    }
+
+    /* Article body */
+    .blog-article-body {
+      padding: 52px 48px 80px;
+    }
+    .page-content-max {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .blog-article-body p {
+      color: var(--white);
+      line-height: 1.85;
+      margin-bottom: 22px;
+      font-size: 1rem;
+    }
+    .blog-article-body h2 {
+      color: var(--teal);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 36px 0 16px;
+      scroll-margin-top: 100px;
+    }
+    .blog-article-body ol, .blog-article-body ul {
+      color: var(--white);
+      line-height: 1.9;
+      padding-left: 22px;
+      margin-bottom: 28px;
+      font-size: 0.97rem;
+    }
+    .blog-article-body li { margin-bottom: 8px; }
+    .blog-article-body ul li { color: #C4B5FD; }
+    .blog-article-body strong { color: #C4B5FD; }
+    .blog-figure {
+      margin: 4px 0 34px;
+    }
+    .blog-figure img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .blog-figure figcaption {
+      margin-top: 13px;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--slate);
+      text-align: center;
+    }
+    .blog-callout {
+      border-left: 3px solid var(--purple);
+      padding: 16px 22px;
+      margin-bottom: 36px;
+      background: rgba(124,77,204,0.08);
+      border-radius: 0 10px 10px 0;
+    }
+    .blog-callout p { margin: 0; color: #C4B5FD; font-size: 0.91rem; line-height: 1.75; }
+    .blog-callout a { color: var(--purple-text); font-weight: 600; text-decoration: none; }
+    .blog-callout a:hover { text-decoration: underline; }
+    .blog-cta-box {
+      background: rgba(124,77,204,0.1);
+      border: 1px solid rgba(124,77,204,0.3);
+      border-radius: 14px;
+      padding: 28px 32px;
+    }
+    .blog-cta-box-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .blog-cta-box-header p { margin: 0; font-weight: 700; color: var(--white); font-size: 1rem; }
+    .blog-cta-box a {
+      display: block;
+      color: var(--purple-text);
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    .blog-cta-box a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .blog-post-header { padding: 110px 24px 32px; } /* clears the 69px fixed navbar */
+      .blog-post-header h1 { font-size: 1.5rem; }
+      .blog-article-body { padding: 40px 24px 60px; }
+    }
+  
+    /* Touch targets — both are standalone navigation links in the post header,
+       not inline prose, so the 44px floor applies. Measured 170x22 and 201x21.
+       Padding only, so the header keeps its look. */
+    @media (max-width: 768px) {
+      .blog-back-link { min-height: 44px; }
+      .blog-app-tag   { display: inline-flex; align-items: center; min-height: 44px; }
+    }

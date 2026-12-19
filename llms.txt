@@ -13,7 +13,7 @@ DataPingo's apps run natively inside Confluence Cloud and Jira Cloud on Atlassia
 
 ## How-to
 
-- [How to clone a Confluence page into multiple copies](https://datapingo.com/resources/blog/bulk-copy-confluence-pages-guide): Why Confluence's own Copy makes one copy at a time, and the four-step flow that clones one page into up to 25 named copies with formatting, labels and attachments intact.
+- [How to copy a Confluence page: one copy or 25 at once](https://datapingo.com/resources/blog/bulk-copy-confluence-pages-guide): To copy one Confluence page, open the ••• menu and choose Copy. How to copy a page to another space, and how to make up to 25 named copies at once with Bulk Page Cloner.
 - [Copy one comment across the batch](https://datapingo.com/resources/documentation/bulkcomments/guide/step-2-write-comments#copying): Post the same comment to every Jira issue in a batch, then reword the ones that need it.
 - [Reply to multiple Jira Service Management requests at once](https://datapingo.com/resources/documentation/bulkcomments/guide/service-management): Customer replies, internal notes, or both, across up to 25 requests in one send.
 - [Incident and release updates in Jira](https://datapingo.com/resources/use-cases/incident-and-release-updates): Updating every affected issue after an incident or release, in one pass.
@@ -28,10 +28,10 @@ DataPingo's apps run natively inside Confluence Cloud and Jira Cloud on Atlassia
 - [Bulk Comments for Jira — Specs, Permissions & Security](https://datapingo.com/resources/documentation/bulkcomments/specs): Permissions requested, data handling and the Forge security model.
 - [Bulk Comments for Jira — Release notes](https://datapingo.com/resources/documentation/bulkcomments/release-notes): What changed in each version.
 - [Issue Order for Jira — Documentation](https://datapingo.com/resources/documentation/issueorder): Installation, where to open it, the user guide (select and drag, Move to, sort, priority lanes, review and save), limits, FAQ and release notes.
-- [Issue Order for Jira — Sort child issues](https://datapingo.com/resources/documentation/issueorder/guide/sort): Sort by priority, due date, story points, fix version or the space's own number, date and choice fields, then by a second and a third.
+- [Issue Order for Jira — Sort issues](https://datapingo.com/resources/documentation/issueorder/guide/sort): Sort by priority, due date, story points, fix version or the space's own number, date and choice fields, then by a second and a third.
 - [Issue Order for Jira — FAQ](https://datapingo.com/resources/documentation/issueorder/faq): Setup, permissions, how the order reaches boards and backlogs, saving, pricing, and privacy and security.
 - [Issue Order for Jira — Limits](https://datapingo.com/resources/documentation/issueorder/limits): 1,000 issues per list, three sort levels, Jira's one-level-up parent rule, and moving between company-managed spaces only.
-- [Issue Order for Jira — Specs, Permissions & Security](https://datapingo.com/resources/documentation/issueorder/specs): Its three scopes, how it acts as you, and what it keeps in your browser.
+- [Issue Order for Jira — Specs & security](https://datapingo.com/resources/documentation/issueorder/specs): Its three scopes, how it acts as you, and what it keeps in your browser.
 - [Issue Order for Jira — Release notes](https://datapingo.com/resources/documentation/issueorder/release-notes): What changed in each version.
 - [Bulk Page Cloner for Confluence — Documentation](https://datapingo.com/resources/documentation/bulkpagecloner): Installation, the four-step guide (source, copies, location, done), limits, FAQ and release notes.
 - [Bulk Page Cloner for Confluence — FAQ](https://datapingo.com/resources/documentation/bulkpagecloner/faq): Setup, permissions, what gets copied, @mention notifications, storage, pricing and data handling.
@@ -43,7 +43,7 @@ DataPingo's apps run natively inside Confluence Cloud and Jira Cloud on Atlassia
 - [Page Order for Confluence — Keep sorted](https://datapingo.com/resources/documentation/pageorder/guide/keep-sorted): Keep a list in order: new and renamed pages move into place on their own.
 - [Page Order for Confluence — FAQ](https://datapingo.com/resources/documentation/pageorder/faq): Setup, sorting and moving, Keep sorted, saving, pricing, and privacy and security.
 - [Page Order for Confluence — Limits](https://datapingo.com/resources/documentation/pageorder/limits): 500 page moves per save, Confluence's 1,000-items-beneath rule, unique titles, the Keep sorted limits, and rate limits.
-- [Page Order for Confluence — Specs, Permissions & Security](https://datapingo.com/resources/documentation/pageorder/specs): Its scopes, who the app acts as (you for saves, the app itself for Keep sorted), and what it stores (IDs and sort settings only, inside Atlassian).
+- [Page Order for Confluence — Specs & security](https://datapingo.com/resources/documentation/pageorder/specs): Its scopes, who the app acts as (you for saves, the app itself for Keep sorted), and what it stores (IDs and sort settings only, inside Atlassian).
 - [Page Order for Confluence — Release notes](https://datapingo.com/resources/documentation/pageorder/release-notes): What changed in each version.
 
 ## Blog

@@ -1,0 +1,190 @@
+/* ── ABOUT ──────────────────────────────── */
+.about-hero-inner {
+  padding: 72px 48px 80px;
+  text-align: left;
+}
+.about-hero-inner h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+.about-hero-inner .hero-sub {
+  font-size: 1.15rem;
+  max-width: 560px;
+}
+.about-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .about-split { grid-template-columns: 1fr; gap: 40px; }
+  .about-hero-inner { padding: 80px 24px 48px; text-align: left; }
+}
+.about-pull-quote {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--white);
+  border-left: 3px solid var(--teal);
+  padding-left: 28px;
+  letter-spacing: -0.01em;
+}
+.founder-card {
+  background: var(--black-2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 32px;
+}
+.founder-card h2 {
+  /* was an <h3>, which picked up .page-section h3's 28px top margin in
+     aurora.css; pinned here so the heading-level fix is visually invisible */
+  margin-top: 28px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.founder-card .role {
+  font-size: 0.82rem;
+  color: var(--teal);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.founder-card .bio {
+  font-size: 0.9rem;
+  color: var(--slate);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.founder-card .founder-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.founder-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--teal);
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.founder-link:hover { opacity: 0.75; }
+
+.product-cards-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));   /* four apps: two by two */
+  gap: 24px;
+  margin-top: 40px;
+}
+@media (max-width: 640px) { .product-cards-row { grid-template-columns: 1fr; } }
+.product-feature-card {
+  border-radius: 18px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-decoration: none;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.product-feature-card:hover { transform: translateY(-4px); }
+.product-feature-card.teal-card {   /* Bulk Page Cloner: sky blue since 2026-10-30 */
+  background: rgba(56,150,240,0.06);
+  border: 1px solid rgba(124,192,250,0.28);
+}
+.product-feature-card.teal-card:hover { box-shadow: 0 12px 40px rgba(56,150,240,0.14); }
+.product-feature-card.teal-card .card-arrow { color: #7CC0FA; }
+.product-feature-card.purple-card {   /* Bulk Comments: purple since 2026-10-30 */
+  background: rgba(147,51,234,0.07);
+  border: 1px solid rgba(192,132,252,0.3);
+}
+.product-feature-card.purple-card:hover { box-shadow: 0 12px 40px rgba(147,51,234,0.15); }
+.product-feature-card img { width: 52px; height: 52px; object-fit: contain; }
+.product-feature-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0;
+}
+.product-feature-card p {
+  font-size: 0.88rem;
+  color: var(--slate);
+  margin: 0;
+  line-height: 1.65;
+  flex: 1;
+}
+.product-feature-card .card-arrow {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--teal);
+}
+.product-feature-card.purple-card .card-arrow { color: #D8B4FE; }
+.product-feature-card.azure-card {
+  background: rgba(59,106,232,0.07);
+  border: 1px solid rgba(110,150,250,0.3);
+}
+.product-feature-card.azure-card:hover { box-shadow: 0 12px 40px rgba(59,106,232,0.15); }
+.product-feature-card.azure-card .card-arrow { color: #93B4FF; }
+.product-feature-card.violet-card {
+  background: rgba(124,58,237,0.07);
+  border: 1px solid rgba(167,139,250,0.3);
+}
+.product-feature-card.violet-card:hover { box-shadow: 0 12px 40px rgba(124,58,237,0.15); }
+.product-feature-card.violet-card .card-arrow { color: #C4B5FD; }
+
+.principles-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+@media (max-width: 640px) { .principles-row { grid-template-columns: 1fr; gap: 20px; } }
+.principle-item {
+  padding: 0;
+}
+.principle-item .label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.principle-item h3 { margin-top: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.principle-item p {
+  font-size: 0.88rem;
+  color: var(--slate);
+  line-height: 1.65;
+}
+.about-cta-box {
+  background: var(--black-2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 52px 48px;
+  text-align: center;
+}
+.about-cta-box h2 {
+  font-size: 1.8rem;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+.about-cta-box p {
+  color: var(--slate);
+  margin-bottom: 28px;
+  font-size: 1rem;
+}

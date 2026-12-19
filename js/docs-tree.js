@@ -333,9 +333,9 @@
 
   // ── 2b. Search and the phone bar ──────────────────────────────────────────
   // Both live in docs-nav.js, loaded from here so no page needs another tag.
-  if (!document.querySelector('script[src="/js/docs-nav.js"]')) {
+  if (!document.querySelector('script[src="/js/docs-nav.min.js"], script[src="/js/docs-nav.js"]')) {
     const sc = document.createElement('script');
-    sc.src = '/js/docs-nav.js';
+    sc.src = '/js/docs-nav.min.js';
     sc.defer = true;
     document.head.appendChild(sc);
   }
@@ -368,6 +368,9 @@
   // ── 4. Prev / next ────────────────────────────────────────────────────────
   const pnHost = document.querySelector('[data-doc-prevnext]');
   if (pnHost && current) {
+    // The links are pre-rendered into the page (scripts/build-docs-static-nav.mjs)
+    // so crawlers see them; clear them before drawing, or they appear twice.
+    pnHost.textContent = '';
     const i = flat.indexOf(current);
     const make = (p, dir) => {
       const a = el('a', 'doc-prevnext-link doc-prevnext-link--' + dir);

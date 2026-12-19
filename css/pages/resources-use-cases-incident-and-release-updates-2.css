@@ -1,0 +1,6 @@
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;}
+    /* Touch targets — standalone sidebar/CTA links, measured 322x23 and 171x24. */
+    @media (max-width: 768px) {
+      .uc-sidebar-app-link,
+      .uc-btn-link { display: inline-flex; align-items: center; min-height: 44px; }
+    }

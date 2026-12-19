@@ -30,11 +30,35 @@ products/               product pages
 company/  partners/     about, careers, contact, partner programs
 resources/              blog, use cases, documentation
 privacy · terms · security · sla · support · 404
-css/aurora.css          the entire shared stylesheet (dark "aurora" theme)
+css/aurora.css          the shared stylesheet (dark "aurora" theme)
+css/pages/ js/pages/    page-scoped styles and scripts
+scripts/                build scripts (minify, docs nav, breadcrumbs)
 assets/                 images; brand marks live in "assets/Company Logo/"
 ```
 
-Page-scoped CSS and JS are inlined per page; only shared styles live in `css/aurora.css`.
+Page-scoped CSS and JS live in `css/pages/` and `js/pages/`, named after the page. Analytics
+(the GA4 helper, GTM, the consent-gated ChatGPT pixel and the Marketplace click tracker) is
+one shared file, `js/analytics.js`, loaded first in every page's `<head>`.
+
+## Build steps (no bundler)
+
+Pages load the **minified** copies (`*.min.css`, `*.min.js`). After editing any file in
+`css/` or `js/`, rebuild them, or the live site keeps serving the old code:
+
+```bash
+npm run build:assets      # writes the .min files next to each source file
+npm run check:assets      # exits 1 if any .min file is out of date
+```
+
+After adding, moving or renaming a documentation page in `js/docs-tree.js`, also run:
+
+```bash
+npm run build:docs-nav                       # pre-renders the docs sidebar + prev/next links
+node scripts/build-docs-breadcrumbs.mjs      # breadcrumb structured data
+```
+
+The docs sidebar is pre-rendered so crawlers that don't run JavaScript can still reach
+every guide page; `docs-tree.js` redraws it in the browser.
 
 ## Deployment
 

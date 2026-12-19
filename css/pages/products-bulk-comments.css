@@ -1,0 +1,779 @@
+    /* ── BULK COMMENTS PRODUCT PAGE — purple accent (indigo until 2026-10-30; Jira apps are purple) ── */
+    body { background: var(--black); }
+
+    /* Hero */
+    .product-hero {
+      padding: 140px 0 100px;
+      /* Own the first screen. Without this the hero is only as tall as its content,
+         so on a tall monitor the Highlights eyebrow and headline peek in under the
+         demo — the reader meets the next section before they have finished the
+         first one. Bulk Page Cloner cleared the fold by accident (its 25-tile grid
+         is ~90px taller than this demo); this makes it deliberate on both.
+         Content stays top-aligned, so the slack lands as extra room at the foot of
+         the hero rather than shifting the H1 off the shared baseline. */
+      min-height: 100vh; min-height: 100dvh;
+      position: relative; overflow: hidden;
+    }
+    .product-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 30% 0%, rgba(147,51,234,0.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .product-hero-inner {
+      /* 1280 to match .section-wrap, which every section below the hero uses.
+         At 1200 the hero was the one inset block on the page — its H1 started
+         ~40px right of every heading under it. Widening it lines the hero up
+         with the rest of the page and hands the whole 80px to the demo, which
+         needs it most: it carries a two-pane layout once the panel opens. */
+      max-width: 1280px; margin: 0 auto; padding: 0 48px;
+      /* 520px is a hard floor, not a preference: the two hero buttons measure
+         518px side by side and wrap to two lines below that. */
+      display: grid; grid-template-columns: 520px minmax(0,1fr);
+      gap: 48px;
+      /* `start`, not `center`. With center, whichever column is taller sets the row
+         height and the other floats to the middle — and the demo panels differ in
+         height between product pages, so the copy sat 70px lower on one than the
+         other. Pinning the text to the top lands every H1 at the same y. */
+      align-items: start;
+    }
+    /* The H1 kept scaling with the viewport (4.5vw) while its column is a fixed
+       520px, so past ~1500px wide "Bulk Comments" outgrew the column and broke to
+       three lines. It needs 485px at the capped size; 520 is the column. */
+    /* Top, not centre. The demo used to be ~506px in a 620px row, where centring
+       read as balanced. It is 489px now and the copy column is shorter than it
+       was too, so centring left the card visibly sagging — its bottom edge sat
+       111px below the last button. Starting it at the top also lands it on the
+       same y as Bulk Page Cloner's demo, whose taller card effectively fills the
+       row, so the two product heroes open identically. */
+    .product-hero-inner > :last-child { align-self: start; }
+
+    /* Centre the hero's content in whatever slack min-height:100vh creates, so a
+       tall monitor gets balanced air above and below rather than a 460px void at
+       the foot of the hero.
+       width:100% is load-bearing: as a flex item .product-hero-inner's auto
+       horizontal margins suppress stretch, and shrink-to-fit sizing of a grid with
+       a minmax(0,1fr) track is not worth leaving to chance.
+       min-height pins the grid row to the taller of the two demos (618px on Bulk
+       Page Cloner vs 506 here), so the centring offset works out identical on both
+       product pages and the H1s still share a baseline — the same reason the row
+       uses align-items:start. */
+    @media (min-width: 901px) {
+      .product-hero { display: flex; flex-direction: column; justify-content: center; }
+      .product-hero-inner { width: 100%; min-height: 620px; }
+    }
+    .product-hero-text {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 28px;
+    }
+    .product-hero-meta {
+      display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap;
+    }
+    /* Badges travel together so they can stack beside the icon on narrow screens. */
+    .product-hero-badges {
+      display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap;
+    }
+
+    .product-hero-icon {
+      width: 72px; height: 72px; border-radius: 18px;
+      box-shadow: 0 0 32px rgba(147,51,234,0.3);
+    }
+    .product-hero-tag {
+      display: inline-flex; align-items: center;
+      background: rgba(147,51,234,0.1); border: 1px solid rgba(147,51,234,0.28);
+      color: #D8B4FE; padding: 5px 14px; border-radius: 100px;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .product-hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.6rem, 4.5vw, 4.2rem);
+      font-weight: 800; color: var(--white);
+      letter-spacing: -0.04em; line-height: 1.08; margin: 0;
+    }
+    .product-hero-sub {
+      font-size: 1.15rem; color: var(--slate); line-height: 1.8;
+      max-width: 520px; margin: 0;
+    }
+    .product-hero-actions {
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .product-hero-note {
+      font-size: 0.875rem; color: var(--slate); margin: 2px 0 0;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .product-hero-note svg { flex-shrink: 0; opacity: 0.85; }
+
+    /* Bulk Comments — hero demo, rebuilt 2026-09-28 in the same language as
+       Bulk Page Cloner's, then brought back to the app's real Step 2 layout:
+       the step rail (Select → Comment → Send); a collapsed issue navigator on
+       the left that peeks open on hover, exactly as the app's does; one card
+       per issue with slim comment fields and the STATUS control at the card's
+       FOOT, under the comment (4.7.0+); and the read-only Details panel, which
+       PUSHES in on the right and follows the card being written. A service
+       request carries two fields — reply to the customer, internal note.
+       Opens on a finished frame, replays, ends on the app's Send screen. */
+    .hv-fit { width: 100%; max-width: 620px; margin-left: auto; position: relative; user-select: none; }
+    .cd { position: relative; background: rgba(12,11,30,0.92); border: 1px solid var(--pp-line, rgba(192,132,252,0.5));
+      border-radius: 16px; padding: 16px 18px; box-shadow: 0 26px 60px rgba(0,0,0,0.5); }
+    .cd-rail { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .cd-step { display: flex; align-items: center; gap: 6px; font-size: 0.66rem; font-weight: 600; color: #8189A6; white-space: nowrap; }
+    .cd-step i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #353B5C; font-style: normal;
+      display: flex; align-items: center; justify-content: center; font-size: 0.56rem; font-weight: 700; color: #8189A6;
+      transition: background 0.25s, border-color 0.25s, color 0.25s; }
+    .cd-step i svg { width: 10px; height: 10px; display: none; }
+    .cd-step.on { color: var(--white); }
+    .cd-step.on i { background: #9333EA; border-color: #9333EA; color: #fff; }
+    .cd-step.done { color: #BCC3DB; }
+    .cd-step.done i { background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.5); color: #6EE7A8; }
+    .cd-step.done i b { display: none; } .cd-step.done i svg { display: block; }
+    .cd-rail .sep { flex: 1; height: 1px; background: var(--border); min-width: 10px; }
+
+    .cd-body { position: relative; }
+    .cd-work, .cd-done { transition: opacity 0.35s ease; }
+    .cd-done { position: absolute; inset: 0; opacity: 0; pointer-events: none; display: flex; flex-direction: column;
+      justify-content: center; gap: 11px; }
+    .cd.is-done .cd-work { opacity: 0; }
+    .cd.is-done .cd-done { opacity: 1; }
+
+    /* Step 2: navigator strip | cards | Details panel */
+    .cd-stage { position: relative; display: flex; gap: 10px; align-items: stretch; }
+    .cd-strip { flex: 0 0 22px; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 8px 0;
+      border: 1px solid var(--border); border-radius: 9px; background: rgba(255,255,255,0.02); }
+    .cd-strip .chev { font-size: 0.7rem; color: #8189A6; line-height: 1; margin-bottom: 2px; }
+    .cd-strip i { width: 6px; height: 6px; border-radius: 50%; background: #3A4063; transition: background 0.25s; }
+    .cd-strip i.ready { background: #34D399; }
+    .cd-strip i.cur { box-shadow: 0 0 0 3px rgba(147,51,234,0.35); }
+    .cd-col { flex: 1; min-width: 0; }
+    .cd-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .cd-head b { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #8189A6; }
+    .cd-head .clr { margin-left: auto; font-size: 0.6rem; font-weight: 600; color: #A3AACB; border: 1px solid var(--border);
+      border-radius: 6px; padding: 3px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+    .cd-list { display: flex; flex-direction: column; gap: 8px; }
+    .cd-card { border: 1px solid var(--border); border-radius: 11px; padding: 9px 11px 9px; background: rgba(255,255,255,0.02);
+      transition: border-color 0.2s, box-shadow 0.2s; }
+    .cd-card.act { border-color: rgba(192,132,252,0.55); box-shadow: inset 2px 0 0 #9333EA; }
+    .cd-top { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; min-width: 0; }
+    .cd-ico { width: 13px; height: 13px; border-radius: 3px; flex-shrink: 0; }
+    .cd-key { font-size: 0.6rem; font-weight: 700; color: #fff; background: #7E22CE; border-radius: 5px; padding: 3px 6px;
+      font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .cd-det { font-size: 0.62rem; font-weight: 700; color: #D8B4FE; flex-shrink: 0; padding: 1px 4px; border-radius: 4px;
+      transition: background 0.2s; }
+    .cd-det.on { background: rgba(147,51,234,0.22); color: #F3E8FF; }
+    .cd-title { flex: 1; min-width: 0; font-size: 0.78rem; font-weight: 700; color: var(--white);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cd-f { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 9px; border-radius: 7px;
+      border: 1px solid rgba(192,132,252,0.28); background: rgba(147,51,234,0.05); font-size: 0.74rem; color: var(--white);
+      transition: border-color 0.2s; }
+    .cd-f + .cd-f { margin-top: 6px; }
+    .cd-f.int { border-color: rgba(240,173,78,0.4); background: rgba(240,173,78,0.05); }
+    .cd-f.focus { border-color: #C084FC; }
+    .cd-f.int.focus { border-color: #F0AD4E; }
+    .cd-tag { font-size: 0.56rem; font-weight: 700; border-radius: 4px; padding: 2px 6px; flex-shrink: 0; white-space: nowrap;
+      background: rgba(147,51,234,0.2); color: #E9D5FF; }
+    .cd-f.int .cd-tag { background: rgba(240,173,78,0.18); color: #F7C983; }
+    .cd-t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cd-t:empty::before { content: 'Write your comment\2026'; color: #626B8A; }
+    .cd-ok { width: 15px; height: 15px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(52,211,153,0.16); color: #6EE7A8; opacity: 0; transform: scale(0.6); transition: opacity 0.2s, transform 0.2s; }
+    .cd-ok svg { width: 9px; height: 9px; }
+    .cd-card.sent .cd-ok { opacity: 1; transform: none; }
+    /* Status lives at the FOOT of the card, under the comment — the app's layout. */
+    .cd-sfoot { display: flex; align-items: center; gap: 7px; margin-top: 7px; }
+    .cd-sfoot small { font-size: 0.54rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #737C9A; }
+    .cd-lz { font-size: 0.54rem; font-weight: 800; letter-spacing: 0.045em; text-transform: uppercase; padding: 3px 6px;
+      border-radius: 4px; white-space: nowrap; flex-shrink: 0; transition: background 0.3s, color 0.3s; }
+    .cd-lz.todo { background: rgba(161,171,188,0.18); color: #B6C2CF; }
+    .cd-lz.prog { background: rgba(38,132,255,0.22); color: #85B8FF; }
+    .cd-lz.rev  { background: rgba(135,119,217,0.26); color: #C9BDFF; }
+    .cd-lz.pop { animation: cdPop 0.6s ease-out; }
+    @keyframes cdPop { 35% { box-shadow: 0 0 0 4px rgba(199,210,254,0.22); } }
+    .cd-sfoot .car { font-size: 0.6rem; color: #737C9A; }
+    .cd-more { font-size: 0.66rem; color: #8B93AE; padding: 8px 0 0 2px; }
+    .cd-more b { color: #B3BAD3; font-weight: 600; }
+
+    /* The navigator, peeking out over the cards on hover. */
+    .cd-nav { position: absolute; left: 0; top: 0; bottom: 0; width: 236px; z-index: 4; border-radius: 10px;
+      background: #15142E; border: 1px solid rgba(192,132,252,0.35); box-shadow: 14px 0 30px rgba(0,0,0,0.45);
+      padding: 9px 0; opacity: 0; transform: translateX(-10px); pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease; overflow: hidden; }
+    .cd.peek .cd-nav { opacity: 1; transform: none; }
+    .cd-nav-h { display: flex; justify-content: space-between; padding: 0 12px 7px; font-size: 0.6rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #8189A6; }
+    .cd-nav ul { list-style: none; margin: 0; padding: 0; }
+    .cd-nav li { display: grid; grid-template-columns: 8px 1fr; gap: 2px 8px; align-items: center; padding: 6px 12px;
+      transition: background 0.15s; }
+    .cd-nav li.hot { background: rgba(147,51,234,0.16); box-shadow: inset 2px 0 0 #9333EA; }
+    .cd-nav li i { width: 6px; height: 6px; border-radius: 50%; background: #3A4063; }
+    .cd-nav li i.ready { background: #34D399; }
+    .cd-nav li b { font-size: 0.66rem; font-weight: 700; color: #D8B4FE; }
+    .cd-nav li b em { font-style: normal; font-weight: 600; color: #6EE7A8; margin-left: 6px; font-size: 0.6rem; }
+    .cd-nav li span { grid-column: 2; font-size: 0.64rem; color: #9AA1BE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* The read-only Details panel, pushing in on the right. */
+    .cd-panel { flex: 0 0 0px; width: 0; min-width: 0; overflow: hidden; opacity: 0;
+      border: 1px solid var(--border); border-width: 0; border-radius: 10px; background: #111026;
+      transition: flex-basis 0.35s cubic-bezier(0.2,0.8,0.3,1), opacity 0.25s ease; }
+    .cd.det .cd-panel { flex-basis: 212px; opacity: 1; border-width: 1px; }
+    .cd-pin { width: 212px; padding: 10px 12px; }
+    .cd-ph { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; }
+    .cd-ph .x { margin-left: auto; font-size: 0.7rem; color: #8189A6; }
+    .cd-pt { font-size: 0.76rem; font-weight: 700; color: var(--white); line-height: 1.3; margin-bottom: 9px; }
+    .cd-pl { font-size: 0.54rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #737C9A; margin: 0 0 5px; }
+    .cd-kv { display: grid; grid-template-columns: 62px 1fr; gap: 4px 8px; font-size: 0.64rem; margin-bottom: 10px; }
+    .cd-kv span:nth-child(odd) { color: #8189A6; } .cd-kv span:nth-child(even) { color: #DDE1F2; }
+    .cd-cm { font-size: 0.64rem; line-height: 1.45; color: #B3BAD3; }
+    .cd-cm b { color: var(--white); font-weight: 700; }
+    .cd-cm small { color: #8189A6; }
+
+    .cd-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px;
+      transition: opacity 0.3s ease; }
+    .cd.is-done .cd-foot { opacity: 0; }
+    .cd-stat { font-size: 0.78rem; font-weight: 600; color: var(--slate); font-variant-numeric: tabular-nums; }
+    .cd-stat b { color: #D8B4FE; font-weight: 700; }
+    .cd-post { border: none; cursor: pointer; font-family: inherit; font-size: 0.8rem; font-weight: 700; color: #fff;
+      background: #9333EA; border-radius: 9px; padding: 9px 16px; display: inline-flex; align-items: center; gap: 7px;
+      white-space: nowrap; position: relative; font-variant-numeric: tabular-nums; transition: transform 0.12s, filter 0.15s; }
+    .cd-post svg { width: 12px; height: 12px; }
+    .cd-post:hover { filter: brightness(1.08); }
+    .cd-post.pressed { transform: scale(0.97); }
+    .cd-post:focus-visible { outline: 2px solid #D8B4FE; outline-offset: 3px; }
+
+    .cd-done-head { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+    .cd-okbig { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: rgba(52,211,153,0.16); color: #6EE7A8; }
+    .cd-okbig svg { width: 18px; height: 18px; }
+    .cd-done-head b { font-size: 1rem; font-weight: 700; color: var(--white); }
+    .cd-done-head span { font-size: 0.7rem; color: #8B93AE; }
+    .cd-done-head span b { font-size: inherit; }
+    .cd-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .cd-counts div { border: 1px solid var(--border); border-radius: 9px; padding: 8px 11px; background: rgba(255,255,255,0.02); }
+    .cd-counts b { display: block; font: 700 1rem 'Plus Jakarta Sans', sans-serif; color: #8B93AE; font-variant-numeric: tabular-nums; }
+    .cd-counts b.ok { color: #6EE7A8; } .cd-counts b.acc { color: #D8B4FE; }
+    .cd-counts span { font-size: 0.6rem; color: #8B93AE; }
+    .cd-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+    .cd-rows li { display: flex; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px solid var(--border);
+      font-size: 0.74rem; color: var(--white); opacity: 0; transform: translateY(4px); transition: opacity 0.3s, transform 0.3s; }
+    .cd-rows li.in { opacity: 1; transform: none; }
+    .cd-rows .tt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cd-rows .u { font-size: 0.66rem; font-weight: 600; color: #6EE7A8; flex-shrink: 0; }
+    .cd-bi, .cd-bc { font-size: 0.5rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 4px;
+      padding: 3px 6px; flex-shrink: 0; white-space: nowrap; }
+    .cd-bi { background: rgba(240,173,78,0.16); color: #F7C983; }
+    .cd-bc { background: rgba(147,51,234,0.2); color: #E9D5FF; }
+    .cd-ln { width: 11px; height: 11px; color: #8B93AE; flex-shrink: 0; }
+    .cd-done .cd-more { text-align: center; padding: 0; }
+
+    .cd-cursor { position: absolute; top: 0; left: 0; width: 17px; height: 17px; z-index: 6; opacity: 0; pointer-events: none;
+      transition: transform 0.5s cubic-bezier(0.33,0.9,0.28,1), opacity 0.25s ease; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+    .cd-cursor.on { opacity: 1; }
+    .cd-cursor svg { width: 17px; height: 17px; display: block; transition: transform 0.12s; }
+    .cd-cursor.tap svg { transform: scale(0.8); }
+    @media (prefers-reduced-motion: reduce) {
+      .cd-cursor { display: none; }
+      .cd-work, .cd-done, .cd-rows li, .cd-ok, .cd-nav, .cd-panel { transition: none; }
+    }
+    @media (max-width: 520px) {
+      .cd-head .clr, .cd-bc { display: none; }
+      .cd-step span { display: none; }
+      .cd-step.on span { display: inline; }
+      .cd-nav { width: 210px; }
+      .cd-post::after { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; transform: translateY(-50%); height: 44px; }
+    }
+    @media (max-width: 900px) {
+      /* Stack, and slot the demo between the H1 and the description.
+         display:contents flattens .product-hero-text so the meta, H1, demo,
+         description and buttons become siblings that can each take an order. */
+      .product-hero-inner { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+      .product-hero-text { display: contents; }
+      /* The 140px desktop top pad left ~70px of dead air under the 69px fixed
+         navbar once the title led the page. Pulled in so the title sits just
+         below the bar rather than floating a third of the way down the screen. */
+      .product-hero { padding-top: 104px; }
+      /* Title first once the layout stacks: it names the page, so it should be the
+         first thing read. The icon and badges follow it rather than pushing it
+         down the screen. Desktop keeps the meta row on top, where it sits beside
+         the demo instead of above the fold on its own. */
+      .product-hero h1      { order: 1; margin-bottom: 22px; }
+      .product-hero-meta    { order: 2; margin-bottom: 26px; flex-wrap: nowrap; }
+      /* Three across doesn't fit narrow — stack the badges beside the icon. */
+      .product-hero-badges  { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .hv-fit               { order: 3; width: 100%; max-width: 520px; margin: 0 auto 28px;
+                              align-self: center; }
+      .product-hero-sub     { order: 4; margin-bottom: 28px; }
+      .product-hero-actions { order: 5; }
+      .product-hero-note    { order: 6; }
+    }
+
+    /* Indigo primary button */
+    .btn-primary--indigo {
+      background: linear-gradient(135deg, #9333EA 0%, #7C3AED 100%);
+      color: #fff;
+      border: none; padding: 14px 28px; border-radius: 10px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary--indigo:hover { opacity: 0.88; transform: translateY(-1px); }
+    /* Hero pair only: match the shared .btn-primary metrics BPC's hero uses, so the
+       two product pages size their hero buttons identically. */
+    .product-hero-actions .btn-primary--indigo { padding: 13px 26px; font-size: 0.875rem;
+      font-weight: 600; }   /* 700 rendered 3px wider and the pair missed by one */
+
+    /* How it works — interactive */
+    .hiw-section { padding: 96px 0; border-top: 1px solid var(--border); }
+    /* The second sentence is its own line — a paragraph break, not a full
+       paragraph gap, so the two still read as one block of intro copy. */
+    .section-desc--cont { margin-top: 6px; }
+    .hiw-interactive {
+      display: grid; grid-template-columns: 360px 1fr;
+      gap: 32px; margin-top: 56px; align-items: start;
+    }
+    .hiw-tab-list { display: flex; flex-direction: column; gap: 8px; }
+    .hiw-tab-btn {
+      width: 100%; text-align: left; background: none;
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px 22px; cursor: pointer; font-family: inherit;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .hiw-tab-btn:hover { border-color: rgba(147,51,234,0.4); background: rgba(147,51,234,0.05); }
+    .hiw-tab-btn.active { border-color: rgba(147,51,234,0.6); background: rgba(147,51,234,0.07); }
+    .hiw-tab-num {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #D8B4FE; margin-bottom: 6px; display: block;
+    }
+    .hiw-tab-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.97rem; font-weight: 700; color: var(--white); margin: 0 0 5px;
+    }
+    /* Each step states what it does on the card, so all three read at a glance
+       and match Bulk Page Cloner's rail. They were briefly a single caption under
+       the image — but that showed one step at a time, so the shape of the product
+       only emerged by clicking through it. */
+    .hiw-tab-desc { font-size: 0.83rem; color: var(--slate); line-height: 1.7; margin: 0; }
+    .hiw-tab-progress {
+      position: absolute; bottom: 0; left: 0; height: 2px;
+      background: linear-gradient(90deg, #9333EA, #7C3AED);
+      width: 0%; transition: width 0.3s ease;
+    }
+    .hiw-tab-btn.active .hiw-tab-progress { width: 100%; }
+
+    /* The image and its caption travel together, so the caption is what sticks
+       with the picture rather than the picture alone. */
+    .hiw-stage { position: sticky; top: 100px; }
+    .hiw-preview {
+      border-radius: 14px; overflow: hidden;
+      /* Matches the figure's own backdrop token, so the gap left when a 1.85:1
+         drawing fits the shared 2.04:1 frame reads as part of the figure instead
+         of two dark bars — and it follows the light/dark switch automatically. */
+      border: 1px solid var(--border); background: var(--f-base);
+      aspect-ratio: 1680 / 914;
+      /* Same two-layer treatment as the hero's .hv card — an ambient colour bloom
+         plus a tight dark drop shadow — so the walkthrough's screenshot frame and
+         the hero demo read as one family instead of two different weights. */
+      box-shadow: 0 0 48px rgba(147,51,234,0.12), 0 22px 48px rgba(0,0,0,0.45);
+    }
+    .hiw-panel-wrap { position: relative; width: 100%; height: 100%; }
+    .hiw-panel {
+      position: absolute; inset: 0;
+      opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
+    }
+    .hiw-panel.active { opacity: 1; pointer-events: auto; }
+    .hiw-panel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* A drawn figure fills the frame the same way a capture does, and inherits
+       the --f-* tokens below so one drawing serves both themes. */
+    .hiw-panel .hiw-figure { width: 100%; height: 100%; display: block; }
+    /* Real captures of the app, one pair per step, straight from the same shots
+       the documentation uses. Both themes ship because the app genuinely has
+       both and the toggle above the preview is the claim - a re-tinted drawing
+       would have been the website's idea of the product, not the product. Only
+       the light shot carries the alt text; the dark one is the same screen, so
+       announcing it twice is noise for a screen reader. */
+    /* Specificity, not preference: `.hiw-panel img` above is (0,1,1), so a bare
+       `.hiw-shot` rule loses to it and both themes render on top of each other. */
+    .hiw-panel img.hiw-shot { display: none; }
+    .hiw-preview[data-theme="light"] .hiw-panel img.hiw-shot--light,
+    .hiw-preview[data-theme="dark"]  .hiw-panel img.hiw-shot--dark { display: block; }
+    /* Figure palette — the app's own tokens, so the light/dark switch shows the
+       real thing in both modes rather than two exported screenshots. */
+    .hiw-preview, #hiw-lightbox-fig {
+      --f-base:#eef0f4; --f-panel:#ffffff; --f-elev:#f8f9fb;
+      --f-border:#e5e7ee; --f-border2:#d3d7e2; --f-hover:#f1f2f6;
+      --f-ink:#1b2333; --f-ink2:#586178; --f-muted:#8b93a7;
+      --f-accent:#8B2FD9; --f-accent-ink:#6B21A8; --f-tint:#F5EEFE;
+      --f-ok:#16915c; --f-ok-tint:#e6f4ec; --f-ok-ink:#0e6b43;
+    }
+    .hiw-preview[data-theme="dark"], #hiw-lightbox-fig[data-theme="dark"] {
+      --f-base:#0e1017; --f-panel:#171a24; --f-elev:#1e222e;
+      --f-border:#282d3b; --f-border2:#333a4d; --f-hover:#232838;
+      --f-ink:#e7eaf2; --f-ink2:#9aa3ba; --f-muted:#6b7488;
+      --f-accent:#A855F7; --f-accent-ink:#D8B4FE; --f-tint:#20223a;
+      --f-ok:#3fbc86; --f-ok-tint:#122a20; --f-ok-ink:#7fd8b1;
+    }
+
+    /* Theme toggle for How It Works preview */
+    .hiw-theme-toggle {
+      display: inline-flex; gap: 4px; padding: 4px;
+      background: var(--black-3); border: 1px solid var(--border);
+      border-radius: 99px; margin: 24px auto 0;
+    }
+    .hiw-theme-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 16px; border: none; border-radius: 99px;
+      background: none; color: var(--slate); font-family: inherit;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .hiw-theme-btn svg { width: 15px; height: 15px; }
+    /* White on #9333EA measures 5.4:1. */
+    .hiw-theme-btn.active { background: #9333EA; color: #fff; }
+
+
+    /* Touch targets — 44px floor on phones (iOS HIG / WCAG 2.5.8). Measured at
+       375px these were: theme toggle 82x28, calc pill 95x34, calc input 108x43.
+       Padding only, so the desktop proportions above are untouched. */
+    @media (max-width: 768px) {
+      .hiw-theme-btn { min-height: 44px; }
+      .calc-pill     { min-height: 44px; }
+      .calc-input    { min-height: 44px; }
+    }
+
+    /* Pricing calculator */
+    .pricing-section { padding: 96px 0; border-top: 1px solid var(--border); }
+    .pricing-calculator { margin-top: 48px; }
+    .calc-card {
+      display: grid; grid-template-columns: 1fr 340px;
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden; max-width: 900px; margin: 0 auto;
+    }
+    .calc-inputs { padding: 40px 40px 40px; border-right: 1px solid var(--border); }
+    .calc-inputs-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--white); margin: 0 0 28px;
+    }
+    .calc-group { margin-bottom: 24px; }
+    .calc-label {
+      display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--slate); margin-bottom: 10px;
+    }
+    .calc-pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .calc-pill {
+      padding: 8px 18px; border-radius: 99px;
+      border: 1px solid var(--border); background: none;
+      color: var(--slate); font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; font-family: inherit; transition: all 0.2s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .calc-pill:hover { border-color: rgba(147,51,234,0.5); color: var(--white); }
+    .calc-pill.active { border-color: #9333EA; background: rgba(147,51,234,0.12); color: var(--white); }
+    .calc-pill:disabled { opacity: 0.45; cursor: not-allowed; }
+    .calc-save-badge {
+      font-size: 0.68rem; font-weight: 700; padding: 2px 7px;
+      border-radius: 99px; background: rgba(147,51,234,0.18);
+      color: #D8B4FE; letter-spacing: 0.04em;
+    }
+    .calc-hint { font-size: 0.78rem; color: var(--slate); margin: 8px 0 0; line-height: 1.5; }
+    .calc-slider-row { display: flex; align-items: center; gap: 14px; }
+    /* The input's own box is the hit target, and at height:4px that was a 4px
+       tall grab area — the 18px thumb only overflows it visually. Measured 153x4
+       at 375px: not draggable with a thumb. The control is 44px tall now and the
+       visible 4px track is painted by the track pseudo-elements instead. */
+    .calc-slider {
+      flex: 1; -webkit-appearance: none; appearance: none;
+      height: 44px; background: transparent; outline: none; cursor: pointer;
+    }
+    .calc-slider::-webkit-slider-runnable-track {
+      height: 4px; border-radius: 2px; background: var(--border);
+    }
+    .calc-slider::-moz-range-track {
+      height: 4px; border-radius: 2px; background: var(--border);
+    }
+    .calc-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #9333EA; cursor: pointer;
+      box-shadow: 0 0 8px rgba(147,51,234,0.5);
+      margin-top: -7px; /* centre the 18px thumb on the 4px track */
+    }
+    /* The slider had no focus indicator at all. */
+    .calc-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(147,51,234,0.6); }
+    .calc-slider:focus-visible::-moz-range-thumb     { box-shadow: 0 0 0 3px rgba(147,51,234,0.6); }
+    .calc-slider::-moz-range-thumb {
+      width: 18px; height: 18px; border-radius: 50%; border: none;
+      background: #9333EA; cursor: pointer;
+      box-shadow: 0 0 8px rgba(147,51,234,0.5);
+    }
+    .calc-input {
+      width: 110px; padding: 10px 12px; background: var(--black-3);
+      border: 1px solid var(--border); border-radius: 8px;
+      color: var(--white); font-size: 0.95rem; font-family: inherit; text-align: right;
+    }
+    .calc-input:focus { outline: none; border-color: rgba(147,51,234,0.5); }
+    /* Estimate panel */
+    .calc-panel {
+      padding: 40px 36px; display: flex; flex-direction: column;
+      background: linear-gradient(160deg, rgba(147,51,234,0.06) 0%, transparent 60%);
+    }
+    .calc-panel-title {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--slate); margin-bottom: 28px;
+    }
+    .calc-line-item { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    .calc-line-label { font-size: 0.83rem; color: var(--slate); }
+    .calc-line-val { font-size: 0.88rem; color: var(--white); font-weight: 600; }
+    .calc-divider { border: none; border-top: 1px solid var(--border); margin: 8px 0 20px; }
+    .calc-total-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; }
+    .calc-total-label { font-size: 0.88rem; color: var(--white); font-weight: 700; }
+    .calc-total-price { font-size: 2rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--white); line-height: 1; }
+    .calc-total-period { font-size: 0.78rem; color: var(--slate); margin-bottom: 24px; }
+    .calc-free-badge {
+      padding: 8px 14px; border-radius: 8px; text-align: center;
+      background: rgba(147,51,234,0.12); border: 1px solid rgba(147,51,234,0.25);
+      color: #D8B4FE; font-size: 0.82rem; font-weight: 600; margin-bottom: 20px;
+    }
+    .calc-empty {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 40px 0;
+    }
+    .calc-empty p { color: var(--slate); font-size: 0.88rem; line-height: 1.7; }
+    .calc-cta-btn {
+      display: block; text-align: center; padding: 12px;
+      border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+      background: linear-gradient(135deg, #9333EA 0%, #7C3AED 100%);
+      color: #fff; text-decoration: none; margin-top: auto;
+      transition: opacity 0.2s;
+    }
+    .calc-cta-btn:hover { opacity: 0.9; }
+    @media (max-width: 720px) {
+      .calc-card { grid-template-columns: minmax(0, 1fr); }
+      .calc-inputs { border-right: none; border-bottom: 1px solid var(--border); padding: 28px 20px; }
+      .calc-panel { padding: 28px 20px; }
+      .calc-pill-row { flex-wrap: wrap; }
+    }
+
+    /* FAQ */
+    .faq-section { padding: 96px 0; border-top: 1px solid var(--border); }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 40px; max-width: 800px; margin-left: auto; margin-right: auto; }
+    .faq-item {
+      background: var(--black-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .faq-btn {
+      width: 100%; text-align: left; padding: 22px 24px; background: none; border: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: inherit;
+    }
+    .faq-btn-text { color: var(--white); font-size: 1rem; font-weight: 600; }
+    .faq-chevron { color: #D8B4FE; font-size: 1.1rem; flex-shrink: 0; transition: transform 0.3s; }
+    .faq-answer { display: none; padding: 0 24px 22px; color: var(--slate); font-size: 0.92rem; line-height: 1.75; }
+    /* The short answers hand off to the docs for the depth, so the handoff has to
+       look like one — in body grey it read as plain underlined text. */
+    .faq-answer a { color: #D8B4FE; font-weight: 600;
+      text-decoration-color: rgba(216,180,254,0.45); text-underline-offset: 2px;
+      transition: text-decoration-color 0.18s; }
+    .faq-answer a:hover, .faq-answer a:focus-visible { text-decoration-color: #D8B4FE; }
+
+    /* Expand affordance — these figures are drawn 840–920 units wide and land at
+       about a third of that on a phone, so opening one full-screen is the
+       difference between a diagram and a smudge. It was already possible on the
+       walkthrough and nothing said so; the highlight figures could not be opened
+       at all. A pointer reveals the chip on hover; touch, which has no hover,
+       keeps it visible. The whole frame is the target either way. */
+    .zoomable { position: relative; cursor: zoom-in; }
+    .fig-link { cursor: pointer; }
+    .fig-link rect { transition: fill .15s; }
+    .fig-link:hover rect, .fig-link:focus-visible rect { fill: #6E1FB8; }
+    .fig-link:focus-visible { outline: 2px solid #8B2FD9; outline-offset: 3px; }
+    .zoom-btn {
+      position: absolute; top: 12px; right: 12px; z-index: 3;
+      display: inline-flex; align-items: center; gap: 6px; min-height: 34px;
+      font-family: inherit; font-size: 0.68rem; font-weight: 700;
+      color: #E8EAF6; background: rgba(12,14,22,0.74);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 999px;
+      padding: 8px 13px; cursor: zoom-in; backdrop-filter: blur(6px);
+      opacity: 0; transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .zoom-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .zoomable:hover .zoom-btn,
+    .zoom-btn:focus-visible { opacity: 1; transform: none; }
+    .zoom-btn:hover { background: rgba(12,14,22,0.94); }
+    @media (hover: none) { .zoom-btn { opacity: 1; transform: none; } }
+    /* The figure scales with the viewport; this button does not, so on a phone it
+       grew from 14% of the figure's width to 26% of it. Dropping the label makes it
+       a square icon at the same 14% ratio as desktop, and 44x44 also fixes a touch
+       target that was 33px tall. The accessible name lives in aria-label. */
+    @media (max-width: 768px) {
+      .zoom-btn-label { display: none; }
+      .zoom-btn { width: 44px; height: 44px; min-height: 44px; padding: 0;
+                  justify-content: center; gap: 0; top: 8px; right: 8px; }
+      .zoom-btn svg { width: 15px; height: 15px; }
+    }
+
+    /* Lightbox */
+    #hiw-lightbox {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.92); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center;
+      padding: 32px;
+    }
+    #hiw-lightbox.open { display: flex; }
+    #hiw-lightbox img {
+      max-width: 100%; max-height: 90vh;
+      border-radius: 10px; border: 1px solid var(--border);
+      box-shadow: 0 0 60px rgba(147,51,234,0.15);
+    }
+    /* The cloned figure fills the overlay the way a screenshot does. Its own
+       aspect ratio keeps it from stretching on very wide viewports — read off the
+       clone's viewBox, because the walkthrough steps and the highlight figures
+       are not drawn to the same shape. */
+    #hiw-lightbox-fig {
+      max-width: 94vw; max-height: 90vh; width: min(94vw, 1600px);
+      aspect-ratio: var(--fig-ar, 840 / 455);
+      border-radius: 10px; overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.6);
+    }
+    #hiw-lightbox-hint {
+      display: none; position: absolute; left: 0; right: 0; bottom: 16px;
+      margin: 0; text-align: center;
+      font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.55);
+    }
+    #hiw-lightbox-fig[hidden] { display: none; }
+    #hiw-lightbox-fig svg { width: 100%; height: 100%; display: block; }
+    #hiw-lightbox img[hidden] { display: none; }
+    #hiw-lightbox-close {
+      position: absolute; top: 20px; right: 24px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      color: #fff; font-size: 1.4rem; width: 40px; height: 40px;
+      border-radius: 50%; cursor: pointer; display: flex;
+      align-items: center; justify-content: center; line-height: 1;
+      transition: background 0.2s;
+    }
+    #hiw-lightbox-close:hover { background: rgba(255,255,255,0.18); }
+
+    /* Fitting alone is close to useless on a phone. A 3360px capture shown at
+       92vw on a 375px screen measured 345px against 327px inline — a 5% gain on
+       something you already could not read, at 10% of natural size. So the
+       overlay opens FITTED and a tap switches a capture to ACTUAL SIZE inside a
+       stage that pans both axes, matching the .dp-lb component the docs use.
+       Only the <img> path offers it: the drawn figures are vector and stay
+       legible at whatever size they are fitted to. */
+    #hiw-lightbox img { cursor: zoom-in; }
+    #hiw-lightbox.zoomed {
+      display: block; overflow: auto; -webkit-overflow-scrolling: touch; padding: 0;
+      /* The blur has to go, and not for taste: a non-none backdrop-filter makes
+         this element the containing block for its position:fixed descendants,
+         so once .zoomed turns it into the scroll container the close button
+         rides away with the image (measured at x=-2288 after a 2600px pan).
+         Nothing shows through at actual size anyway — the capture covers the
+         viewport — so the fitted state keeps the blur and this one drops it. */
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+    }
+    #hiw-lightbox.zoomed img {
+      max-width: none; max-height: none; width: auto; height: auto;
+      margin: auto; border: 0; border-radius: 0; cursor: zoom-out;
+    }
+    /* fixed, not absolute: .zoomed turns the overlay itself into the scroll
+       container, and an absolutely-positioned control would scroll away with
+       the image just when it is needed most. */
+    #hiw-lightbox-close, #hiw-lightbox-hint { position: fixed; }
+    /* (2,2,0) — beats both the base `display:none` and the one in the phone
+       media query, so the affordance is only announced when it exists. */
+    #hiw-lightbox.can-zoom:not(.zoomed) #hiw-lightbox-hint { display: block; }
+    /* Fitted, the close control sits on a 92%-black backdrop and a translucent
+       white chip reads fine. At actual size the capture covers the viewport and
+       that same chip becomes white-on-white: measured 1.49:1 against the light
+       screenshot behind it, against a 3:1 floor for controls. It stayed
+       clickable, which is the dangerous part — nothing looks broken, the way
+       out is just invisible, and at actual size there is no backdrop left to
+       tap and no Escape key on a phone. So it turns into an opaque chip that
+       does not care what is behind it (12.3:1 on the same pixel). */
+    #hiw-lightbox.zoomed #hiw-lightbox-close {
+      background: rgba(2,9,17,0.88);
+      border-color: rgba(255,255,255,0.28);
+      box-shadow: 0 2px 14px rgba(0,0,0,0.5);
+    }
+    #hiw-lightbox.zoomed #hiw-lightbox-close:hover { background: rgba(2,9,17,0.96); }
+
+    /* Fitting a 1.9:1 diagram to a 375px screen gives you a 343px-wide drawing —
+       the same unreadable thing you tapped, on a darker background. So size it by
+       height instead and let the overlay pan sideways: the type inside comes out
+       near the size it was drawn, and the swipe is the zoom. */
+    @media (max-width: 700px) {
+      #hiw-lightbox { padding: 16px; }
+      /* 44x44, not the desktop 40: this is the overlay's main way out on a
+         phone, where there is no Escape key and a backdrop tap only counts
+         outside the figure. */
+      #hiw-lightbox-close { top: 12px; right: 14px; width: 44px; height: 44px; }
+      /* Show the whole figure, not a slice of it. Sizing by height and panning
+         sideways kept the type large, but everything past the first screen just
+         read as cut off — so fit the width and let each figure's own viewBox
+         ratio set the height, the way the walkthrough capture already behaves. */
+      #hiw-lightbox-fig {
+        width: 100%; max-width: 100%;
+        height: auto; max-height: 80vh;
+        aspect-ratio: var(--fig-ar, 840 / 455);
+        overflow: hidden;
+      }
+      #hiw-lightbox-fig svg { width: 100%; height: 100%; max-width: 100%; }
+      #hiw-lightbox-hint { display: none; }
+    }
+
+    /* Highlights — stacked horizontal cards */
+    .highlights-section { padding: 40px 0 56px; }
+    .highlight-stack { display: flex; flex-direction: column; gap: 20px; margin-top: 56px; }
+    .highlight-card {
+      display: grid; grid-template-columns: 1.05fr 1fr;
+      background: var(--black-2); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .highlight-card:hover {
+      border-color: rgba(147,51,234,0.3);
+      box-shadow: 0 0 40px rgba(147,51,234,0.08);
+    }
+    .highlight-card-media { aspect-ratio: 1840 / 900; background: #F8FAFC; border-right: 1px solid var(--border);
+      position: relative; }
+
+    .highlight-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* Direct child only: the frame now also holds the Expand chip, whose icon
+       this rule was stretching to the full size of the card. */
+    .highlight-card-media > svg { width: 100%; height: 100%; display: block; }
+    .highlight-card-copy {
+      padding: 44px 46px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .highlight-num {
+      display: flex; align-items: center; gap: 11px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #D8B4FE; margin: 0 0 16px;
+    }
+    .highlight-num::before {
+      content: ''; width: 24px; height: 1px; background: #D8B4FE; display: inline-block;
+    }
+    .highlight-card-copy h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem; font-weight: 800; color: var(--white);
+      letter-spacing: -0.02em; line-height: 1.22; margin: 0 0 14px;
+    }
+    .highlight-card-copy p { font-size: 0.97rem; color: var(--slate); line-height: 1.8; margin: 0; }
+    /* Names a control the reader will look for on screen, so it is set as a
+       label rather than left to blend into the sentence. */
+    .hl-ui { color: #E9D5FF; font-weight: 600; }
+    a.hl-link { text-decoration: underline; text-decoration-color: rgba(233,213,255,0.4); text-underline-offset: 3px; transition: text-decoration-color .15s; }
+    a.hl-link:hover, a.hl-link:focus-visible { text-decoration-color: #E9D5FF; }
+    @media (max-width: 860px) {
+      .highlight-card { grid-template-columns: 1fr; }
+      .highlight-card-media { border-right: none; border-bottom: 1px solid var(--border); }
+      .highlight-card-copy { padding: 32px 28px; }
+    }
+
+    /* CTA */
+    .product-cta { padding: 96px 0; border-top: 1px solid var(--border); }
+
+    @media (max-width: 960px) {
+      .hiw-interactive { grid-template-columns: 1fr; }
+      .hiw-preview { position: static; aspect-ratio: 1680 / 914; }
+    }
+    @media (max-width: 768px) {
+      .product-hero-inner { padding: 0 24px; }
+      .product-hero h1 { font-size: 2rem; }
+    }
+  

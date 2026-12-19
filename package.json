@@ -6,10 +6,15 @@
   "scripts": {
     "serve": "serve . -l 8000",
     "start": "serve . -l 8000",
-    "dev": "serve . -l 8000"
+    "dev": "serve . -l 8000",
+    "build:assets": "node scripts/build-assets.mjs",
+    "check:assets": "node scripts/build-assets.mjs --check",
+    "build:docs-nav": "node scripts/build-docs-static-nav.mjs"
   },
   "devDependencies": {
-    "serve": "^14.2.1"
+    "clean-css": "^5.3.3",
+    "serve": "^14.2.1",
+    "terser": "^5.51.4"
   },
   "keywords": [
     "datapingo",

@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
-  <title>Bulk Comments for Jira now works across every Jira product | DataPingo Blog</title>
+  <title>Bulk Comments for Jira now works across every Jira product | DataPingo</title>
   <meta name="description" content="Version 4.6.0 brings Bulk Comments to Jira Service Management, Customer Service Management and Jira Product Discovery, with internal notes and customer replies.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/blog/bulk-comments-every-jira-product">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://datapingo.com/resources/blog/bulk-comments-every-jira-product">
-  <meta property="og:title" content="Bulk Comments for Jira now works across every Jira product | DataPingo Blog">
+  <meta property="og:title" content="Bulk Comments for Jira now works across every Jira product | DataPingo">
   <meta property="og:description" content="Version 4.6.0 brings Bulk Comments to Jira Service Management, Customer Service Management and Jira Product Discovery, with internal notes and customer replies.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-bulk-comments.png">
@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Bulk Comments for Jira — a different comment on every issue, up to 25 at once.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Bulk Comments for Jira now works across every Jira product | DataPingo Blog">
+  <meta name="twitter:title" content="Bulk Comments for Jira now works across every Jira product | DataPingo">
   <meta name="twitter:description" content="Version 4.6.0 brings Bulk Comments to Jira Service Management, Customer Service Management and Jira Product Discovery, with internal notes and customer replies.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-bulk-comments.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
@@ -28,323 +28,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/css/aurora.css">
+  <link rel="stylesheet" href="/css/aurora.min.css">
   <script type="text/javascript" src="https://embeds.iubenda.com/widgets/2c5853ca-02d6-4d0f-abc9-99800b8bbcb6.js"></script>
-  <!-- Analytics helper, before GTM. dpTrack(name, params) queues a GA4 event in the
-       dataLayer, addressed to G-W5VY62S4LR (GA4 is configured inside GTM, so an
-       event without send_to reaches no property); Google's tag sends it only if
-       the visitor allowed Measurement cookies.
-       Visits that arrive from DataPingo's own tools (a local preview, DPMT), or from a
-       browser opted in once with ?internal=1 (?internal=0 undoes it), are tagged
-       traffic_type=internal so GA4's internal-traffic filter can drop them. Nothing is
-       stored for ordinary visitors. -->
-  <script>(function(w,d){w.dataLayer=w.dataLayer||[];function g(){w.dataLayer.push(arguments)}w.dpTrack=function(n,p){p=p||{};if(!p.send_to)p.send_to='G-W5VY62S4LR';g('event',n,p)};var i=false;try{var ls=w.localStorage,ss=w.sessionStorage,q=/[?&]internal=([01])(&|$)/.exec(location.search),r='';if(q){if(q[1]==='1')ls.setItem('dp_internal','1');else{ls.removeItem('dp_internal');ss.removeItem('dp_internal')}}try{r=new URL(d.referrer).hostname}catch(e){}if(!(q&&q[1]==='0')&&/^(localhost|127\.0\.0\.1|\[::1\])$|^10\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\.|\.local$|\.nip\.io$|^dpmt\.datapingo\.com$|^dpmt-dpmt\.vercel\.app$/.test(r))ss.setItem('dp_internal','1');i=ls.getItem('dp_internal')==='1'||ss.getItem('dp_internal')==='1'}catch(e){}if(i)g('set',{traffic_type:'internal'})})(window,document);</script>
-  <script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||/^10\./.test(h)||/^192\.168\./.test(h)||/^172\.(1[6-9]|2\d|3[01])\./.test(h)||/\.local$/.test(h))return;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-THVHPGSR');})();</script>
-  <!-- ChatGPT Ads measurement pixel. Same localhost guard as the GTM snippet above.
-       Loads only once the visitor allows the Marketing cookie category, as the privacy
-       policy promises. iubenda reports that choice to Google Consent Mode as ad_storage,
-       so this reads the latest ad_storage state from the dataLayer and watches for updates. -->
-  <script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||/^10\./.test(h)||/^192\.168\./.test(h)||/^172\.(1[6-9]|2\d|3[01])\./.test(h)||/\.local$/.test(h))return;var w=window,dl=w.dataLayer=w.dataLayer||[];function ad(x){return x&&x[0]==='consent'&&x[2]&&x[2].ad_storage;}function load(){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var js=document.createElement('script');js.async=true;js.src='https://bzrcdn.openai.com/sdk/oaiq.min.js';var f=document.getElementsByTagName('script')[0];f.parentNode.insertBefore(js,f);w.oaiq('init',{pixelId:'46MsFyJ9LopfAUANSGy8Vy'});}var s=null;for(var i=0;i<dl.length;i++)if(ad(dl[i]))s=ad(dl[i]);if(s==='granted')load();var p=dl.push;dl.push=function(){for(var j=0;j<arguments.length;j++)if(ad(arguments[j])==='granted')load();return p.apply(dl,arguments);};})();</script>
-  <style>
-    /* 118px top, not 48px. The navbar is position:fixed and 69px tall, so a 48px
-       top padding put the "Back to Updates & Blogs" link underneath it: measured
-       at 375px the link sat at y=43 and a tap at its centre landed on the navbar
-       logo, i.e. "back to the blog" navigated to the home page. The site's own
-       .page-hero uses 130px for exactly this reason. */
-    .blog-post-header {
-      background: var(--black-2);
-      border-bottom: 1px solid var(--border);
-      padding: 118px 48px 40px;
-    }
-    .blog-post-header-inner {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    .blog-back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      color: var(--teal);
-      font-size: 0.84rem;
-      font-weight: 600;
-      text-decoration: none;
-      margin-bottom: 28px;
-      letter-spacing: 0.01em;
-    }
-    .blog-back-link:hover { opacity: 0.8; }
-    .blog-post-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-    .blog-app-tag {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #C4B5FD;
-      text-decoration: none;
-    }
-    .blog-category-tag {
-      background: rgba(124,77,204,0.15);
-      border: 1px solid rgba(124,77,204,0.3);
-      color: #C4B5FD;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 20px;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-    }
-    .blog-post-header h1 {
-      color: var(--white);
-      font-size: 2rem;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
-      line-height: 1.22;
-      margin: 0 0 22px;
-      letter-spacing: -0.01em;
-    }
-    .blog-post-byline {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 0.83rem;
-      color: rgba(255,255,255,0.45);
-    }
-    .blog-post-byline strong { color: rgba(255,255,255,0.8); font-weight: 600; }
-    /* was rgba(255,255,255,0.2) = 1.8:1 — the byline, date and read time were
-       barely visible against the header. 0.5 measures 5.2:1. */
-    .blog-post-byline span { color: rgba(255,255,255,0.5); }
-    /* Each item stays on one line instead of breaking "Eric / Huang" into
-       columns. On a phone the "·" separators go and spacing does their job,
-       so a wrapped read time never leaves a dot dangling at a line end. */
-    .blog-post-byline { flex-wrap: wrap; row-gap: 6px; }
-    .blog-post-byline > span { white-space: nowrap; }
-    @media (max-width: 640px) {
-      .blog-post-byline { column-gap: 14px; }
-      .blog-post-byline > span:nth-child(even) { display: none; }
-    }
-
-    /* Article body */
-    .blog-article-body {
-      padding: 52px 48px 80px;
-    }
-    .page-content-max {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    .blog-article-body p {
-      color: var(--white);
-      line-height: 1.85;
-      margin-bottom: 22px;
-      font-size: 1rem;
-    }
-    .blog-article-body h2 {
-      color: var(--teal);
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 36px 0 16px;
-      scroll-margin-top: 100px;
-    }
-    .blog-article-body hr {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 40px 0 0;
-    }
-    .blog-article-body ol, .blog-article-body ul {
-      color: var(--white);
-      line-height: 1.9;
-      padding-left: 22px;
-      margin-bottom: 28px;
-      font-size: 0.97rem;
-    }
-    .blog-article-body li { margin-bottom: 8px; }
-    .blog-article-body ul li { color: #C4B5FD; }
-    .blog-article-body strong { color: #C4B5FD; }
-    .blog-figure {
-      margin: 4px 0 34px;
-    }
-    .blog-figure img {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-md);
-    }
-    .blog-figure figcaption {
-      margin-top: 13px;
-      font-size: 0.82rem;
-      line-height: 1.6;
-      color: var(--slate);
-      text-align: center;
-    }
-    .blog-video {
-      margin: 4px 0 36px;
-    }
-    .blog-video-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 14px;
-    }
-    .blog-video-label svg { width: 15px; height: 15px; flex-shrink: 0; }
-    .blog-video-frame {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--teal-border);
-      box-shadow: var(--glow-teal), var(--shadow-md);
-    }
-    .blog-video-frame iframe {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%; border: 0;
-    }
-    .blog-cta-box {
-      background: rgba(124,77,204,0.1);
-      border: 1px solid rgba(124,77,204,0.3);
-      border-radius: 14px;
-      padding: 28px 32px;
-    }
-    .blog-cta-box-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .blog-cta-box-header p { margin: 0; font-weight: 700; color: var(--white); font-size: 1rem; }
-    .blog-cta-box a {
-      display: block;
-      color: var(--purple-text);
-      font-weight: 600;
-      text-decoration: none;
-      margin-bottom: 8px;
-      font-size: 0.95rem;
-    }
-    .blog-cta-box a:hover { text-decoration: underline; }
-    /* ---- Added for DPMT-generated posts (not needed by the hand-written guide
-       this shell was copied from). ---- */
-
-    /* DPMT's editor stores every paragraph as a bare <div> line, and those had
-       no spacing at all: text sat 3px above the next image. Same rhythm as <p>. */
-    .page-content-max > div:not([class]) {
-      color: var(--white);
-      line-height: 1.85;
-      margin-bottom: 22px;
-      font-size: 1rem;
-    }
-    .blog-article-body h3 {
-      color: var(--white);
-      font-size: 1rem;
-      font-weight: 700;
-      margin: 28px 0 8px;
-    }
-    .blog-article-body h3 + p,
-    .blog-article-body h3 + div:not([class]) { margin-bottom: 14px; }
-    /* Pull-quote — the exact shape RichTextEditor's quote tool inserts:
-       <div class="blog-quote"><div>text</div><div class="blog-quote-cite">…</div></div>.
-       A classed div, never <blockquote>, which the editor unwraps on mount. */
-    .blog-quote {
-      margin: 8px 0 34px;
-      padding: 20px 26px;
-      border-left: 3px solid var(--teal);
-      background: var(--teal-dim);
-      border-radius: 0 12px 12px 0;
-    }
-    .blog-quote > div:first-child {
-      color: var(--white);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.12rem;
-      font-weight: 700;
-      line-height: 1.55;
-    }
-    .blog-quote-cite {
-      margin-top: 13px;
-      font-size: 0.85rem;
-      color: var(--slate);
-    }
-    .blog-callout {
-      border-left: 3px solid var(--purple);
-      padding: 16px 22px;
-      margin-bottom: 36px;
-      background: rgba(124,77,204,0.08);
-      border-radius: 0 10px 10px 0;
-    }
-    .blog-callout p { margin: 0; color: #C4B5FD; font-size: 0.91rem; line-height: 1.75; }
-    .blog-callout a { color: var(--purple-text); font-weight: 600; text-decoration: none; }
-    .blog-callout a:hover { text-decoration: underline; }
-    /* Comparison tables. The wrapper scrolls on its own if a table is ever too
-       wide, so the page body never scrolls sideways. */
-    .blog-table-wrap {
-      overflow-x: auto;
-      margin: 4px 0 24px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    .blog-article-body table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.93rem;
-      line-height: 1.55;
-    }
-    .blog-article-body th {
-      text-align: left;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.6);
-      background: rgba(255,255,255,0.03);
-      padding: 12px 16px;
-    }
-    .blog-article-body td {
-      color: var(--white);
-      padding: 13px 16px;
-      border-top: 1px solid var(--border);
-      vertical-align: top;
-    }
-    .blog-article-body td:first-child { color: #C4B5FD; font-weight: 600; }
-    @media (max-width: 640px) {
-      .blog-article-body table { font-size: 0.86rem; }
-      .blog-article-body th, .blog-article-body td { padding: 10px 12px; }
-    }
-    @media (max-width: 640px) {
-      .blog-post-header { padding: 110px 24px 32px; } /* clears the 69px fixed navbar */
-      .blog-post-header h1 { font-size: 1.5rem; }
-      .blog-article-body { padding: 40px 24px 60px; }
-    }
-  
-    /* Touch targets — both are standalone navigation links in the post header,
-       not inline prose, so the 44px floor applies. Measured 170x22 and 201x21.
-       Padding only, so the header keeps its look. */
-    @media (max-width: 768px) {
-      .blog-back-link { min-height: 44px; }
-      .blog-app-tag   { display: inline-flex; align-items: center; min-height: 44px; }
-    }
-</style>
+  <script src="/js/analytics.min.js"></script>
+  <link rel="stylesheet" href="/css/blog-post.min.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Bulk Comments for Jira now works across every Jira product","description":"Version 4.6.0 brings Bulk Comments to Jira Service Management, Customer Service Management and Jira Product Discovery, with internal notes and customer replies.","image":"https://datapingo.com/assets/img/og-bulk-comments.png","datePublished":"2026-09-17T19:57:16.479Z","dateModified":"2026-10-16","author":{"@type":"Person","@id":"https://datapingo.com/company/about-us#eric-huang","name":"Eric Huang","url":"https://datapingo.com/company/about-us","sameAs":["https://www.linkedin.com/in/erichuang0/"]},"publisher":{"@type":"Organization","@id":"https://datapingo.com/#organization","name":"DataPingo","logo":{"@type":"ImageObject","url":"https://datapingo.com/assets/img/favicon-512.png","width":512,"height":512}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://datapingo.com/resources/blog/bulk-comments-every-jira-product"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://datapingo.com/"},{"@type":"ListItem","position":2,"name":"Updates & Blogs","item":"https://datapingo.com/resources/blog"},{"@type":"ListItem","position":3,"name":"Bulk Comments for Jira now works across every Jira product","item":"https://datapingo.com/resources/blog/bulk-comments-every-jira-product"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Bulk Comments for Jira work with Jira Service Management?","acceptedAnswer":{"@type":"Answer","text":"Yes. Since version 4.6.0 it works in JSM and Customer Service Management, with a choice of internal note or reply to customer on every request."}},{"@type":"Question","name":"Can I post an internal note and a customer reply on the same request?","acceptedAnswer":{"@type":"Answer","text":"Yes. One card can carry both, and the send counts them as two comments."}},{"@type":"Question","name":"Will a bulk send email my customers?","acceptedAnswer":{"@type":"Answer","text":"Only the requests you set to Reply to customer. Every request starts as an internal note, and any send that includes a customer reply asks you to confirm first."}},{"@type":"Question","name":"Does it work with Jira Product Discovery?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can select ideas and comment on them the same way you would on Jira issues."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<!-- Marketplace click-out tracking. This is the only conversion this site can
-       measure: Atlassian gives vendors no attribution once someone leaves for the
-       listing, so a click on a Marketplace link is the last observable step.
-       GA4 Enhanced Measurement already logs outbound clicks, but generically — it
-       cannot say WHICH app was clicked, so "does the Bulk Comments page convert
-       better than the Bulk Page Cloner page" was unanswerable. This names the app.
-       Delegated on document so it covers links added later, and passive so it
-       never delays the navigation it is measuring. -->
-  <script>(function(){document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var a=t.closest('a[href*="marketplace.atlassian.com"]');if(!a)return;var h=a.getAttribute('href')||'';var app=h.indexOf('2184917707')>-1?'bulk-comments-for-jira':h.indexOf('2754913942')>-1?'bulk-page-cloner':h.indexOf('1059993353')>-1?'page-order-for-confluence':h.indexOf('101065922')>-1?'issue-order-for-jira':'vendor-profile';(window.dataLayer=window.dataLayer||[]).push({event:'marketplace_click',app_clicked:app,link_url:h,source_page:location.pathname});if(window.oaiq)oaiq('measure','custom',{type:'custom',contents:[{id:app,name:app,content_type:'product'}]},{custom_event_name:'marketplace_click'});},{passive:true});})();</script>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-THVHPGSR" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;}</style>
+
 
 <!-- NAVBAR -->
 <header>
@@ -547,6 +242,15 @@
         <a href="https://marketplace.atlassian.com/apps/2184917707" target="_blank" rel="noopener">Atlassian Marketplace: Bulk Comments for Jira &rarr;</a>
         <a href="/resources/documentation/bulkcomments">Documentation: every step in detail &rarr;</a>
       </div>
+      <nav class="blog-related" aria-label="More from the blog">
+        <h2 class="blog-related-heading">More from the blog</h2>
+        <ul class="blog-related-list">
+          <!-- blog-related:start -->
+          <li><a href="/resources/blog/bulk-copy-confluence-pages-guide">How to Copy a Confluence Page: One Copy or 25 at Once</a></li>
+          <li><a href="/resources/blog/introducing-bulk-page-cloner">Re-introducing Bulk Page Cloner for Confluence</a></li>
+          <!-- blog-related:end -->
+        </ul>
+      </nav>
     
     </div>
   </div>
@@ -619,7 +323,7 @@
   </div>
 </footer>
 
-<script src="/js/site.js"></script>
+<script src="/js/site.min.js"></script>
 
 <div class="dp-lb" id="dpLightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="dp-lb-close" id="dpLbClose" type="button" aria-label="Close image viewer">&#x2715;</button>
@@ -627,7 +331,7 @@
   <p class="dp-lb-hint">Tap the image to view it at full size</p>
 </div>
 
-<script src="/js/docs-lightbox.js" defer></script>
+<script src="/js/docs-lightbox.min.js" defer></script>
 
 </body>
 </html>

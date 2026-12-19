@@ -28,37 +28,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/css/aurora.css">
+  <link rel="stylesheet" href="/css/aurora.min.css">
   <script type="text/javascript" src="https://embeds.iubenda.com/widgets/2c5853ca-02d6-4d0f-abc9-99800b8bbcb6.js"></script>
-  <!-- Analytics helper, before GTM. dpTrack(name, params) queues a GA4 event in the
-       dataLayer, addressed to G-W5VY62S4LR (GA4 is configured inside GTM, so an
-       event without send_to reaches no property); Google's tag sends it only if
-       the visitor allowed Measurement cookies.
-       Visits that arrive from DataPingo's own tools (a local preview, DPMT), or from a
-       browser opted in once with ?internal=1 (?internal=0 undoes it), are tagged
-       traffic_type=internal so GA4's internal-traffic filter can drop them. Nothing is
-       stored for ordinary visitors. -->
-  <script>(function(w,d){w.dataLayer=w.dataLayer||[];function g(){w.dataLayer.push(arguments)}w.dpTrack=function(n,p){p=p||{};if(!p.send_to)p.send_to='G-W5VY62S4LR';g('event',n,p)};var i=false;try{var ls=w.localStorage,ss=w.sessionStorage,q=/[?&]internal=([01])(&|$)/.exec(location.search),r='';if(q){if(q[1]==='1')ls.setItem('dp_internal','1');else{ls.removeItem('dp_internal');ss.removeItem('dp_internal')}}try{r=new URL(d.referrer).hostname}catch(e){}if(!(q&&q[1]==='0')&&/^(localhost|127\.0\.0\.1|\[::1\])$|^10\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\.|\.local$|\.nip\.io$|^dpmt\.datapingo\.com$|^dpmt-dpmt\.vercel\.app$/.test(r))ss.setItem('dp_internal','1');i=ls.getItem('dp_internal')==='1'||ss.getItem('dp_internal')==='1'}catch(e){}if(i)g('set',{traffic_type:'internal'})})(window,document);</script>
-  <script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||/^10\./.test(h)||/^192\.168\./.test(h)||/^172\.(1[6-9]|2\d|3[01])\./.test(h)||/\.local$/.test(h))return;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-THVHPGSR');})();</script>
-  <!-- ChatGPT Ads measurement pixel. Same localhost guard as the GTM snippet above.
-       Loads only once the visitor allows the Marketing cookie category, as the privacy
-       policy promises. iubenda reports that choice to Google Consent Mode as ad_storage,
-       so this reads the latest ad_storage state from the dataLayer and watches for updates. -->
-  <script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||/^10\./.test(h)||/^192\.168\./.test(h)||/^172\.(1[6-9]|2\d|3[01])\./.test(h)||/\.local$/.test(h))return;var w=window,dl=w.dataLayer=w.dataLayer||[];function ad(x){return x&&x[0]==='consent'&&x[2]&&x[2].ad_storage;}function load(){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var js=document.createElement('script');js.async=true;js.src='https://bzrcdn.openai.com/sdk/oaiq.min.js';var f=document.getElementsByTagName('script')[0];f.parentNode.insertBefore(js,f);w.oaiq('init',{pixelId:'46MsFyJ9LopfAUANSGy8Vy'});}var s=null;for(var i=0;i<dl.length;i++)if(ad(dl[i]))s=ad(dl[i]);if(s==='granted')load();var p=dl.push;dl.push=function(){for(var j=0;j<arguments.length;j++)if(ad(arguments[j])==='granted')load();return p.apply(dl,arguments);};})();</script>
+  <script src="/js/analytics.min.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<!-- Marketplace click-out tracking. This is the only conversion this site can
-       measure: Atlassian gives vendors no attribution once someone leaves for the
-       listing, so a click on a Marketplace link is the last observable step.
-       GA4 Enhanced Measurement already logs outbound clicks, but generically — it
-       cannot say WHICH app was clicked, so "does the Bulk Comments page convert
-       better than the Bulk Page Cloner page" was unanswerable. This names the app.
-       Delegated on document so it covers links added later, and passive so it
-       never delays the navigation it is measuring. -->
-  <script>(function(){document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var a=t.closest('a[href*="marketplace.atlassian.com"]');if(!a)return;var h=a.getAttribute('href')||'';var app=h.indexOf('2184917707')>-1?'bulk-comments-for-jira':h.indexOf('2754913942')>-1?'bulk-page-cloner':h.indexOf('1059993353')>-1?'page-order-for-confluence':h.indexOf('101065922')>-1?'issue-order-for-jira':'vendor-profile';(window.dataLayer=window.dataLayer||[]).push({event:'marketplace_click',app_clicked:app,link_url:h,source_page:location.pathname});if(window.oaiq)oaiq('measure','custom',{type:'custom',contents:[{id:app,name:app,content_type:'product'}]},{custom_event_name:'marketplace_click'});},{passive:true});})();</script>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-THVHPGSR" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;}</style>
+
 
 <!-- NAVBAR -->
 <header>
@@ -160,63 +137,7 @@
 
 <main id="main">
 
-<style>
-/* ── MARKETING PARTNER (violet accent) ── */
-.partner-hero-wrap { padding: 72px 48px 80px; text-align: left; }
-.partner-hero-wrap h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 24px; }
-@media (max-width: 600px) { .partner-hero-wrap { padding: 80px 24px 48px; } }
-
-/* violet eyebrow to distinguish this track from the teal Solution page */
-.mkt .section-tag { color: #A78BFA; }
-
-.mkt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
-@media (max-width: 720px) { .mkt-grid { grid-template-columns: 1fr; } }
-.mkt-card {
-  background: var(--black-2); border: 1px solid var(--border); border-radius: 16px;
-  padding: 26px; transition: border-color 0.2s ease, transform 0.2s ease;
-}
-.mkt-card:hover { border-color: rgba(124,77,204,0.45); transform: translateY(-3px); }
-.mkt-icon {
-  width: 44px; height: 44px; color: #A78BFA;
-  background: rgba(124,77,204,0.1); border: 1px solid rgba(124,77,204,0.28);
-  border-radius: 12px; display: flex; align-items: center; justify-content: center;
-  margin-bottom: 18px; flex-shrink: 0;
-}
-.mkt-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
-.mkt-card p { font-size: 0.85rem; color: var(--slate); line-height: 1.65; margin: 0; }
-
-.mkt-benefits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 32px; margin-top: 36px; }
-@media (max-width: 600px) { .mkt-benefits { grid-template-columns: 1fr; } }
-.mkt-benefit { display: flex; gap: 12px; align-items: flex-start; padding: 4px 0; }
-.mkt-check {
-  width: 20px; height: 20px; background: rgba(124,77,204,0.12); border: 1px solid rgba(124,77,204,0.35);
-  border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
-}
-.mkt-check svg { color: #A78BFA; }
-.mkt-benefit-text h3 { margin-top: 0; font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 3px; }
-.mkt-benefit-text p { font-size: 0.82rem; color: var(--slate); line-height: 1.55; margin: 0; }
-
-.mkt-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 40px; }
-@media (max-width: 680px) { .mkt-steps { grid-template-columns: 1fr; gap: 24px; } }
-.mkt-step { padding: 0 32px 0 0; position: relative; }
-.mkt-step:not(:last-child)::after { content: ""; position: absolute; top: 14px; right: 0; width: 1px; height: 60px; background: var(--border); }
-@media (max-width: 680px) { .mkt-step::after { display: none; } }
-.mkt-step-num { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #A78BFA; margin-bottom: 12px; }
-.mkt-step h3 { margin-top: 0; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
-.mkt-step p { font-size: 0.85rem; color: var(--slate); line-height: 1.65; margin: 0; }
-
-.partner-cta-box {
-  background: linear-gradient(135deg, rgba(124,77,204,0.1) 0%, rgba(5,206,240,0.05) 100%);
-  border: 1px solid var(--border); border-radius: 20px; padding: 56px 48px; text-align: center;
-}
-.partner-cta-box h2 { font-size: 2rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em; }
-.partner-cta-box p { color: var(--slate); margin-bottom: 28px; max-width: 500px; margin-left: auto; margin-right: auto; }
-
-@media (prefers-reduced-motion: reduce) {
-  .mkt-card { transition: none; }
-  .mkt-card:hover { transform: none; }
-}
-</style>
+<link rel="stylesheet" href="/css/pages/partners-become-a-marketing-partner.min.css">
 
 <div class="mkt">
   <!-- HERO -->
@@ -440,19 +361,7 @@
   </div>
 </footer>
 
-<script src="/js/site.js"></script>
-<script>
-(function(){
-  var f = document.getElementById('partner-form'); if (!f) return;
-  f.addEventListener('submit', function(e){
-    e.preventDefault();
-    var btn = f.querySelector('button[type=submit]'), msg = document.getElementById('partner-form-msg'), t = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';
-    fetch('https://dpmt-dpmt.vercel.app/api/forms/cmrig6z6z0004kioxjh3102r3/submit', { method:'POST', body:new FormData(f), headers:{Accept:'application/json'} })
-      .then(function(r){ if(!r.ok) throw 0; if(window.dpTrack) dpTrack('generate_lead', { form_name: 'partner_marketing' }); msg.style.color='#67E8F9'; msg.textContent="Thanks — we'll be in touch soon."; f.reset(); btn.textContent=t; btn.disabled=false; })
-      .catch(function(){ msg.style.color='#F87171'; msg.textContent='Something went wrong — please try again.'; btn.textContent=t; btn.disabled=false; });
-  });
-})();
-</script>
+<script src="/js/site.min.js"></script>
+<script src="/js/pages/partners-become-a-marketing-partner.min.js"></script>
 </body>
 </html>
