@@ -250,7 +250,7 @@
 <li><strong>A page you can view but Confluence won&rsquo;t let you move</strong> is tried at save, refused, and left where it is. The pages around it still move, and the result names it: <span class="ui">6 pages moved. 2 pages couldn&rsquo;t be moved: &ldquo;Travel&rdquo;, &ldquo;Security&rdquo;. They may be restricted, or you may not have permission.</span></li>
 </ul>
 <p>One refused page never stops the rest of a save. Each page is moved on its own, so a save does everything you are allowed to do and lists what it couldn&rsquo;t.</p>
-<p>Keep sorted runs as the app, so a restricted page is a page the <em>app</em> can&rsquo;t move. Keep sorted leaves it where it is, sorts the other pages around it, and the list says so: <span class="ui">&ldquo;Travel&rdquo; is restricted, so Page Order can&rsquo;t move it. The other pages stay sorted around it.</span> If the app loses access to a whole space, sorting there pauses: <span class="ui">Page Order can&rsquo;t move pages in Team Handbook any more, so nothing here is being sorted.</span> A space admin can give Page Order access in the space&rsquo;s permissions.</p>
+<p>Keep sorted runs as the app, so a restricted page is a page the <em>app</em> can&rsquo;t move. Keep sorted leaves it where it is, sorts the other pages around it, and the list says so: <span class="ui">&ldquo;Travel&rdquo; is restricted, so Page Order can&rsquo;t move it. The other pages stay sorted around it.</span> If the app loses access to a whole space, it can&rsquo;t sort anything there until a space admin gives it access again in the space&rsquo;s permissions.</p>
 </section>
 
 <section id="keep-sorted-admin" style="scroll-margin-top:100px;">
@@ -258,8 +258,8 @@
 <p>Keep sorted keeps a page, folder or space in order on its own. New and renamed pages move into place usually within seconds, and it can take longer on a busy site. Here is what matters for running it.</p>
 <ul>
 <li><strong>Who can change it.</strong> Anyone who can move pages in the space: a space admin, or <span class="ui">Manage all content</span> where space roles are on. Everyone else can see what is kept sorted but not change it.</li>
-<li><strong>Where to see it.</strong> The <span class="ui">Keep sorted</span> tab in Page Order lists every kept list in a space: its order, what governs it, and its status. A list kept by a rule set further up says so: <span class="ui">Kept sorted, by a rule set further up</span>. A green icon marks kept lists in Page Order&rsquo;s own page tree. Confluence&rsquo;s own sidebar does not show it.</li>
-<li><strong>The label in Confluence.</strong> <span class="ui">Show Kept sorted labels on pages</span> adds a &ldquo;Kept sorted&rdquo; note under the title of kept pages. It is a space setting and it is off by default.</li>
+<li><strong>Where to see it.</strong> The <span class="ui">Keep sorted</span> tab in Page Order lists every rule in a space that you can see: its order, how far down it reaches, and whether it is paused. A list covered by a rule set further up has no row of its own; open it on the <span class="ui">Pages</span> tab and the line under its title names the page that sets the rule: <span class="ui">Kept sorted A to Z &middot; set on Policies</span>. A green icon marks kept lists in Page Order&rsquo;s own page tree. Confluence&rsquo;s own sidebar does not show it.</li>
+<li><strong>The label in Confluence.</strong> <span class="ui">Show Kept sorted labels on pages</span> adds a &ldquo;Kept sorted&rdquo; note under the title of kept pages, and a &ldquo;Child pages kept sorted&rdquo; note under a page that has its own rule. It is a space setting and it is off by default.</li>
 <li><strong>Turning it off.</strong> You can turn a list off, or use <span class="ui">Turn off all</span> to turn off every kept list you are shown in a space. Pages stay where Keep sorted last put them. <span class="ui">Revert to default</span> turns a list off and puts it back in Confluence&rsquo;s default order, by date created, oldest first.</li>
 <li><strong>If it pauses.</strong> When something keeps rearranging a list, by hand or by another app, Keep sorted stops instead of fighting it and says <span class="ui">Keep sorted is paused.</span> Find what is rearranging the list, then choose <span class="ui">Turn back on</span>.</li>
 <li><strong>What it stores.</strong> IDs, sort settings, pins, timestamps and counts, in Atlassian&rsquo;s own Forge storage. Never page titles, names, account IDs or page content. See <a href="/resources/documentation/pageorder/technical#what-it-stores">App technical information</a>.</li>
@@ -283,7 +283,7 @@
 <p>It requests nine scopes, and nothing else:</p>
 <ul>
 <li><span class="scope-flag">write:confluence-content</span> &mdash; to move pages, with Confluence&rsquo;s move API</li>
-<li><span class="scope-flag">write:page:confluence</span> &mdash; to rename a page whose title is already used in the space it is moving to</li>
+<li><span class="scope-flag">write:page:confluence</span> &mdash; to rename a page whose title is already used in the space it is moving to, and to add or remove the Kept sorted labels when <span class="ui">Show Kept sorted labels on pages</span> is used</li>
 <li><span class="scope-flag">read:hierarchical-content:confluence</span> &mdash; to read a parent&rsquo;s child pages in page tree order</li>
 <li><span class="scope-flag">read:page:confluence</span> &mdash; to read pages&rsquo; titles, parents and dates</li>
 <li><span class="scope-flag">read:folder:confluence</span> &mdash; to read folders&rsquo; titles, parents and dates</li>

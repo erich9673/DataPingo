@@ -260,7 +260,7 @@
 <p>Nine scopes, and no others:</p>
 <ul>
 <li><code>write:confluence-content</code> &mdash; move pages. The app uses Confluence&rsquo;s v1 move call, which needs this scope; the granular <code>write:page:confluence</code> is still in beta for that call.</li>
-<li><code>write:page:confluence</code> &mdash; rename a page whose title is already used in the space it is moving to, when you choose <span class="ui">Rename and move</span>.</li>
+<li><code>write:page:confluence</code> &mdash; rename a page whose title is already used in the space it is moving to, when you choose <span class="ui">Rename and move</span>. Also add and remove the Kept sorted labels, which are page properties, for spaces where <span class="ui">Show Kept sorted labels on pages</span> is used.</li>
 <li><code>read:hierarchical-content:confluence</code> &mdash; read the child pages of a page or folder in page tree order, which is the order the list shows and the order a save changes.</li>
 <li><code>read:page:confluence</code> &mdash; read a page&rsquo;s title, parent and dates (created and last updated, for the date sorts).</li>
 <li><code>read:folder:confluence</code> &mdash; the same for folders, which sit in the page tree alongside pages.</li>

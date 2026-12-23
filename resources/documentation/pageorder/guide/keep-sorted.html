@@ -238,10 +238,14 @@
         <ol>
           <li><strong>Open the list.</strong> For a page, open its <strong>&bull;&bull;&bull;</strong> menu and choose <strong>Organize Child Pages</strong>. For a folder, or for the top level of a space, open <strong>Page Order for Confluence</strong> in the space&rsquo;s sidebar and click through to it. <a href="/resources/documentation/pageorder/where-to-open">Where to open it</a> has all three ways in.</li>
           <li><strong>Switch on <span class="ui">Keep sorted</span></strong>, beside the list&rsquo;s title. The order next to it starts at <span class="ui">A to Z</span>. Open it to pick another one first (see <a href="#orders">the orders</a>), and tick <span class="ui">Include every level below</span> if you want the pages beneath to be kept too.</li>
-          <li><strong>Read the question and confirm.</strong> It names the list and the order, and says how many pages move now, for example <span class="ui">Keep <strong>Policies</strong> sorted A to Z?</span> and <span class="ui">8 pages move now. After that, new and renamed pages move into place on their own, usually within seconds, for everyone.</span> While it is open, the list shows a preview of the order, with <span class="ui">Nothing has moved yet.</span> Press <span class="ui">Turn on Keep sorted</span>, or <span class="ui">Cancel</span>.</li>
+          <li><strong>Read the question and confirm.</strong> It names the list and the order, and says how many pages move now, for example <span class="ui">Keep <strong>Policies</strong> sorted A to Z?</span> and <span class="ui">4 pages move now. After that, new and renamed pages move into place on their own, usually within seconds, for everyone.</span> While it is open, the list shows a preview of the order, with <span class="ui">Nothing has moved yet.</span> Press <span class="ui">Turn on Keep sorted</span>, or <span class="ui">Cancel</span>.</li>
         </ol>
+        <figure class="doc-figure">
+          <img src="/assets/img/Page%20Order%20Assets/4.1/keep-confirm.webp" alt="The question Keep Policies sorted A to Z? above the list, saying 4 pages move now, with Cancel and Turn on Keep sorted. Below it the list previews the new order, with a mark on every page that changes position." width="2000" height="1088" loading="lazy" decoding="async">
+          <figcaption>The question, with the new order previewed under it. Nothing has moved yet.</figcaption>
+        </figure>
         <p>The pages that are out of order are then moved for you. A line under the title says what is happening, for example <span class="ui">Sorting Policies: about 40% done. You can close this tab.</span> and, afterwards, <span class="ui">Last sorted 2 minutes ago</span>.</p>
-        <p>The switch is off while you have unsaved changes (<span class="ui">Save or discard your changes first, then change Keep sorted.</span>) and while another change is running.</p>
+        <p>The switch can&rsquo;t be used while you have unsaved changes (<span class="ui">Save or discard your changes first, then change Keep sorted.</span>) and while another change is running.</p>
         <h3 id="top-of-space" style="scroll-margin-top:100px;">The top of a space</h3>
         <p>At the space&rsquo;s top level the switch keeps the top-level pages only, the ones directly under the home page. To keep the whole space, tick <span class="ui">The whole space</span> in the order menu; the question then reads <span class="ui">Sort every page in <strong>Team Handbook</strong> A to Z?</span> and its button <span class="ui">Sort the whole space</span>. It is off by default, so nobody turns it on out of habit.</p>
       </section>
@@ -276,8 +280,8 @@
         <p>Confluence tells Page Order when a page is created, renamed, edited, moved, copied, restored, trashed or archived. When that happens in a kept list, the app checks the list and moves whatever is out of place, a few seconds later. A quick fix is done at once. A bigger one, or one on a busy site, is queued and can take longer. It is never instant.</p>
         <ul>
           <li><strong>It runs in the background, as the app.</strong> You don&rsquo;t need Page Order open, or any tab. Moves are made by the app, not by a person.</li>
-          <li><strong>It puts back a page that is dragged away.</strong> Drag a kept page somewhere else in Confluence&rsquo;s own page tree and it returns to its place. A page&rsquo;s label says so: <span class="ui">moving them in the sidebar won&rsquo;t stick</span>.</li>
-          <li><strong>A save makes it wait.</strong> While someone saves changes in Page Order in that space, Keep sorted holds off for a few seconds so the two don&rsquo;t move pages under the same parent at once.</li>
+          <li><strong>It puts back a page that is dragged out of order.</strong> Drag a kept page to another spot in the same list in Confluence&rsquo;s own page tree and it returns to its place. A page dragged under another parent stays under that parent. If <a href="#green-icon">labels</a> are on, the label on the page the rule is set on says so when you click it: <span class="ui">moving them in the sidebar won&rsquo;t stick</span>.</li>
+          <li><strong>A save makes it wait.</strong> While someone saves changes in Page Order in that space, Keep sorted waits until the save is done, so the two don&rsquo;t move pages under the same parent at once.</li>
           <li><strong>Pages moved into a kept list are sorted in.</strong> In the Save bar, a move into a kept section says <span class="ui">Policies is kept sorted A to Z, so they&rsquo;ll land in their sorted place.</span> (For one page it reads <span class="ui">it&rsquo;ll land in its sorted place</span>.)</li>
           <li><strong>A folder rename is found later.</strong> Confluence sends no event when a folder is renamed, so Keep sorted checks lists that hold folders again every hour. Opening a kept list in Page Order that is out of order also asks for a check.</li>
         </ul>
@@ -286,6 +290,10 @@
 
       <section id="place-by-hand" style="scroll-margin-top:100px;">
         <h2>Keep one page in a spot</h2>
+        <figure class="doc-figure">
+          <img src="/assets/img/Page%20Order%20Assets/4.1/kept.webp" alt="Policies kept sorted A to Z: the green Keep sorted switch is on, and the line under the title says when it was last sorted. Onboarding sits at the top with a pin reading Always first, and green icons in the page tree mark Teams, Policies and Meeting notes as kept sorted." width="2000" height="1088" loading="lazy" decoding="async">
+          <figcaption>Policies, kept sorted A to Z, with Onboarding placed by hand at the top.</figcaption>
+        </figure>
         <p>In a kept list, <strong>drag a page between two others</strong> and it stays in that spot. Everything else stays sorted around it. Page Order calls this a page placed by hand; the list shows a pin on it. Above a kept list the hint reads <span class="ui">Drag a page between two others to keep it in that spot.</span>, and the card you drag says <span class="ui">Stays where you drop it</span>.</p>
         <ul>
           <li><strong>The pin says where.</strong> <span class="ui">Always first</span>, <span class="ui">Stays 3rd</span>, <span class="ui">Always last</span> or <span class="ui">Stays 2nd from last</span>. Drop a page at the bottom and it stays last, however many pages arrive.</li>
@@ -302,14 +310,18 @@
         <ul>
           <li><strong>Change the order.</strong> Pick another one in the order menu. It asks <span class="ui">Keep <strong>Policies</strong> sorted newest first instead?</span> and the button reads <span class="ui">Change order</span>.</li>
           <li><strong>Turn it off.</strong> Switch <span class="ui">Keep sorted</span> off, or press <span class="ui">Turn off</span> on the Keep sorted tab. Pages stay where they are now. Inside a rule set further up for every level below, the list follows that rule instead, and says so.</li>
-          <li><strong>Revert to default.</strong> On the Keep sorted tab, <span class="ui">Revert to default</span> turns Keep sorted off for a section <em>and</em> puts its pages in Confluence&rsquo;s default order, by date created, oldest first. The question first says what will happen, and that pins there are removed. An order you arranged by hand before Keep sorted is not brought back. The button isn&rsquo;t offered for a section that a rule further up would take over.</li>
+          <li><strong>Revert to default.</strong> On the Keep sorted tab, <span class="ui">Revert to default</span> turns Keep sorted off for a section <em>and</em> puts its pages in Confluence&rsquo;s default order, by date created, oldest first. The question first says what will happen, and that pins there are removed. An order you arranged by hand before Keep sorted is not brought back. The pages move straight away, as you, the way a save does, so keep the tab open until it finishes. The button isn&rsquo;t offered for a section that a rule further up would take over.</li>
           <li><strong>Turn off all.</strong> With two or more kept sections, <span class="ui">Turn off all</span> on the tab turns off every one in the space after one question, <span class="ui">Turn off Keep sorted for all 4 sections in <strong>Team Handbook</strong>?</span> Pages stay where they are, and pages placed by hand are unpinned.</li>
-          <li><strong>Pause.</strong> Keep sorted pauses by itself, see <a href="#pauses">When Keep sorted pauses</a>. While a list is paused, Sort and drag work in it as in any other list. <span class="ui">Turn back on</span> starts it again.</li>
+          <li><strong>Pause.</strong> Keep sorted pauses by itself, see <a href="#pauses">When Keep sorted pauses</a>. While a list is paused because its pages keep being rearranged, it still counts as kept: <span class="ui">Sort all</span> stays switched off, and a page you drag is placed by hand. Turn Keep sorted off to arrange the list yourself. <span class="ui">Turn back on</span> starts it again.</li>
         </ul>
       </section>
 
       <section id="keep-tab" style="scroll-margin-top:100px;">
         <h2>The Keep sorted tab</h2>
+        <figure class="doc-figure">
+          <img src="/assets/img/Page%20Order%20Assets/4.1/keep-tab.webp" alt="The Keep sorted tab for Team Handbook: Meeting notes, Policies and Teams with their order and reach, each with Revert to default and Turn off, then Onboarding under Pages placed by hand with Unpin, and the switch Show Kept sorted labels on pages, off." width="2000" height="916" loading="lazy" decoding="async">
+          <figcaption>Everything kept sorted in the space, in one place.</figcaption>
+        </figure>
         <p>Once a space uses Keep sorted, Page Order shows two tabs above the list: <span class="ui">Pages</span> and <span class="ui">Keep sorted</span>. The second has a count of what is kept in the space, and a <span class="ui"><em>n</em> paused</span> mark if something is stopped. It is the one place to see everything that is kept, and to stop it.</p>
         <ul>
           <li><strong>Kept sorted sections.</strong> One row per section, with its name (click it to open the list), its order, and how far it reaches: <span class="ui">A to Z, with every level below</span> or <span class="ui">A to Z, its child pages only</span>. For a space, <span class="ui">the whole space</span> or <span class="ui">its top level only</span>. A section that is sorting right now says <span class="ui">Sorting now</span>.</li>
@@ -318,7 +330,7 @@
           <li><strong>Buttons.</strong> <span class="ui">Turn off</span> on every row, <span class="ui">Revert to default</span> on rows where it applies, and <span class="ui">Turn off all</span> at the top when two or more sections are kept, for people who can change Keep sorted.</li>
           <li><strong>Pages placed by hand.</strong> Every pinned page, where it stays and in which list, with <span class="ui">Unpin</span>.</li>
         </ul>
-        <p>Everyone who can open the space sees the tab, but only the pages they can read. A space with nothing kept says <span class="ui">Nothing in <strong>Team Handbook</strong> is kept sorted. To start, open a section on the Pages tab and switch on Keep sorted.</span></p>
+        <p>Everyone who can open the space sees the tab, but only the pages they can read. If nothing is kept any more while you have the tab open, or labels are still on, it says <span class="ui">Nothing in <strong>Team Handbook</strong> is kept sorted. To start, open a section on the Pages tab and switch on Keep sorted.</span></p>
       </section>
 
       <section id="green-icon" style="scroll-margin-top:100px;">
@@ -339,7 +351,7 @@
         <p>Keep sorted stops rather than fight. A banner above the list says why, and <span class="ui">Turn back on</span> starts it again.</p>
         <ul>
           <li><strong>Something keeps re-arranging the list.</strong> If a list is put back out of order again and again within an hour, by hand or by another app, Page Order pauses it. The banner reads <span class="ui">Keep sorted is paused.</span> <span class="ui">These pages keep being rearranged, by hand or by another app, so Page Order stopped sorting them.</span> Find what is moving the pages, then turn it back on.</li>
-          <li><strong>Page Order loses access to the space.</strong> <span class="ui">Page Order can&rsquo;t move pages in <strong>Team Handbook</strong> any more, so nothing here is being sorted.</span> A space admin can give the app access in the space&rsquo;s permissions.</li>
+          <li><strong>Page Order loses access to the space.</strong> The list isn&rsquo;t marked as paused, but nothing in it can be sorted until a space admin gives the app access again in the space&rsquo;s permissions.</li>
           <li><strong>A kept section is trashed or archived.</strong> It is paused, and carries on when the page is restored or unarchived.</li>
           <li><strong>One page can&rsquo;t be moved.</strong> This doesn&rsquo;t pause the list. A restricted page, or one with more than 1,000 pages beneath it, stays where it is and the others sort around it. The banner says <span class="ui">One page is out of place.</span> with <span class="ui">Try again</span>.</li>
           <li><strong>The licence isn&rsquo;t active.</strong> Keep sorted can&rsquo;t be changed, and stops sorting, while the app&rsquo;s licence is inactive on the site.</li>

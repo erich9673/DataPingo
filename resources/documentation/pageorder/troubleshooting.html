@@ -184,7 +184,7 @@
         <img src="/assets/img/Page Order Assets/Page Order for Confluence (144 x 144 px).png" alt="Page Order for Confluence" style="width:64px;height:64px;border-radius:14px;box-shadow:0 0 32px rgba(59,106,232,0.25);" width="80" height="80">
       </div>
       <h1 style="text-align:center;">Help and support</h1>
-      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Every message the app can show, what it means, and what to do about it.</p>
+      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">The messages you may see in the app, what they mean, and what to do about them.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
         <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v4.1.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
@@ -295,7 +295,7 @@
 <div class="ts-item">
 <p class="ts-msg">Sort is greyed out</p>
 <p class="ts-cause">The list is kept sorted, so its order is automatic: pointing at the button says <span class="ui">Kept sorted A to Z, so the order here is automatic.</span> Sort is also unavailable when the list has fewer than two pages, while a check or a save is running, while a rename or Keep sorted question is waiting for an answer, and when you can&rsquo;t move pages in this space. (With one page selected, <span class="ui">Sort all</span> still sorts the whole list; select two or more for <span class="ui">Sort <em>n</em> selected</span>.)</p>
-<p class="ts-fix">For a kept list, choose another order with its Keep sorted switch, or switch it off. Otherwise let the check or save finish, or answer the question first.</p>
+<p class="ts-fix">For a kept list, choose another order in the menu beside its Keep sorted switch, or switch it off. Otherwise let the check or save finish, or answer the question first.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Some items ended up at the bottom after a date sort</p>
@@ -392,7 +392,7 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">Nothing was saved: &ldquo;Policies&rdquo; has changed in Confluence since you opened it. &nbsp;/&nbsp; &ldquo;Policies&rdquo; has changed in Confluence since you opened it.</p>
-<p class="ts-cause">Before saving, the app re-reads every parent your changes touch, except lists that are kept sorted. One of them no longer matches what you were shown &mdash; someone moved, added or removed a page &mdash; and the app won&rsquo;t save over their change. The wording without <em>Nothing was saved:</em> appears when you go back to a parent you rearranged and its order in Confluence has changed meanwhile; the list you rearranged is stale, so the app warns before you save over it. With several lists it names them, such as &ldquo;Policies&rdquo; and &ldquo;Archive&rdquo; have changed.</p>
+<p class="ts-cause">Before saving, the app re-reads every parent your changes touch, except lists that are kept sorted. In one of them, someone changed the order of the pages you were shown, or a page you are moving out is no longer there, and the app won&rsquo;t save over their change. Pages added or removed by someone else don&rsquo;t stop a save. The wording without <em>Nothing was saved:</em> appears when you go back to a parent you rearranged and its order in Confluence has changed meanwhile; the list you rearranged is stale, so the app warns before you save over it. With several lists it names them, such as &ldquo;Policies&rdquo; and &ldquo;Archive&rdquo; have changed.</p>
 <p class="ts-fix">Press <span class="ui">Load the latest order</span> beside it. It drops your changes to the lists named and shows what Confluence has now; your changes to other lists stay. Make the dropped ones again and save.</p>
 </div>
 <div class="ts-item">
@@ -409,6 +409,11 @@
 <p class="ts-msg"><em>n</em> pages couldn&rsquo;t be moved: &ldquo;&hellip;&rdquo;. <em>followed by Confluence&rsquo;s own reason</em></p>
 <p class="ts-cause">Confluence rejected the move as invalid and gave a reason, which the app passes on as it is. A title taken in the destination after you planned the move, for example, reads &ldquo;A content with the name(s) &hellip; already exist(s) in the space &hellip;&rdquo;. For a page that was to be renamed, the reason can start &ldquo;Couldn&rsquo;t rename it to &hellip;&rdquo; (it stayed put), or &ldquo;It was renamed to &hellip; but not moved.&rdquo; (it has its new title, in its old place).</p>
 <p class="ts-fix">Read Confluence&rsquo;s reason, fix that in Confluence, then move the page again.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg"><em>n</em> pages couldn&rsquo;t be moved: &ldquo;&hellip;&rdquo;. Confluence was busy. Save again to try them again. &nbsp;/&nbsp; &hellip; They were deleted or moved by someone else, or you can no longer see them.</p>
+<p class="ts-cause">Confluence kept answering with a temporary error for those pages, or they were gone by the time the save reached them. Everything else saved.</p>
+<p class="ts-fix">If Confluence was busy, wait a minute, then sort or move those pages again and save. If the pages are gone, check in Confluence where they are now.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Stopped after 500 parents; open a page further down and sort from there for the rest.</p>
@@ -460,14 +465,24 @@
 <p class="ts-fix">Find what keeps rearranging the list and stop it, then press <span class="ui">Turn back on</span> on the list or on the <span class="ui">Keep sorted</span> tab. If people need one page to stay in a particular spot, drop it between two others in Page Order and save, so it is placed by hand.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">Page Order can&rsquo;t move pages in Team Handbook any more, so nothing here is being sorted.</p>
-<p class="ts-cause">Page Order lost the right to move pages in that space, so it can&rsquo;t keep any list there sorted. Setting Keep sorted in such a space gives <span class="ui">Page Order can&rsquo;t move pages in Team Handbook, so it can&rsquo;t keep them sorted. A space admin can give the app access in the space&rsquo;s permissions.</span></p>
-<p class="ts-fix">Ask a space admin to give the app access in the space&rsquo;s permissions, then press <span class="ui">Turn back on</span>.</p>
+<p class="ts-msg">Page Order can&rsquo;t move pages in Team Handbook, so it can&rsquo;t keep them sorted. A space admin can give the app access in the space&rsquo;s permissions.</p>
+<p class="ts-cause">You tried to set Keep sorted in a space the app itself can&rsquo;t open. Keep sorted runs as the app, so your own permission isn&rsquo;t enough.</p>
+<p class="ts-fix">Ask a space admin to give the app access in the space&rsquo;s permissions, then switch Keep sorted on again.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">One page is out of place. &nbsp;/&nbsp; <em>n</em> pages are out of place.</p>
 <p class="ts-cause">Keep sorted couldn&rsquo;t move one or more pages, and says why: <span class="ui">&ldquo;Budget&rdquo; is restricted, so Page Order can&rsquo;t move it. The other pages stay sorted around it.</span>, or <span class="ui">&ldquo;Budget&rdquo; has more than 1,000 pages beneath it, so Confluence won&rsquo;t move it.</span>, or <span class="ui">Page Order couldn&rsquo;t move one page.</span> The rest of the list stays sorted. The list is not paused.</p>
 <p class="ts-fix">Remove the restriction, or move some of the page&rsquo;s child pages out so it has fewer than 1,000 beneath it, then press <span class="ui">Try again</span>. Otherwise the page stays where it is.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">Not saved. Someone changed the pages placed by hand in &ldquo;Policies&rdquo; since you opened it, so nothing was placed. Discard, then place them again in the latest order.</p>
+<p class="ts-cause">You placed or unpinned pages in a kept list, and someone else changed that list&rsquo;s pins before you saved. Your pins were not saved over theirs.</p>
+<p class="ts-fix">Choose <span class="ui">Discard</span>, then place the pages again and save.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">Paused: this section was deleted. &nbsp;/&nbsp; Paused: this section is archived.</p>
+<p class="ts-cause">On the <span class="ui">Keep sorted</span> tab, the page that holds the rule is in the trash or archived, so there is nothing to sort.</p>
+<p class="ts-fix">Restore the page in Confluence and sorting starts again by itself, or press <span class="ui">Remove</span> to clear the rule.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">A page didn&rsquo;t move into place yet</p>
@@ -476,8 +491,8 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">A list keeps re-arranging, or a page jumps back after I move it</p>
-<p class="ts-cause">The list is kept sorted, so its order belongs to the rule, not to the page you dragged. In Confluence&rsquo;s sidebar, a move inside a kept list is put back into its sorted place. Under a rule set further up for every level below, the list reads <span class="ui">Kept sorted, by a rule set further up</span> and follows that rule until you choose another order for it.</p>
-<p class="ts-fix">To keep a page in one spot, open the list in Page Order, drop the page between two others and save: it shows a pin and stays there (up to 20 pages per list). To change the order, choose another one on the list. To stop it, switch Keep sorted off: pages stay where they are.</p>
+<p class="ts-cause">The list is kept sorted, so its order belongs to the rule, not to the page you dragged. In Confluence&rsquo;s sidebar, a move inside a kept list is put back into its sorted place. Under a rule set further up for every level below, the list reads <span class="ui">Kept sorted A to Z &middot; set on Policies</span>, with a link to that page, and follows that rule until you choose another order for it.</p>
+<p class="ts-fix">To keep a page in one spot, open the list in Page Order, drop the page between two others and save: it shows a pin and stays there (up to 20 pages per list). To change the order, choose another one on the list. To stop it, switch Keep sorted off: pages stay where they are. If the rule is set further up, the switch can&rsquo;t be turned off here: follow the link in the line under the title and switch it off on that page.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">I can&rsquo;t change Keep sorted, or the switch is missing or greyed out</p>

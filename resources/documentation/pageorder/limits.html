@@ -275,7 +275,7 @@
 <li><strong>Pages it can&rsquo;t move don&rsquo;t block the list.</strong> A restricted page, or a page with more than 1,000 items beneath it, stays where it is and the other pages are sorted around it.</li>
 </ul>
 <h3 id="keep-sorted-fight" style="scroll-margin-top:100px;">When it pauses</h3>
-<p>If a list has been sorted six times in an hour, and each time only because pages were reordered, Keep sorted stops instead of fighting whatever keeps rearranging it, whether that is people or another app. The list shows <span class="ui">Keep sorted is paused.</span> and a <span class="ui">Turn back on</span> button. It also pauses a space if the app loses access to it.</p>
+<p>If a list has been sorted six times in an hour, and each time only because pages were reordered, Keep sorted stops instead of fighting whatever keeps rearranging it, whether that is people or another app. The list shows <span class="ui">Keep sorted is paused.</span> and a <span class="ui">Turn back on</span> button.</p>
 <h3 id="keep-sorted-pacing" style="scroll-margin-top:100px;">Sharing Atlassian&rsquo;s request budget</h3>
 <p>Every site using Page Order shares one request budget from Atlassian, and a person&rsquo;s save uses it too. So Keep sorted steps back early. Catch-ups of whole lists wait once half the budget is gone, and sorts started by page changes wait once three quarters is gone. Each has an hourly allowance per site as well. What it can&rsquo;t do now is picked up later rather than dropped. If Atlassian refuses a request and keeps refusing, Keep sorted rests until the limit lifts, for up to an hour. A refused call to Forge storage is retried twice before it counts as a failure.</p>
 <p>While someone&rsquo;s save is running in a space, Keep sorted waits in that space, so the two don&rsquo;t move pages under the same parent together. At most three parents are moved at once in a space, and one sort at a time under each parent.</p>
@@ -306,7 +306,7 @@
 <ul>
 <li><strong>Reads</strong> are retried up to five times on a rate limit, and twice on a server error.</li>
 <li><strong>Moves</strong> are retried up to five times on a rate limit, and once on a server error.</li>
-<li><strong>During a save</strong>, each wait is kept to 3 seconds so a stretch stays inside Forge&rsquo;s time limit. A page still rate-limited after its retries is reported as not moved, and the save carries on with the rest.</li>
+<li><strong>During a save</strong>, each wait is kept to 3 seconds so a stretch stays inside Forge&rsquo;s time limit. If Confluence still answers with a rate limit after those tries, the save waits 5 to 60 seconds and carries on where it was. After about five minutes of waiting it stops: &ldquo;Confluence is too busy right now, so the save stopped. Save again in a few minutes to finish.&rdquo; In an Include every level below sort, a page still rate-limited after its tries is reported as not moved instead, and the sort carries on.</li>
 <li><strong>A stretch that fails outright</strong> is tried twice more, 2 and then 4 seconds later; if it still fails, the save stops and shows the error. <strong>Three stretches in a row that make no progress</strong> stop it too: &ldquo;Confluence is responding too slowly, so the save stopped.&rdquo; Either way, pages already moved stay moved.</li>
 </ul>
 <p>A read that is still rate-limited after its retries says &ldquo;Confluence is busy. Wait a minute and try again.&rdquo;</p>
