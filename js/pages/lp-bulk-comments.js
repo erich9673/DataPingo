@@ -1,5 +1,5 @@
   // Hero demo — the app's own screens, looped. Opens on the ready-to-post frame,
-  // then replays: write DR-40's reply and note, HLX-4's comment and DR-41's
+  // then replays: write IT-88's reply and note, PROJ-101's comment and IT-89's
   // reply; Set status for all; Post; the confirmation; the results.
   (function() {
     const cd = document.getElementById('cd');
@@ -12,7 +12,7 @@
     const all = $('cdAll'), pick = $('cdPick'), go = $('cdGo');
     const stat = $('cdStat'), post = $('cdPost'), postLabel = $('cdPostLabel'), cursor = $('cdCursor');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Which cards the two stories are: the one on screen and the one below it.
+    // Which cards the two Jira issues are: the one on screen and the one below it.
     const STORY = 1;
 
     let timers = [];
@@ -71,20 +71,20 @@
       foot(1, 0, 1, 0);
 
       let t = 450;
-      // DR-40: a reply, then the internal note.
+      // IT-88: a reply, then the internal note.
       t = write(fields[0][0], t); at(t - 100, () => { ready(0, true); foot(2, 0, 1, 0); });
       t = write(fields[0][1], t); at(t - 100, () => foot(2, 1, 1, 0));
       t += 200;
-      // HLX-4: a comment.
+      // PROJ-101: a comment.
       at(t + 340, () => current(1));
       t = write(fields[1][0], t); at(t - 100, () => { ready(1, true); foot(2, 1, 2, 0); });
       t += 200;
-      // DR-41: a reply.
+      // IT-89: a reply.
       at(t + 340, () => current(2));
       t = write(fields[2][0], t); at(t - 100, () => { ready(2, true); foot(3, 1, 2, 0); });
       t += 250;
 
-      // One status for every story that can take it.
+      // One status for every issue that can take it.
       at(t, () => cursorTo(all, 40, 9));
       t += 520;
       at(t, () => { tap(); all.classList.add('on'); cd.classList.add('menu'); });
