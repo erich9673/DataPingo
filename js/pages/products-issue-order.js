@@ -59,18 +59,19 @@
     }
     // The app's marks: each moved issue gets its new number, the old one
     // struck through and "From SHOP-1 Checkout redesign"; each epic it left
-    // says "2 issues moved to SHOP-5 Product catalog".
+    // says "2 issues moved to SHOP-5 Product catalog". Both are written in
+    // parts so the CSS can shorten them to whole words in a narrow demo.
     function marks(on) {
       PICK.forEach(k => {
         const r = byKey[k], from = BEFORE.parent[k];
         r.classList.toggle('moved', on);
         r.querySelector('.o').textContent = on ? BEFORE.num[k] : '';
-        r.querySelector('.mk').textContent = on ? 'From ' + from + ' ' + EPIC_NAME[from] : '';
+        r.querySelector('.mk').innerHTML = on ? 'From ' + from + '<span class="nm"> ' + EPIC_NAME[from] + '</span>' : '';
       });
       Object.keys(EPIC_NAME).forEach(ep => {
         const n = PICK.filter(k => BEFORE.parent[k] === ep).length;
         const en = byKey[ep].querySelector('.en');
-        en.textContent = on && n ? n + (n === 1 ? ' issue' : ' issues') + ' moved to ' + DEST + ' ' + EPIC_NAME[DEST] : '';
+        en.innerHTML = on && n ? n + '<span class="w">' + (n === 1 ? ' issue' : ' issues') + '</span> moved<span class="out"> out</span><span class="to"> to</span><span class="key"> ' + DEST + '</span><span class="nm"> ' + EPIC_NAME[DEST] + '</span>' : '';
         en.classList.toggle('on', on && n > 0);
       });
     }
@@ -91,7 +92,9 @@
     function cursorAt(x, y) {
       cursor.classList.add('on');
       cursor.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      ghost.style.transform = 'translate(' + (x + 14) + 'px,' + (y + 8) + 'px)';
+      // Keep the dragged card inside the demo when it is narrow.
+      const gx = Math.min(x + 14, d.clientWidth - ghost.offsetWidth - 6);
+      ghost.style.transform = 'translate(' + gx + 'px,' + (y + 8) + 'px)';
     }
     const cursorTo = (el, dx, dy) => cursorAt(...pos(el, dx, dy));
     function tap() { cursor.classList.add('tap'); setTimeout(() => cursor.classList.remove('tap'), 140); }

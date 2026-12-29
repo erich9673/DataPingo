@@ -73,7 +73,7 @@
        moved to SHOP-5 Product catalog" → "Draft · 3 changes" → Save changes
        → "Saved 3 changes." Wording matches the app (Organizer.jsx notesFor,
        outline.js). */
-    .io-demo { width: 100%; max-width: 620px; margin-left: auto; user-select: none; position: relative; }
+    .io-demo { container: iodemo / inline-size; width: 100%; max-width: 620px; margin-left: auto; user-select: none; position: relative; }
     .iod { --rh: 30px; position: relative; background: rgba(10,10,28,0.92); border: 1px solid var(--pp-line);
       border-radius: 16px; padding: 14px 16px 16px; box-shadow: 0 26px 60px rgba(0,0,0,0.5); }
     .iod-top { display: flex; align-items: center; gap: 9px; padding-bottom: 11px; margin-bottom: 12px;
@@ -183,20 +183,44 @@
       .iod-row, .iod-rows, .iod-save, .iod-row .mk { transition: none; }
       .iod-draft .d-saving::before { animation: none; }
     }
-    /* Narrow laptops: the demo column is ~360px, so the "Moved up from"
-       notes go first; the struck old number still says what moved. */
-    @media (max-width: 1180px) { .iod-row .mk { display: none; } }
-    /* Phones: drop the issue keys and the "Moved up from" notes; the struck
-       old number still says what moved. */
-    @media (max-width: 560px) {
-      .iod { --rh: 30px; padding: 12px 12px 14px; }
-      .iod-top span { display: none; }
-      .iod-row .k, .iod-row .mk { display: none; }
-      /* The "Saved…" line takes two lines here; hold the room so the hero
-         doesn't jump each time it appears. */
-      .iod-status { min-height: 34px; align-items: flex-start; }
+    /* Sized by the demo's own width, not the window's: beside the headline it
+       can be narrower on a laptop than on a phone. Titles get the room first;
+       the notes shorten to whole words, never to a cut-off one. */
+    .iod-row .en .out { display: none; }
+    @container iodemo (max-width: 560px) {
+      .iod-row .mk .nm { display: none; }                 /* From SHOP-1 */
+    }
+    @container iodemo (max-width: 510px) {
+      .iod { padding: 12px 12px 14px; }
+      .iod-row .en .nm { display: none; }                 /* 2 issues moved to SHOP-5 */
       .iod-save::after { content: ''; position: absolute; left: -4px; right: -4px;
         top: 50%; transform: translateY(-50%); height: 44px; }
+    }
+    @container iodemo (max-width: 450px) {
+      /* The count goes, so the draft pill and the button always share the
+         first line and the card keeps one height while it plays. */
+      .iod-title small, .iod-top span { display: none; }
+      .iod-row .k, .iod-row .mk { display: none; }
+      .iod-row .en .w, .iod-row .en .key { display: none; }
+      .iod-row .en .nm { display: inline; }               /* 2 moved to Product catalog */
+      /* The "Saved…" line takes two lines here; hold the room. */
+      .iod-status { min-height: 36px; align-items: flex-start; }
+    }
+    @container iodemo (max-width: 360px) {
+      .iod-row .en .to, .iod-row .en .nm { display: none; }
+      .iod-row .en .out { display: inline; }              /* 2 moved out */
+    }
+    @container iodemo (max-width: 320px) {
+      .iod-row { gap: 6px; padding-right: 8px; }
+      .iod-row.ch { padding-left: 20px; }
+    }
+    @container iodemo (max-width: 300px) {
+      .iod-title, .iod-row .en { display: none; }         /* the space is named above */
+      .iod-row { gap: 5px; padding-left: 6px; font-size: 0.68rem; }
+      .iod-row.ch { padding-left: 17px; }
+      .iod-row .n { width: 18px; }
+      .iod-acts { gap: 6px; }
+      .iod-save { padding: 0 8px; }
     }
     @media (max-width: 900px) {
       /* Stack, and slot the demo between the H1 and the description — the
