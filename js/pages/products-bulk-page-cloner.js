@@ -17,6 +17,20 @@
     const create = $('#bpcCreate'), createLabel = $('#bdBtn'), again = $('#bpcAgain'), links = $$('#bdLinks li');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Page names in parts, so a narrow demo drops whole words instead of cutting
+    // the month off: "Monthly Performance Report - August 2026" can read
+    // "Monthly Report - Aug 2026". The CSS decides which parts show.
+    function label(name, len) {
+      let left = len === undefined ? name.length : len;
+      return name.split(/(Performance |Channel )|( - [A-Z][a-z]{2})([a-z]+)/).map((part, i) => {
+        const text = (part || '').slice(0, left), cls = { 1: 'wd', 3: 'mo' }[i % 4];
+        left -= text.length;
+        return text && cls ? '<span class="' + cls + '">' + text + '</span>' : text;
+      }).join('');
+    }
+    pages.concat(links).map(li => li.querySelector('em')).concat(parentItem)
+      .forEach(el => { el.innerHTML = label(el.textContent); });
+
     let timers = [];
     const clr = () => { timers.forEach(clearTimeout); timers = []; };
     const at = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -44,9 +58,9 @@
 
     // The filled-in Location screen: what the demo rests on without motion.
     function settle() {
-      texts.forEach((t, i) => { t.textContent = NAMES[i]; });
+      texts.forEach((t, i) => { t.innerHTML = label(NAMES[i]); });
       count(TOTAL); named(TOTAL, TOTAL);
-      spaceVal.textContent = SPACE; parentVal.textContent = PARENT;
+      spaceVal.textContent = SPACE; parentVal.innerHTML = label(PARENT);
       org.classList.remove('hide');
       dest(SPACE + ' › ' + PARENT);
       next.classList.remove('off'); create.classList.remove('off');
@@ -97,11 +111,11 @@
       for (let n = DEFAULT + 1; n <= TOTAL; n++) step(80, () => { count(n); named(0, n); cursorTo(knob, 0.5, 5); });
       step(250, () => cursorTo(fields[0], 0.45, 9));
       step(330, () => { tap(); fields[0].classList.add('focus'); });
-      for (let c = 4; c < NAMES[0].length + 4; c += 4) step(30, () => { texts[0].textContent = NAMES[0].slice(0, c); });
+      for (let c = 4; c < NAMES[0].length + 4; c += 4) step(30, () => { texts[0].innerHTML = label(NAMES[0], c); });
       step(0, () => named(1, TOTAL));
       NAMES.slice(1).forEach((name, i) => step(110, () => {
         fields.forEach(f => f.classList.remove('focus')); fields[i + 1].classList.add('focus');
-        texts[i + 1].textContent = name; named(i + 2, TOTAL);
+        texts[i + 1].innerHTML = label(name); named(i + 2, TOTAL);
       }));
       step(150, () => { fields.forEach(f => f.classList.remove('focus')); next.classList.remove('off'); });
       step(150, () => cursorTo(next, 0.55, 14));
@@ -120,7 +134,7 @@
       step(330, () => { tap(); parent.classList.add('focus', 'open'); });
       step(250, () => { cursorTo(parentItem, 0.4, 10); parentItem.classList.add('hover'); });
       step(320, () => {
-        tap(); parent.classList.remove('focus', 'open'); parentVal.textContent = PARENT;
+        tap(); parent.classList.remove('focus', 'open'); parentVal.innerHTML = label(PARENT);
         dest(SPACE + ' › ' + PARENT); create.classList.remove('off');
       });
       step(300, () => cursorTo(create, 0.55, 14));

@@ -251,6 +251,9 @@
     @container (max-width: 560px) {
       .bd-cols { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
       .bd-titles .f { font-size: 0.65rem; }
+      .bd-pages .nm { font-size: 0.68rem; }
+      .bd-tr .sp { width: 62px; }
+      .bd-tr .md { width: 54px; }
     }
 
     /* Narrow demo (phones, small tablets): one column, no side summary. */
@@ -259,6 +262,15 @@
       .bd-sum, .bd-tr .sp, .bd-tr .md, .bd-lblrow .acts, .bd-opt span { display: none; }
       .bd-step span { display: none; }
       .bd-step.on span { display: inline; }
+    }
+    /* Page names shorten by whole words, so the month always shows (label() in the JS). */
+    @container (max-width: 405px) { .bd .wd { display: none; } }
+    @container (max-width: 330px) { .bd .mo { display: none; } }
+    @container (max-width: 310px) {
+      .bd-tr { padding: 0 4px; }
+      .bd-pages .nm { font-size: 0.66rem; }
+      .bd-links li { padding: 5px 7px; }
+      .bd-pages .nm svg, .bd-links .doc { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .bpc-cursor { display: none; }
