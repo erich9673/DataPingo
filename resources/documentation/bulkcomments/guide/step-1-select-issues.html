@@ -223,13 +223,13 @@
 
     <div class="doc-content">
       <figure class="doc-figure">
-          <img fetchpriority="high" src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-01-issues-light.webp" alt="The issue list with nine of 25 issues ticked: requests DR-40 to DR-43 and five HLX stories. Search with Basic and JQL, then Space type, Space, Status, Assigned to me and Sort run along the top. Each row shows a person, an SLA and a status. The picked keys sit above the 9 of 25 selected count and the Next button." width="3360" height="1828" decoding="async">
+          <img fetchpriority="high" src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-01-issues-light.webp" alt="The issue list with nine issues ticked, out of a limit of 25: requests DR-40 to DR-43 and five HLX stories. Search with Basic and JQL, then Space type, Space, Status, Assigned to me and Sort run along the top. Each row shows a person and a status, and each request also shows its SLA. The picked keys sit above the 9 of 25 selected count and the Next button." width="3360" height="1828" decoding="async">
           <figcaption>Pick up to 25 issues. Requests and ordinary Jira issues can go in the same batch.</figcaption>
         </figure>
       <p><strong>Find the issues you want and tick up to 25 of them.</strong> The controls along the top narrow the list down. The tray along the bottom holds everything you have picked, even across several searches. Then press <span class="ui">Next</span> to write.</p>
 
       <div class="doc-tip">
-          <p><strong>More than 25?</strong> Send in batches. Filter by space or status, tick the checkbox at the top of the list to take the first 25, and send them. Then press <span class="ui">Done</span> and pick the next 25. Anything you wrote on issues you have not sent yet is kept.</p>
+          <p><strong>More than 25?</strong> Send in batches. Filter by space or status, tick the checkbox at the top of the list to take the first 25, and send them. Then press <span class="ui">Done</span>. The list is as you left it, so drag or Shift-click to tick the next 25. The checkbox at the top would take the same 25 again. Anything you wrote on issues you have not sent yet is kept.</p>
         </div>
 
 <section id="finding-issues" style="scroll-margin-top:100px;">
@@ -243,7 +243,7 @@
 
           <li><span class="ui">Space type</span>: <span class="ui">All</span>, <span class="ui">Service</span> or <span class="ui">Jira</span>. Service covers Jira Service Management and Customer Service Management. Jira covers Jira and Jira Product Discovery. You see this filter only if your site has both kinds.</li>
 
-          <li><span class="ui">Space</span>: one space, or all of them. The menu lists only spaces of the type you chose, and <span class="ui">Search spaces</span> finds one by name or key.
+          <li><span class="ui">Space</span>: one space, or all of them. The menu lists only spaces of the type you chose. On a site with many spaces it shows the busiest ones, so use <span class="ui">Search spaces</span> to find any other by name or key.
             <p style="margin:10px 0 0">A small mark in the menu shows which product a space belongs to:</p>
             <ul style="margin-top:6px;list-style:none;padding-left:2px">
               <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:7px;color:#D8B4FE"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><strong>Lightning bolt</strong>: Jira Service Management</li>
@@ -258,9 +258,9 @@
             <ul style="margin-top:6px">
               <li><span class="ui">Select all</span> / <span class="ui">Deselect all</span>: one button at the top of the menu that switches between the two</li>
               <li><span class="ui">Only</span>: beside every status. It shows that single status without unticking all the others</li>
-              <li><span class="ui">Reset to open issues</span>: back to the start in one press</li>
+              <li><span class="ui">Reset to open issues</span> (or <span class="ui">requests</span>): back to the start in one press</li>
             </ul>
-            <p style="margin:10px 0 0">The button then says how many you have hidden, such as <span class="ui">3 hidden</span>. Untick every status and the menu says <span class="ui">No statuses selected, so no issues can match. Pick at least one.</span> Statuses with nothing in them are folded behind <span class="ui">Show <em>n</em> empty statuses</span>.</p>
+            <p style="margin:10px 0 0">The button then says how many you have hidden, such as <span class="ui">3 hidden</span>. Untick every status and the menu says <span class="ui">No statuses selected, so no issues can match. Pick at least one.</span> Ticked statuses with nothing in them are folded behind <span class="ui">Show <em>n</em> empty statuses</span>. Unticked ones always stay in the menu.</p>
           </li>
 
           <li><span class="ui">Assigned to me</span>: off to begin with, so you see everyone&rsquo;s issues. Press it to see only yours, and again to go back.</li>
@@ -268,7 +268,7 @@
           <li><span class="ui">Sort</span>: the arrow beside it reverses the order.
             <ul style="margin-top:6px">
               <li><span class="ui">Updated</span>: most recently changed first</li>
-              <li><span class="ui">Issue key</span>: by key, so a space&rsquo;s issues run in order</li>
+              <li><span class="ui">Issue key</span> (<span class="ui">Request key</span> when the list is all requests): by key, so a space&rsquo;s issues run in order</li>
               <li><span class="ui">Summary</span>: by title, A&ndash;Z</li>
               <li><span class="ui">SLA</span>: one entry for each SLA on the requests in the list, such as <span class="ui">SLA: Time to first response</span>. The soonest to breach comes first, with overdue requests at the top</li>
             </ul>

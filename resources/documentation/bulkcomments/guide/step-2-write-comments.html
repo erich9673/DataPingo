@@ -287,22 +287,22 @@
           <li><span class="ui">Activity</span>: comments, history, work log and approvals. It comes first, because what has been said is what you need while you answer.</li>
           <li><span class="ui">Key details</span>: who raised the request and how, a <span class="ui">View request in portal</span> link (Jira Service Management only), and the description. Other issues have a plain <span class="ui">Description</span> here.</li>
           <li><span class="ui">Details</span>: the field grid, below.</li>
-          <li><span class="ui">SLAs</span>: requests only. Each SLA with its goal and the time left or over, or <span class="ui">Met</span> or <span class="ui">Missed</span> once it has finished.</li>
+          <li><span class="ui">SLAs</span>: requests only. Each SLA with its goal and the time left or over. It reads <span class="ui">Paused</span> if the clock stopped before the goal was missed, and <span class="ui">Met</span> or <span class="ui">Missed</span> once it has finished.</li>
           <li><span class="ui">Attachments</span>: only when the issue has any.</li>
         </ul>
-        <p><strong>Put the sections in your own order.</strong> Press <span class="ui">Edit layout</span> at the top of the panel, drag the sections, or move them with the up and down arrow keys, then press <span class="ui">Save</span>. The order is the same for every issue. Click a section&rsquo;s heading to fold it. Your browser remembers both.</p>
+        <p><strong>Put the sections in your own order.</strong> Press the pencil at the top of the panel (it reads <span class="ui">Edit layout</span> when the panel is wide enough), drag the sections, or move them with the up and down arrow keys, then press <span class="ui">Save</span>. The order is the same for every issue. Click a section&rsquo;s heading to fold it. Your browser remembers both.</p>
 
         <h3 id="panel-fields" style="scroll-margin-top:100px;">The field grid</h3>
         <p>These fields are always there, showing <span class="ui">None</span> when the issue has nothing in them:</p>
         <p><strong>Type &middot; Assignee &middot; Reporter &middot; Parent &middot; Priority &middot; Due date &middot; Labels</strong></p>
         <p>On a request, <strong>Request type</strong> takes the place of Type, and <strong>Request participants</strong> and <strong>Organizations</strong> are listed too. Participants matter when you reply, because the reply is emailed to them as well.</p>
-        <p>After those come <strong>every other field the issue has a value for</strong> &mdash; Sprint, Story points, Components, Team, Start date and any custom field your site adds &mdash; each under the name Jira itself shows for it, in alphabetical order. <strong>Created</strong> and <strong>Updated</strong> sit at the foot.</p>
+        <p>After those come <strong>the other fields the issue has a value for</strong> (Sprint, Story points, Components, Team, Start date and any custom field your site adds), each under the name Jira itself shows for it, in alphabetical order. A few are left out, such as time tracking and security level. <strong>Created</strong> and <strong>Updated</strong> sit at the foot.</p>
         <p>Empty fields are left out, so the grid stays as short as the issue is. A custom field added to your Jira next week appears here on its own; nothing needs setting up in the app.</p>
         <p>Above the grid, <strong>subtasks</strong> and <strong>linked work items</strong> are listed when the issue has them, and each opens in Jira.</p>
 
         <h3 id="panel-comments" style="scroll-margin-top:100px;">Comments and history</h3>
         <p>Activity has the tabs you know from Jira: <span class="ui">All</span>, <span class="ui">Comments</span>, <span class="ui">History</span>, <span class="ui">Work log</span>, and on requests <span class="ui">Approvals</span>. It opens on Comments, and stays on the tab you pick as you move between issues.</p>
-        <p>Comments shows the three newest first. Press <span class="ui">Show <em>n</em> more</span> for the rest, up to the <strong>25 most recent</strong>. An issue with more than that says so under the list, so you always know whether you are looking at everything. History goes back 100 changes.</p>
+        <p>Comments shows the three newest first. Press <span class="ui">Show <em>n</em> more</span> for the rest, up to the <strong>25 most recent</strong>. If the issue has more than that, a line under the full list says so and points you to Jira. History goes back 100 changes.</p>
         <p>Images and video in past comments show right there: video plays inline, and images open in a full-size viewer you can arrow through. Other files open in Jira.</p>
         <p><strong>On a request, each past comment says who saw it.</strong> <span class="ui">From customer</span> in green is something the customer wrote, <span class="ui">Customer</span> is something the customer was sent, and <span class="ui">Internal</span> in yellow was only ever seen by the team.</p>
         <h3 id="panel-sizing" style="scroll-margin-top:100px;">Opening in Jira, and resizing</h3>
@@ -366,7 +366,7 @@
       <section id="batch-controls" style="scroll-margin-top:100px;">
         <h2>Clear the whole batch</h2>
         <p><span class="ui">Clear comments</span> sits above the cards, or under the last one in the All work window, and appears once you have written something. It empties every comment, internal note and attachment in the batch, including a message for all that you have not added yet. It asks first: the button changes to <span class="ui">Clear all 10?</span>, and pressing anywhere else cancels it.</p>
-        <p><strong>Your status changes stay</strong>, and so do the issues you picked, so it is the fast way to rewrite a batch. To clear the status changes, use <a href="#status-for-all"><span class="ui">Set status for all</span></a>.</p>
+        <p><strong>Your status changes stay</strong>, and so do the issues you picked, so it is the fast way to rewrite a batch. Requests that were on <span class="ui">Internal note</span> go back to <span class="ui">Reply to customer</span>, so pick <span class="ui">Internal note</span> again where you need it. To clear the status changes, use <a href="#status-for-all"><span class="ui">Set status for all</span></a>.</p>
         <p>Nothing has been posted at this point, but cleared text cannot be brought back. To empty one card, delete its text yourself.</p>
       </section>
     <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkcomments/guide/step-1-select-issues"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Step 1 — Select</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/guide/comment-editor"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">The comment editor</span></a></nav>

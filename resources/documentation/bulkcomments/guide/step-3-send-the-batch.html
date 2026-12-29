@@ -224,7 +224,7 @@
     <div class="doc-content">
       <figure class="doc-figure">
           <img fetchpriority="high" src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-03-send-light.webp" alt="The results of a send: 10 comments posted, then 5 statuses changed. Nothing failed. Under it, one row per issue: the requests are labelled Internal or Sent to customer, the five stories say moved to Done, and every row has a View comment link. The button at the bottom is Done." width="3360" height="1828" decoding="async">
-          <figcaption>The results: what happened on each issue, with a link to each comment.</figcaption>
+          <figcaption>The results: what happened on each issue, with a <span class="ui">View comment</span> link on every row.</figcaption>
         </figure>
       <p><strong>Everything posts in one pass, and every issue reports its own result.</strong> Press <span class="ui">Post 10 comments</span> (the button counts yours) and the app asks you to confirm if the send needs it, posts, then shows what happened. If the batch only moves issues, the button reads <span class="ui">Change 4 statuses</span>.</p>
 
@@ -240,6 +240,8 @@
             <tr><td><span class="ui">Status not changed</span></td><td>The comment posted, but Jira refused the status change. The reason is under the row.</td></tr>
             <tr><td><span class="ui">Not confirmed</span></td><td>Jira never gave a clear answer, so the comment may or may not be there. See <a href="#not-confirmed">Not confirmed</a>.</td></tr>
             <tr><td><span class="ui">Not sent, out of time</span></td><td>The send ran out of time before it reached this issue. Nothing was posted to it.</td></tr>
+            <tr><td><span class="ui">Reply to customer not sent</span> or <span class="ui">2nd comment failed</span></td><td>One of the two comments on this request posted and this one did not. The reason is under the row, and the retry button sends only the missing one. If a status change was waiting for it, the row also reads <span class="ui">Status not changed yet</span>.</td></tr>
+            <tr><td><span class="ui">+ Visibility unknown</span></td><td>The second comment posted, but Jira did not say who can see it. Open the request to check.</td></tr>
             <tr><td>A sentence in red</td><td>Nothing was posted here, and the sentence says why, such as <em>You do not have permission to comment on this issue.</em></td></tr>
           </tbody>
         </table>
@@ -283,7 +285,7 @@
         <p><strong>Files go up first.</strong> The screen reads <span class="ui">Adding your files</span> and counts them: <span class="ui">Step 1 of 2: uploading</span>, then <span class="ui">Step 2 of 2: adding to issues</span>. You can press <span class="ui">Cancel</span> during this part. Files already added are taken back off the issues, and nothing is posted. The same happens if an upload fails.</p>
         <p><strong>Then the comments post.</strong> The screen reads <span class="ui">Posting</span>, with a clock. Results for all the issues arrive together.</p>
         <div class="doc-tip">
-          <p><strong>Keep the tab open until it is done.</strong> Your browser asks before you close or reload it during a send, but clicking a link in Jira leaves without asking. If you leave while files are going up, nothing is posted. If you leave while comments are posting, see <a href="#left-early">what happens when you come back</a>.</p>
+          <p><strong>Keep the tab open until it is done.</strong> Your browser asks before you close or reload it during a send, but clicking a link in Jira leaves without asking. If you leave while files are going up, no comment is posted, but files already added can stay on the issues. Press <span class="ui">Cancel</span> instead and the app takes them off. If you leave while comments are posting, see <a href="#left-early">what happens when you come back</a>.</p>
         </div>
         <p>When it finishes, the title says what was done, such as <span class="ui">10 comments posted</span> or <span class="ui">4 statuses changed</span>, followed by anything that needs you and how long it took. <span class="ui">Done</span> takes you back to the list, or closes the window if you came from All work. Anything that did not post keeps its text and stays selected.</p>
         <div class="doc-tip">

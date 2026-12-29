@@ -242,7 +242,7 @@
         <div class="ts-item">
           <p class="ts-msg">The upload stopped making progress and was abandoned. Nothing was posted &mdash; try a smaller file, or fewer issues.</p>
           <p class="ts-cause">The upload stalled, usually because of a slow or interrupted connection.</p>
-          <p class="ts-fix">Check your connection and post again. Keep the tab open until the send is done. If you leave while files are going up, nothing is posted.</p>
+          <p class="ts-fix">Check your connection and post again. Keep the tab open until the send is done. If you leave while files are going up, no comment is posted, but files already added can stay on the issues.</p>
         </div>
         <div class="ts-item">
           <p class="ts-msg">Your Jira site is out of storage, so <em>file</em> could not be attached. Free up space in Jira admin &rarr; Storage (or delete old attachments), then try again.</p>
@@ -305,6 +305,16 @@
           <p class="ts-fix">Write a comment, attach a file or pick a status on at least one issue. If there is a message above the button, answer that first.</p>
         </div>
         <div class="ts-item">
+          <p class="ts-msg">Jira didn&rsquo;t give us the details of PAY-412, so we can&rsquo;t tell if a comment there would reach a customer. You can post once they load.</p>
+          <p class="ts-cause">The app could not load that issue after three tries, so the Post button stays off. What you wrote is kept.</p>
+          <p class="ts-fix">Press <span class="ui">Try again</span>. If it still does not load, remove that issue with the <span class="ui">&times;</span> on its card and post the rest.</p>
+        </div>
+        <div class="ts-item">
+          <p class="ts-msg">Your drafts aren&rsquo;t being saved</p>
+          <p class="ts-cause">Either Jira did not finish loading the app, or your browser will not keep the draft. A private window or full storage can cause that. The message says which one it is.</p>
+          <p class="ts-fix">If it says Jira didn&rsquo;t finish loading, copy anything you have already written, then reload the page. If it says your browser isn&rsquo;t saving, post before you close the page, or open Jira in a normal window. You can still post either way.</p>
+        </div>
+        <div class="ts-item">
           <p class="ts-msg">Your message for all isn&rsquo;t on the requests yet.</p>
           <p class="ts-cause">You wrote a message in the box for all requests but did not add it to the cards. Only what is on the cards gets posted.</p>
           <p class="ts-fix">Press <span class="ui">Add to all</span> under the message, or close it with the <span class="ui">&times;</span>, then post.</p>
@@ -313,6 +323,11 @@
           <p class="ts-msg">Selection is limited to 25</p>
           <p class="ts-cause">One send takes 25 issues. If you ticked more in Jira&rsquo;s All work list, the first 25 are loaded and the app says how many were left out.</p>
           <p class="ts-fix">Send in batches of 25. To make room, untick an issue or remove it with the <span class="ui">&times;</span> on its key above the count.</p>
+        </div>
+        <div class="ts-item">
+          <p class="ts-msg">This is too much text to post in one go. Remove some issues, post, then do the rest.</p>
+          <p class="ts-cause">Many long, different comments can be more than one send can carry. Nothing was posted.</p>
+          <p class="ts-fix">Remove some issues with the <span class="ui">&times;</span> on their cards, post, then pick them again. Their text is kept. If a row on the results says <span class="ui">This comment is too long for Jira</span>, press <span class="ui">Done</span>, shorten that comment and post it again.</p>
         </div>
         <div class="ts-item">
           <p class="ts-msg">Some issues posted and some did not</p>
