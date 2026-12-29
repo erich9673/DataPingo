@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
   <title>Bulk Comments for Jira — Limits</title>
-  <meta name="description" content="Bulk Comments for Jira limits: 25 issues per send, 150 MB per file, the 2 GB per-send ceiling, and the Jira storage arithmetic behind them.">
+  <meta name="description" content="Bulk Comments for Jira limits: 25 issues and 50 comments per send, 500 MB per file, 2 GB of files per send, and how the total is counted.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/documentation/bulkcomments/limits">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/resources/documentation/bulkcomments/limits">
   <meta property="og:title" content="Bulk Comments for Jira — Limits">
-  <meta property="og:description" content="Bulk Comments for Jira limits: 25 issues per send, 150 MB per file, the 2 GB per-send ceiling, and the Jira storage arithmetic behind them.">
+  <meta property="og:description" content="Bulk Comments for Jira limits: 25 issues and 50 comments per send, 500 MB per file, 2 GB of files per send, and how the total is counted.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-bulk-comments.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Bulk Comments for Jira — documentation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bulk Comments for Jira — Limits">
-  <meta name="twitter:description" content="Bulk Comments for Jira limits: 25 issues per send, 150 MB per file, the 2 GB per-send ceiling, and the Jira storage arithmetic behind them.">
+  <meta name="twitter:description" content="Bulk Comments for Jira limits: 25 issues and 50 comments per send, 500 MB per file, 2 GB of files per send, and how the total is counted.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-bulk-comments.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -187,7 +187,7 @@
       <h1 style="text-align:center;">Limits</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">The hard numbers, and the arithmetic behind them.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v4.8.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v4.9.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -215,7 +215,7 @@
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-6-0">v4.6.0 — September 14, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 12 versions →</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-9-0">v4.9.0 — December 28, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 13 versions →</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
@@ -224,33 +224,35 @@
     <div class="doc-content">
 <section id="limits" style="scroll-margin-top:100px;">
         <h2><svg style="display:inline;vertical-align:-3px;margin-right:8px;color:#D8B4FE" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>Limits</h2>
-        <p>Three numbers govern how much one send can carry (the comment count follows from the issue count). They are independent of each other, so a batch can sit comfortably inside two of them and still be refused by the third.</p>
+        <p>Three numbers decide how much one send can carry: issues, size per file and total size. The number of comments follows from the number of issues. They are independent of each other, so a batch can be well inside two of them and still be stopped by the third.</p>
 
         <table class="spec-table" style="margin-top:20px;">
           <thead>
             <tr><th>Limit</th><th>Value</th><th>Counted how</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Issues per send</strong></td><td>25</td><td>Per send. The tray on the Select step stops you selecting a 26th.</td></tr>
-            <tr><td><strong>Comments per send</strong></td><td>50</td><td>25 issues, and a service-project request can carry two &mdash; an internal note and a reply to the customer. The issue ceiling is what is capped; the comment count follows from it.</td></tr>
-            <tr><td><strong>Size per file</strong></td><td>150&nbsp;MB</td><td>Per file &mdash; <em>not</em> per comment. One comment can carry as many files as you like, each up to 150&nbsp;MB.</td></tr>
-            <tr><td><strong>Total per send</strong></td><td>2&nbsp;GB</td><td>Added together across every issue in the batch, after multiplying each file by the issues it lands on.</td></tr>
+            <tr><td><strong>Issues per send</strong></td><td>25</td><td>Once 25 are ticked, the other rows can&rsquo;t be ticked and say <span class="ui">Selection is limited to 25</span> when you point at them.</td></tr>
+            <tr><td><strong>Comments per send</strong></td><td>50</td><td>One comment on each of 25 issues, or two on each of 25 requests in a service space: a reply to the customer and an internal note.</td></tr>
+            <tr><td><strong>Size per file</strong></td><td>500&nbsp;MB</td><td>Per file, <em>not</em> per comment. One comment can carry as many files as you like. If your Jira site&rsquo;s own limit is lower, that one applies.</td></tr>
+            <tr><td><strong>Total per send</strong></td><td>2&nbsp;GB</td><td>All files added together, counting a copy for every issue a file goes to.</td></tr>
           </tbody>
         </table>
 
         <h3 id="storage-maths" style="scroll-margin-top:100px;">Why the total is bigger than it looks</h3>
-        <p>Attachments in Jira belong to an issue, not to a comment, so a file you send to 9 issues is written 9 times. The figure that counts against the 2&nbsp;GB ceiling is therefore <strong>file size &times; issue count</strong>, not the size of what you attached.</p>
-        <p>A worked example: four 120&nbsp;MB videos is 480&nbsp;MB in the editor, and every file is well inside the 150&nbsp;MB per-file limit. Send that to 5 issues and Jira receives 2400&nbsp;MB &mdash; over the ceiling, and the send is refused. Send it to 4 issues instead and it is 1920&nbsp;MB, which goes.</p>
+        <p>Attachments in Jira belong to an issue, not to a comment, so a file you send to 9 issues is stored 9 times. What counts against the 2&nbsp;GB is <strong>file size &times; number of issues</strong>, not the size of what you attached.</p>
+        <p>For example, four 120&nbsp;MB videos are 480&nbsp;MB in the editor. Send them to 5 issues and Jira receives 2400&nbsp;MB, which is over the limit, so the send is stopped. Send them to 4 issues and it is 1920&nbsp;MB, which goes. One 500&nbsp;MB file can go to 4 issues at once.</p>
 
         <div class="doc-tip">
-          <p><strong>The send guard shows the arithmetic before a heavy send posts.</strong> Once a comment carries <strong>50&nbsp;MB or more of files</strong> &mdash; or the batch would write 250&nbsp;MB or more into Jira &mdash; the send guard stops and names the figure: <em>&ldquo;Keep this tab open. This send adds 1350&nbsp;MB to Jira (150&nbsp;MB &times; 9 issues). Make sure you have room for 1350&nbsp;MB.&rdquo;</em> You are acknowledging two things when you confirm: that the comment carries files this large, and that your Jira site has the storage for the multiplied total. Under both thresholds the send simply goes.</p>
+          <p><strong>The app shows the total before a heavy send.</strong> When a send uploads <strong>50&nbsp;MB or more</strong>, or adds 250&nbsp;MB or more to Jira, the confirmation names the figure: <em>&ldquo;Keep this tab open. This send adds 900&nbsp;MB to Jira (100&nbsp;MB &times; 9 issues). Make sure you have room for 900&nbsp;MB.&rdquo;</em></p>
         </div>
 
         <div class="doc-warning">
-          <p><strong>Nothing is posted when a limit trips.</strong> A send over 2&nbsp;GB stops before it starts, so you are never left with some issues done and some not. Split across two sends and the total resets &mdash; the ceiling is per send. An oversized file is refused when you attach it.</p>
+          <p><strong>Over 2&nbsp;GB, nothing is posted.</strong> The app stops before it starts and says <span class="ui">This send is too large</span>, with the total and the limit: <em>&ldquo;Remove some files, or send in smaller batches. Need a higher limit? Email contact@datapingo.com.&rdquo;</em> <span class="ui">Back to comments</span> takes you back with everything still there. The limit is per send, so the next batch starts from zero.</p>
         </div>
 
-        <p>If your Jira site sets a lower attachment limit than 150&nbsp;MB, that one wins &mdash; the app reads your site&rsquo;s real limit and checks against it. Jira&rsquo;s own instance-wide storage quota is separate again and is not something the app can see; if you hit that, see <a href="/resources/documentation/bulkcomments/troubleshooting#files">Files and uploads</a> in Troubleshooting.</p>
+        <p>A file over the per-file limit is refused when you attach it, and the message says whether the limit is your site&rsquo;s or the app&rsquo;s. A Jira admin can change the site&rsquo;s limit in <span class="ui">Settings &rarr; System &rarr; Attachments</span>. For a file over 500&nbsp;MB, attach it directly in Jira.</p>
+        <p>Very long, different comments on many issues can also be too much for one send. The app then asks you to remove some issues, post, and do the rest after.</p>
+        <p>Your site&rsquo;s total storage is separate, and the app can&rsquo;t see how much is left. If it runs out, see <a href="/resources/documentation/bulkcomments/troubleshooting#files">Files and uploads</a> in Troubleshooting.</p>
       </section>
       <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkcomments/technical"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">App technical information</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/specs"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Specs &amp; security</span></a></nav>
     </div>

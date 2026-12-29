@@ -181,7 +181,7 @@
       <h1 style="text-align:center;">FAQ</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">The questions that come up before, during and after a batch &mdash; and where the full answer lives.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v4.8.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v4.9.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -209,7 +209,7 @@
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/faq" class="is-current" aria-current="page">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-6-0">v4.6.0 — September 14, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 12 versions →</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-9-0">v4.9.0 — December 28, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 13 versions →</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
@@ -219,33 +219,33 @@
       <section id="setup" style="scroll-margin-top:100px;">
         <h2>Setting it up</h2>
         <h3 id="configure" style="scroll-margin-top:100px;">Is there anything to configure after installing?</h3>
-        <p>No. The app has no settings screen and adds no admin page to Jira. What it is allowed to do is decided entirely by the Jira permissions you already have &mdash; see the <a href="/resources/documentation/bulkcomments/admin">Admin guide</a>.</p>
+        <p>No. The app has no settings screen and adds no admin page to Jira. What it can do is decided by the Jira permissions each person already has. See the <a href="/resources/documentation/bulkcomments/admin">Admin guide</a>.</p>
         <h3 id="who-can-use" style="scroll-margin-top:100px;">Who can use it once it is installed?</h3>
-        <p>Everyone on the site. Forge apps install site-wide, so there is no per-project or per-user enablement step. What each person can actually comment on is still decided by their own project permissions.</p>
-        <h3 id="restrict" style="scroll-margin-top:100px;">Can I restrict it to certain projects?</h3>
-        <p>Not from inside the app, because there is nothing to configure. It acts as you, so it can only reach issues you can already reach. Jira&rsquo;s own project permissions are the control: without <span class="ui">Add Comments</span> on a project, the app is refused there too.</p>
+        <p>Everyone on the site. Forge apps install site-wide, so there is nothing to turn on per space or per user. What each person can comment on is still decided by their own Jira permissions.</p>
+        <h3 id="restrict" style="scroll-margin-top:100px;">Can I restrict it to certain spaces?</h3>
+        <p>Not from inside the app, because there is nothing to configure. It acts as you, so it can only reach issues you can already reach. Jira&rsquo;s own permissions are the control: without <span class="ui">Add Comments</span> in a space, the app is refused there too.</p>
         <h3 id="performance" style="scroll-margin-top:100px;">Will it slow my Jira site down?</h3>
-        <p>It runs on Atlassian&rsquo;s own infrastructure and only does anything while you have it open. It adds no custom fields, no workflow rules and no background jobs to your site &mdash; it contributes two menu entries and nothing else.</p>
+        <p>It runs on Atlassian&rsquo;s own infrastructure and only works while you are using it. It adds no custom fields, workflow rules or scheduled jobs to your site. It adds four ways to open it and nothing else: its page under Apps, a page under Queues in service spaces, and an entry in the menus on an issue and on the All work list. See <a href="/resources/documentation/bulkcomments/where-to-open">Where to open it</a>.</p>
         <h3 id="server-dc" style="scroll-margin-top:100px;">Does it work on Jira Server or Data Center?</h3>
         <p>No. It is built on Atlassian Forge, which is Cloud only.</p>
         <h3 id="products" style="scroll-margin-top:100px;">Which Jira products does it work with?</h3>
-        <p>Jira, Jira Service Management, Customer Service Management and Jira Product Discovery. On a service project you also get a choice of audience &mdash; see <a href="/resources/documentation/bulkcomments/guide/service-management">Jira Service Management and Customer Service Management</a>.</p>
+        <p>Jira, Jira Service Management, Customer Service Management and Jira Product Discovery. On requests in the two service products you also choose who reads each comment. See <a href="/resources/documentation/bulkcomments/guide/service-management">Jira Service Management and Customer Service Management</a>.</p>
       </section>
 
       <section id="sending" style="scroll-margin-top:100px;">
         <h2>Limits and sending</h2>
         <h3 id="how-many" style="scroll-margin-top:100px;">How many issues can I comment on at once?</h3>
-        <p>Twenty-five per send. The tray on the Select step stops you picking a twenty-sixth. A service-project request can carry two comments, so a full batch is up to 50 comments across 25 issues.</p>
+        <p>25 per send. The list stops you picking a 26th. A request in a service space can carry both a reply and an internal note, so a full batch is up to 50 comments across 25 requests.</p>
         <h3 id="same-comment" style="scroll-margin-top:100px;">Can I post the same comment on every issue?</h3>
-        <p>Yes. Write it in one composer and choose <span class="ui">Copy this comment to <em>n</em> issues</span> from its <span class="ui">&bull;&bull;&bull;</span> menu. It fills every other composer in the batch and asks before it overwrites anything you already wrote. See <a href="/resources/documentation/bulkcomments/guide/step-2-write-comments#copying">Copy one comment across the batch</a>.</p>
+        <p>Yes. On requests, press <span class="ui">Add reply to customer for all</span> or <span class="ui">Add internal note for all</span>, write it once and add it to every card. On Jira issues and ideas, write it on one card and press <span class="ui">Copy to all</span>. Either way you can still change each card, and the app asks before it replaces anything you already wrote. See <a href="/resources/documentation/bulkcomments/guide/step-2-write-comments#copying">One message for all</a>.</p>
         <h3 id="more-than-25" style="scroll-margin-top:100px;">What if I need more than 25?</h3>
-        <p>Send in batches. Filter down to the first 25, send them, press <span class="ui">Done</span> and pick the next set. Anything you wrote on issues you have not sent yet is kept.</p>
+        <p>Send in batches. Pick the first 25, post them, press <span class="ui">Done</span> and pick the next set. Anything you wrote on issues you have not sent yet is kept, and those issues show <span class="ui">Draft</span> in the list.</p>
         <h3 id="file-size" style="scroll-margin-top:100px;">How big can an attachment be?</h3>
-        <p>150&nbsp;MB per file, and one comment can carry as many files as you like. If your Jira site sets a lower attachment limit, that one wins &mdash; the app applies whichever is smaller.</p>
+        <p>500&nbsp;MB per file, and one comment can carry several files. If your Jira site sets a lower attachment limit, that one wins. One send can add up to 2&nbsp;GB to Jira in total.</p>
         <h3 id="bigger-than-expected" style="scroll-margin-top:100px;">Why is my send bigger than the files I attached?</h3>
-        <p>Because a file is written once for <em>every</em> issue it lands on. 150&nbsp;MB across nine issues writes 1,350&nbsp;MB into Jira. The 2&nbsp;GB per-send ceiling is counted that way, and the confirmation names the real figure before anything posts &mdash; see <a href="/resources/documentation/bulkcomments/limits">Limits</a>.</p>
+        <p>Because Jira stores a copy of the file on <em>every</em> issue it goes to. A 150&nbsp;MB file on nine issues adds 1.32&nbsp;GB to Jira. The 2&nbsp;GB limit per send is counted that way, and the confirmation shows the real figure before anything posts. See <a href="/resources/documentation/bulkcomments/limits">Limits</a>.</p>
         <h3 id="undo" style="scroll-margin-top:100px;">Can I undo a send?</h3>
-        <p>No. There is no undo; the confirmation before sending replaces it. A customer reply in particular cannot be recalled once the customer has been emailed.</p>
+        <p>No. A customer&rsquo;s email leaves as soon as the reply posts, so nothing could take it back. Instead, the app asks you to confirm before it emails anyone, and lists each request with its customer&rsquo;s name. You can delete a comment in Jira afterwards, but not the email.</p>
       </section>
 
       <section id="licensing" style="scroll-margin-top:100px;">
@@ -257,21 +257,21 @@
         <h3 id="free-tier" style="scroll-margin-top:100px;">Is the free tier a trial?</h3>
         <p>No. Teams of 10 users or fewer are free on an ongoing basis, not for a limited period.</p>
         <h3 id="lapses" style="scroll-margin-top:100px;">What happens if the subscription lapses?</h3>
-        <p>The app tells you before you have done any work &mdash; a notice on the compose screen, with a link to the place you can renew. Comments already posted are unaffected; they are ordinary Jira comments.</p>
+        <p>The app tells you on the writing screen, with a link to renew, and the Post button is switched off until you do. What you have written is kept. Comments already posted are unaffected, because they are ordinary Jira comments.</p>
       </section>
 
       <section id="privacy" style="scroll-margin-top:100px;">
         <h2>Privacy and security</h2>
         <h3 id="data-location" style="scroll-margin-top:100px;">Where does my data go?</h3>
-        <p>Nowhere outside Atlassian. The app runs entirely on Atlassian infrastructure with no external egress declared, which is what the <em>Runs on Atlassian</em> badge certifies. Nothing reaches a DataPingo server, and there is no endpoint to allow-list.</p>
+        <p>Nowhere outside Atlassian and your own browser. The app runs entirely on Atlassian infrastructure with no outside connections, which is what the <em>Runs on Atlassian</em> badge certifies. Nothing reaches a DataPingo server, and there is no address to add to an allow list.</p>
         <h3 id="permissions-asked" style="scroll-margin-top:100px;">What permissions does it ask for?</h3>
-        <p>Four, and nothing else: read and write Jira work items, read Jira user profiles, and app storage. See <a href="/resources/documentation/bulkcomments/admin">the Admin guide</a> for what each one is for.</p>
+        <p>Four, and nothing else: read and write Jira work items, read Jira user profiles, and app storage. See the <a href="/resources/documentation/bulkcomments/admin">Admin guide</a> for what each one is for.</p>
         <h3 id="author" style="scroll-margin-top:100px;">Who appears as the author of the comments?</h3>
-        <p>You do. Every write uses impersonation, so comments, attachments and status changes are recorded under your own account rather than the app&rsquo;s.</p>
+        <p>You do. Everything is done as you, so comments, attachments and status changes are recorded under your own account rather than the app&rsquo;s.</p>
         <h3 id="stored" style="scroll-margin-top:100px;">Do you store my comments?</h3>
-        <p>Only while you are writing them. Drafts are saved in your own browser so you can leave and come back, and attachments are staged in Atlassian Forge storage only on their way to Jira; nothing is retained once Jira has it. The app keeps no user records of its own.</p>
+        <p>No. Drafts are saved in your own browser so you can leave and come back, and the files in them are kept there for up to 7 days. When you send, files pass through Atlassian Forge storage on their way to Jira and are deleted from it afterwards. For large files, the app also keeps a short upload record with no comment text in it, which expires after a day.</p>
         <h3 id="uninstall" style="scroll-margin-top:100px;">What happens when I uninstall?</h3>
-        <p>Everything the app stored is deleted. Comments already posted stay on their issues as ordinary Jira comments &mdash; nothing is removed from Jira.</p>
+        <p>Everything the app stored with Atlassian is deleted. Comments already posted stay on their issues as ordinary Jira comments. Unsent drafts are in each person&rsquo;s own browser, and clearing the browser&rsquo;s site data removes them.</p>
       </section>
 
     <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkcomments/specs"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Specs &amp; security</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/troubleshooting"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Help and support</span></a></nav>

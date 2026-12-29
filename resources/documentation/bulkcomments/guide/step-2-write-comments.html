@@ -187,7 +187,7 @@
       <h1 style="text-align:center;">Step 2 &mdash; Comment</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Each issue gets its own card, its own editor and its own status change &mdash; and the batch controls act on all of them at once.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v4.8.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v4.9.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -215,7 +215,7 @@
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-6-0">v4.6.0 — September 14, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 12 versions →</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-9-0">v4.9.0 — December 28, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 13 versions →</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
@@ -223,128 +223,151 @@
 
     <div class="doc-content">
       <figure class="doc-figure">
-          <img fetchpriority="high" src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-02-write-light.webp" alt="The Comment step: the issue list down the left, request SUP-5 in the middle carrying a reply to the customer above an internal note, its status control beneath them, and the read-only details panel on the right." width="3360" height="1828" decoding="async">
+          <img fetchpriority="high" src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-02-write-light.webp" alt="The writing screen: a list of nine issues pinned open on the left, a card for each issue in the middle, and the details panel on the right with Activity first, then Key details. Request DR-40 is outlined in blue and carries a reply to the customer and a yellow internal note. The button at the bottom reads Post 10 comments." width="3360" height="1828" decoding="async">
           <figcaption>Write a different comment on each issue.</figcaption>
         </figure>
-      <p><strong>Write a separate comment on every issue you picked.</strong> Each one is its own composer with its own editor, attachments and status change, and you land on the list already able to type. The issues run down the left so you can jump between them, the composers sit in the middle, and a panel on the right shows the full detail of whichever composer you are on.</p>
+      <p><strong>Write a separate comment on every issue you picked.</strong> Each issue has its own card with its own comment box, attachments and status change. The issues are listed down the left so you can jump between them, the cards sit in the middle, and a panel on the right shows the full detail of the issue you are on.</p>
 
       <section id="layout" style="scroll-margin-top:100px;">
         <h2>How the screen is laid out</h2>
-        <p>Three regions, left to right. Everything on this step lives in one of them.</p>
+        <p>Three regions, left to right, with a bar along the bottom.</p>
         <ul>
-          <li><a href="#issue-navigation"><strong>Issue navigation</strong></a> &mdash; every issue in the batch, listed down the left. Click one to jump to it.</li>
-          <li><a href="#the-composer"><strong>The comment composer</strong></a> &mdash; one per issue, stacked in the middle. Each carries its own comment editor, its own attachments and its own status change, which is what makes twenty-five different comments possible in one pass.</li>
-          <li><a href="#details-panel"><strong>The details panel</strong></a> &mdash; on the right, and read-only. It shows the full detail of whichever composer you are writing in: description, fields, attachments and the issue&rsquo;s own comment history.</li>
+          <li><a href="#issue-navigation"><strong>Issue navigation</strong></a>: every issue in the batch, listed down the left. Click one to jump to it.</li>
+          <li><a href="#the-composer"><strong>The cards</strong></a>: one per issue, stacked in the middle. The row of buttons above them acts on the whole batch.</li>
+          <li><a href="#details-panel"><strong>The details panel</strong></a>: on the right, and read-only. It shows the comments, description, fields and attachments of the issue you are on.</li>
+          <li><strong>The bottom bar</strong>: <span class="ui">Back</span> to change which issues are picked, a count of what is about to go out, and the button that posts it.</li>
         </ul>
-        <p>Nothing is posted from this step. Everything you write is held until you send it on Step&nbsp;3, and drafts survive if you leave and come back.</p>
+        <p><strong>Nothing is posted until you press the Post button.</strong> Your text and files are saved as a draft in your own browser as you go. If you leave, those issues are marked <span class="ui">Draft</span> in the list; pick them again and your work is still there. A queued status change is not part of the draft, so set it again after a reload.</p>
+        <p>Opened from Jira&rsquo;s All work list, this screen is a window over that list. There is no list on the left, the details start closed, and <span class="ui">Add issues</span> takes the place of <span class="ui">Back</span>.</p>
       </section>
 
       <section id="issue-navigation" style="scroll-margin-top:100px;">
         <h2>Issue navigation</h2>
         <p><strong>Twenty-five issues on one page is a lot to scroll through.</strong> The strip down the left lists every issue in the batch, so you can jump straight to the one you want instead of hunting for it.</p>
-        <p>Click a row and that issue scrolls into view. Nothing else closes &mdash; every composer stays open and editable, so you can watch a copied comment land on the ones further down.</p>
+        <p>Click a row and that issue scrolls into view. Nothing else closes. Every card stays open and editable.</p>
         <p>Each row shows the issue key, its summary, the status change if you queued one, and a dot that fills in once that issue has something to send.</p>
         <p>You can leave the strip narrow, peek at it, or pin it open:</p>
         <ul>
-          <li><strong>Narrow</strong> &mdash; just the dots. Takes almost no width, and you can still click a row.</li>
-          <li><strong>Peek</strong> &mdash; hover over it, or tab to it, and the full list slides out on top. It sits over the composers rather than pushing them aside, so whatever you are typing in stays where it is.</li>
-          <li><strong>Pinned</strong> &mdash; the list stays open in its own column and the composers shift across to make room. The app remembers this between visits.</li>
+          <li><strong>Narrow</strong>: just the dots. Takes almost no width.</li>
+          <li><strong>Peek</strong>: hover over it, or tab to it, and the full list slides out on top of the cards, so whatever you are typing in stays where it is.</li>
+          <li><strong>Pinned</strong>: the list stays open in its own column and the cards shift across to make room. The app remembers this between visits.</li>
         </ul>
         <p>Press the <span class="ui">&times;</span> on any row to drop that issue from the batch.</p>
       </section>
 
       <section id="the-composer" style="scroll-margin-top:100px;">
-        <h2>What is on a comment composer</h2>
-        <p><strong>One issue, one box.</strong> Each composer holds everything you can set for that issue &mdash; its comment, its attachments, its status change, and on a service project its audience. Reading the header from left to right:</p>
+        <h2>What is on a card</h2>
+        <p><strong>One issue, one card.</strong> It holds everything you can set for that issue. <strong>Click anywhere on a card to move to it</strong>: it gets a blue outline, the details panel shows that issue, and the cursor goes into its comment box. The formatting buttons appear on the box you are writing in.</p>
+        <p>From the top of the card:</p>
         <ul>
-          <li><strong>Issue key and <span class="ui">Details&nbsp;&rsaquo;</span></strong> &mdash; one control. The key or the title opens the details panel; neither opens Jira. To reach the issue, use the key chip inside the panel &mdash; it carries an <span class="ui">&#8599;</span>. The <span class="ui">Details&nbsp;&rsaquo;</span> label drops away once the panel is open.</li>
-          <li><strong><span class="ui">Internal</span> / <span class="ui">Reply to customer</span></strong> &mdash; service projects only. These appear on Jira Service Management and Customer Service Management issues and nowhere else.</li>
-          <li><strong><span class="ui">&bull;&bull;&bull;</span></strong> &mdash; that composer&rsquo;s actions: copy its comment across the batch, copy its internal note across the batch, or clear it. Each entry names the real number it will affect. See <a href="#copying">Copy one comment across the batch</a>.</li>
-          <li><strong><span class="ui">&times;</span></strong> &mdash; drops that issue. One click, no confirmation, because <strong>it does not throw away what you wrote</strong>: pick the issue again at Step 1 and its comment, note, status change and audience all come back. The same <span class="ui">&times;</span> is on every row of the list.</li>
+          <li><strong>Issue key and title</strong>: click either one to go to that issue and open the details panel if it is closed. A green tick follows the title once the issue has something to send.</li>
+          <li><strong>SLA</strong>: the time left, or how far over it is, on requests that have one running.</li>
+          <li><strong>Status</strong>: the current status, and a menu to change it. See <a href="#status-changes">Change status while you comment</a>.</li>
+          <li><strong><span class="ui">&times;</span></strong>: drops that issue from the batch. One click, no confirmation, because <strong>it does not throw away what you wrote</strong>: pick the issue again and its text comes back.</li>
+          <li><strong>Who and when</strong>: a request shows the customer&rsquo;s name and who spoke last, such as <span class="ui">Customer replied 2h ago</span>. On other issues, the card you are on shows the assignee and when the last comment was made.</li>
+          <li><strong><span class="ui">Show details</span></strong>: on the card you are on. Opens the details panel, and turns into <span class="ui">Hide details</span>.</li>
+          <li><strong>The customer&rsquo;s latest message</strong>: requests only, while the details panel is closed, so you can answer without opening it.</li>
+          <li><strong><span class="ui">Internal note</span>, <span class="ui">Reply to customer</span> and <span class="ui">Both</span></strong>: requests only. See <a href="#service-projects">Who reads the comment</a>.</li>
         </ul>
-        <p>Beneath the header, at a glance, is the issue&rsquo;s <strong>summary</strong>, <strong>who it is assigned to</strong> &mdash; or <span class="ui">Unassigned</span> &mdash; <strong>when it was last commented on</strong>, and a <span class="ui">Ready</span> badge once the composer has something to send. Enough to know what you are writing about without opening anything.</p>
-        <p><strong>Status sits under the comment box, not in the header.</strong> On a request carrying two comments it sits below both, so it is always the last thing on the composer.</p>
       </section>
 
       <section id="comment-editor" style="scroll-margin-top:100px;">
         <h2>The comment editor</h2>
-        <p>Every composer has a full editor that posts native Jira formatting &mdash; headings, tables, code blocks, mentions, emoji and attachments up to 150&nbsp;MB per file &mdash; with the same toolbar and shortcuts as Jira&rsquo;s own.</p>
+        <p>Every card has a full editor that posts native Jira formatting &mdash; headings, tables, code blocks, mentions, emoji and attachments up to 500&nbsp;MB per file &mdash; with the same shortcuts as Jira&rsquo;s own.</p>
         <p><a href="/resources/documentation/bulkcomments/guide/comment-editor">The comment editor: every format and shortcut &rarr;</a></p>
       </section>
 
       <section id="details-panel" style="scroll-margin-top:100px;">
         <h2>The details panel</h2>
-        <p><strong>You often need to read an issue before you can write about it.</strong> Press <span class="ui">Details&nbsp;&rsaquo;</span> beside the key, or the issue title, and the panel opens on the right showing that issue as Jira holds it. It is read-only, and separate from what you are typing.</p>
-        <p><strong>It follows you.</strong> Scroll to the next issue, or jump to one from the left, and the panel is already describing it. One panel, always about the composer in front of you.</p>
+        <p><strong>You often need to read an issue before you can write about it.</strong> The panel on the right shows the issue as Jira holds it. It is read-only, and separate from what you are typing. Close it with the <span class="ui">&times;</span> and the app remembers that; click any issue key or title to bring it back.</p>
+        <p><strong>It follows you.</strong> Click a card, scroll to the next one, or jump to one from the left, and the panel shows that issue.</p>
 
         <h3 id="panel-sections" style="scroll-margin-top:100px;">What it shows</h3>
-        <p><strong>You cannot change what appears here or what order it comes in &mdash; there is nothing to configure.</strong> What you can do is collapse any section you are not using, and that choice sticks as you scroll down the batch.</p>
         <ul>
-          <li><span class="ui">Description</span> &mdash; the issue&rsquo;s description, rendered as Jira renders it.</li>
-          <li><span class="ui">Details</span> &mdash; the field grid, below.</li>
-          <li><span class="ui">Attachments</span> &mdash; <strong>only appears when the issue actually has attachments.</strong> Collapsing it is how you stop previews loading for every issue you scroll past.</li>
-          <li><span class="ui">All comments</span> &mdash; the issue&rsquo;s comment history.</li>
+          <li><span class="ui">Activity</span>: comments, history, work log and approvals. It comes first, because what has been said is what you need while you answer.</li>
+          <li><span class="ui">Key details</span>: who raised the request and how, a <span class="ui">View request in portal</span> link (Jira Service Management only), and the description. Other issues have a plain <span class="ui">Description</span> here.</li>
+          <li><span class="ui">Details</span>: the field grid, below.</li>
+          <li><span class="ui">SLAs</span>: requests only. Each SLA with its goal and the time left or over, or <span class="ui">Met</span> or <span class="ui">Missed</span> once it has finished.</li>
+          <li><span class="ui">Attachments</span>: only when the issue has any.</li>
         </ul>
+        <p><strong>Put the sections in your own order.</strong> Press <span class="ui">Edit layout</span> at the top of the panel, drag the sections, or move them with the up and down arrow keys, then press <span class="ui">Save</span>. The order is the same for every issue. Click a section&rsquo;s heading to fold it. Your browser remembers both.</p>
 
         <h3 id="panel-fields" style="scroll-margin-top:100px;">The field grid</h3>
-        <p>Seven fields are always there, showing <span class="ui">None</span> when the issue has nothing in them:</p>
+        <p>These fields are always there, showing <span class="ui">None</span> when the issue has nothing in them:</p>
         <p><strong>Type &middot; Assignee &middot; Reporter &middot; Parent &middot; Priority &middot; Due date &middot; Labels</strong></p>
+        <p>On a request, <strong>Request type</strong> takes the place of Type, and <strong>Request participants</strong> and <strong>Organizations</strong> are listed too. Participants matter when you reply, because the reply is emailed to them as well.</p>
         <p>After those come <strong>every other field the issue has a value for</strong> &mdash; Sprint, Story points, Components, Team, Start date and any custom field your site adds &mdash; each under the name Jira itself shows for it, in alphabetical order. <strong>Created</strong> and <strong>Updated</strong> sit at the foot.</p>
-        <p>Empty fields are left out, so the grid stays as short as the issue is. A custom field added to your Jira next week appears here on its own; nothing needs setting up in the app. Fields Jira exposes without a readable name are skipped rather than shown as <span class="ui">customfield_10042</span>.</p>
-        <p>Above the grid, <strong>subtasks</strong> and <strong>linked work items</strong> are listed by relationship when the issue has them, and each opens in Jira.</p>
+        <p>Empty fields are left out, so the grid stays as short as the issue is. A custom field added to your Jira next week appears here on its own; nothing needs setting up in the app.</p>
+        <p>Above the grid, <strong>subtasks</strong> and <strong>linked work items</strong> are listed when the issue has them, and each opens in Jira.</p>
 
-        <h3 id="panel-comments" style="scroll-margin-top:100px;">The comment history</h3>
-        <p>The list shows the <strong>25 most recent comments</strong>, in full. The section header carries a count &mdash; <span class="ui">7</span> on an issue with seven, and <span class="ui">25+</span> once there are more than twenty-five. On a capped issue a note sits under the list &mdash; <em>&ldquo;Showing the 25 most recent. Open in Jira for the full history.&rdquo;</em> &mdash; so you always know whether you are looking at everything.</p>
-        <p>Images, video and files in that history play or preview right there: video plays inline with a thumbnail before you click, and images open in a full-size viewer you can arrow through. You never have to leave for Jira to find out what a past comment attached.</p>
-        <p><strong>On a service project, each past comment says who saw it.</strong> A <span class="ui">Customer</span> badge in the accent colour, or <span class="ui">Internal</span> in yellow &mdash; so before writing a reply you can see what the customer has already been told, and what was only ever said to the team. Those badges appear only on service-project issues, because nowhere else does the distinction exist.</p>
-
+        <h3 id="panel-comments" style="scroll-margin-top:100px;">Comments and history</h3>
+        <p>Activity has the tabs you know from Jira: <span class="ui">All</span>, <span class="ui">Comments</span>, <span class="ui">History</span>, <span class="ui">Work log</span>, and on requests <span class="ui">Approvals</span>. It opens on Comments, and stays on the tab you pick as you move between issues.</p>
+        <p>Comments shows the three newest first. Press <span class="ui">Show <em>n</em> more</span> for the rest, up to the <strong>25 most recent</strong>. An issue with more than that says so under the list, so you always know whether you are looking at everything. History goes back 100 changes.</p>
+        <p>Images and video in past comments show right there: video plays inline, and images open in a full-size viewer you can arrow through. Other files open in Jira.</p>
+        <p><strong>On a request, each past comment says who saw it.</strong> <span class="ui">From customer</span> in green is something the customer wrote, <span class="ui">Customer</span> is something the customer was sent, and <span class="ui">Internal</span> in yellow was only ever seen by the team.</p>
         <h3 id="panel-sizing" style="scroll-margin-top:100px;">Opening in Jira, and resizing</h3>
-        <p>The key chip in the panel header carries an <span class="ui">&#8599;</span> and opens the issue in a new tab, leaving what you have written untouched. Subtasks, linked work items and individual comments open the same way.</p>
-        <p><strong>Both side panels are resizable, and the width is remembered between sessions.</strong> On a narrow window they give way rather than squeezing you: the editor keeps a 560-pixel floor, and a pinned issue list drops back to its narrow strip if the panel would push the editor below that.</p>
-        <p>Attachments on the comment you are writing work the same way, right there in the composer, up to 150&nbsp;MB per file &mdash; see <a href="/resources/documentation/bulkcomments/guide/comment-editor#editor-attachments">The comment editor</a>.</p>
+        <p>The issue key at the top of the panel opens the issue in a new tab, leaving what you have written untouched. Subtasks, linked work items and individual comments open the same way.</p>
+        <p><strong>Drag the edge of the details panel or the pinned list to resize it.</strong> The width is remembered between sessions, and the cards always keep enough room to write in. When there is not enough room for both, the pinned list folds to its narrow strip while the details are open.</p>
+        <p><strong>On a phone or in a narrow window</strong>, where the app has less than 760 pixels, the details start closed and open over the cards. Close them with the <span class="ui">&times;</span>, <kbd>Esc</kbd>, or a press beside the panel.</p>
       </section>
       <section id="service-projects" style="scroll-margin-top:100px;">
-        <h2>Internal/Reply to customer comment composer</h2>
-        <p>Everywhere else in Jira a comment is just a comment. On <strong>Jira Service Management</strong> and <strong>Customer Service Management</strong> it also decides whether a customer is emailed, so three things change &mdash; and only on those requests:</p>
+        <h2>Who reads the comment: Internal note, Reply to customer, or Both</h2>
+        <p>Everywhere else in Jira a comment is just a comment. On requests in <strong>Jira Service Management</strong> and <strong>Customer Service Management</strong> it also decides whether a customer is emailed, so each request has three tabs above its comment box:</p>
         <ul>
-          <li><strong>Every request carries an audience</strong> &mdash; <span class="ui">Internal</span> or <span class="ui">Reply to customer</span>, set in its header, per request.</li>
-          <li><strong>A request can carry both at once</strong> &mdash; a customer reply and an internal note, written separately and posted together.</li>
-          <li><strong>Two extra batch controls</strong> appear, for opening and removing internal notes across every request in one go.</li>
+          <li><span class="ui">Internal note</span>: only your team sees it. The box is yellow, as in Jira.</li>
+          <li><span class="ui">Reply to customer</span>: the customer gets it by email. Every request starts here.</li>
+          <li><span class="ui">Both</span>: two boxes, one for each, posted together as two comments.</li>
         </ul>
-        <p>Nothing on this page changes for an ordinary issue: it takes one comment, with no audience to choose. The full detail &mdash; including which comment posts first and why it matters &mdash; is on <a href="/resources/documentation/bulkcomments/guide/service-management">Jira Service Management and Customer Service Management</a>.</p>
+        <p><strong>Check your words when you switch.</strong> Moving between <span class="ui">Internal note</span> and <span class="ui">Reply to customer</span> takes the text with you, as in Jira. Going from <span class="ui">Both</span> to one tab hides the other box: its text is kept, but not posted, and comes back when you return to it.</p>
+        <p>Jira issues and Jira Product Discovery ideas take one comment, with no tabs. The full detail, including which comment posts first and why it matters, is on <a href="/resources/documentation/bulkcomments/guide/service-management">Jira Service Management and Customer Service Management</a>.</p>
       </section>
       <section id="status-changes" style="scroll-margin-top:100px;">
         <h2>Change status while you comment</h2>
-        <p><strong>A status dropdown sits under each comment editor.</strong> Leave it alone and nothing happens to that issue&rsquo;s status &mdash; it is optional, and set per issue.</p>
-        <p>Open it and you get that issue&rsquo;s own workflow transitions, so only moves Jira would accept. Pick one and the button shows where the issue is heading; <span class="ui">&times;</span> clears it. Where a transition&rsquo;s name differs from where it lands, the menu shows both &mdash; <span class="ui">Respond to customer &rarr; Waiting for customer</span>.</p>
+        <p><strong>The status at the top of each card is a menu.</strong> Leave it alone and nothing happens to that issue&rsquo;s status. It is optional, and set per issue.</p>
+        <p>Open it and you get that issue&rsquo;s own workflow steps. Pick one and the card shows both ends of the move, such as <span class="ui">In Progress &rarr; Done</span>; the <span class="ui">&times;</span> beside it clears it. Where a step&rsquo;s name differs from where it lands, the menu shows both, such as <span class="ui">Respond to customer &rarr; Waiting for customer</span>.</p>
+        <p><strong>When the workflow asks for a resolution</strong>, a <span class="ui">Resolution</span> menu appears under the status. It starts on Done if your workflow offers it. A step that needs any other field is greyed out, and hovering over it names the field: make that change in Jira.</p>
         <p><strong>A status change can travel on its own.</strong> An issue with a new status and no comment still sends, rather than counting as blank and being skipped.</p>
+
+        <h3 id="status-for-all" style="scroll-margin-top:100px;">Set one status on the whole batch</h3>
+        <p><span class="ui">Set status for all</span>, above the cards, lists every status your issues can move to and how many of them can get there: <span class="ui">Moves all 5</span>, or <span class="ui">Moves 4 of 8</span>. The others can&rsquo;t reach that status from where they are, or are already in it, and are left as they were.</p>
+        <figure class="doc-figure">
+          <img src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-07-status-light.webp" alt="Five stories after Set status for all, each card showing its status going from In Progress to Done." width="3360" height="1828" loading="lazy" decoding="async">
+          <figcaption>One choice queues the move on every issue that can make it.</figcaption>
+        </figure>
+        <p>You can still change any card afterwards. When two or more of the moves ask for a resolution, <span class="ui">Resolution for all</span> appears beside the button. To take the moves back, open the menu again and press <span class="ui">Clear <em>n</em> status changes</span>.</p>
       </section>
 
       <section id="ready-skipped" style="scroll-margin-top:100px;">
         <h2>Sending and skipping issues</h2>
-        <p>An issue with a comment written on it carries a <span class="ui">Ready</span> badge; an issue with only a status change queued and no comment reads <span class="ui">Status only</span>. An issue with neither carries no badge at all &mdash; nothing has happened to it yet, so there is nothing to announce.</p>
-        <p>An untouched issue is skipped when you send &mdash; nothing is posted to it and nothing happens to it. The footer counts everything, so <em>&ldquo;2 ready &middot; 3 skipped&rdquo;</em> tells you exactly what is about to go out before you press anything.</p>
+        <p>An issue with a comment or a status change waiting has a green tick after its title and a filled dot in the list on the left. An issue with neither has no mark, and is skipped: nothing is posted to it and nothing happens to it.</p>
+        <p>The bar at the bottom counts what will go out, such as <em>&ldquo;4 replies to customers, 1 internal note, 5 comments, 5 status changes&rdquo;</em>, and the button repeats the number: <span class="ui">Post 10 comments</span>, or <span class="ui">Change 5 statuses</span> when there are no comments. What happens next is on <a href="/resources/documentation/bulkcomments/guide/step-3-send-the-batch">Step&nbsp;3 &mdash; Send</a>.</p>
       </section>
 
       <section id="copying" style="scroll-margin-top:100px;">
-        <h2>Copy one comment across the batch</h2>
-        <p>Some batches do want the same words everywhere &mdash; an incident resolved, a release shipped. Write it in one composer, then copy it across from that composer&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu.</p>
-        <ul>
-          <li><span class="ui">Copy this comment to <em>n</em> issues</span> &mdash; fills every other composer in the batch.</li>
-          <li><span class="ui">Clear this comment</span> &mdash; empties that one editor. The issue stays in the batch and a queued status change is kept.</li>
-        </ul>
-        <p><strong>The number is real</strong>, and it excludes the composer you are copying from. If a target already has something in it the entry arms and asks again &mdash; <span class="ui">Overwrite <em>n</em> comments?</span> &mdash; before replacing anything, so a copy can never quietly wipe work you have already done.</p>
-        <p>It is a copy, not a link. Every composer stays independently editable afterwards, so the normal pattern is to paste the shared version everywhere and then change the two that need saying differently.</p>
-        <p><strong>On a service project you get this twice &mdash; once for each audience.</strong> The menu carries a separate entry for the customer reply and for the internal note, so you can push one set of words to every reply in the batch and a different set to every note. A copy never crosses between them, so a reply can never land in somebody&rsquo;s internal note &mdash; see <a href="/resources/documentation/bulkcomments/guide/service-management#batch-copy">Copying with two audiences</a>.</p>
+        <h2>One message for all</h2>
+        <p>Some batches do want the same words everywhere &mdash; an incident resolved, a release shipped. There are two ways to do it, and nothing is posted by either one.</p>
+
+        <h3 id="message-for-all" style="scroll-margin-top:100px;">Write it once, for every request</h3>
+        <p>When the batch has requests in it, <span class="ui">Add internal note for all</span> and <span class="ui">Add reply to customer for all</span> sit above the cards. Each opens a box of its own. Write the message, then press <span class="ui">Add to all 4</span> to put it on every request.</p>
+        <figure class="doc-figure">
+          <img src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-05-for-all-light.webp" alt="The Reply to customer for all 4 box above four request cards, with the button Add to all 4." width="3360" height="1828" loading="lazy" decoding="async">
+          <figcaption>Write the reply once, add it to all four requests, then change any of them.</figcaption>
+        </figure>
+        <p><strong>In a mixed batch these go to the requests only</strong>, and the button says how many: <span class="ui">Add to 4 requests</span>. Jira issues and ideas are left alone, so words meant for a customer never land on them.</p>
+        <p>A message still sitting in its box is not on any card. Press Post too early and the app stops and tells you to add it or close it first.</p>
+
+        <h3 id="copy-to-all" style="scroll-margin-top:100px;">Copy one card to the others</h3>
+        <p>Once you have written something on a card, <span class="ui">Copy to all</span> appears by its comment box. <strong>It stays with its own kind.</strong> A comment on a Jira issue or an idea copies only to other issues and ideas. A reply copies to the other requests as a reply, and an internal note as an internal note. In a mixed batch the button shows the number instead, such as <span class="ui">Copy to 4</span>.</p>
+        <p><strong>Neither way overwrites anything without asking.</strong> If some cards already have a comment, the app says how many and that nothing has been added or copied yet. Choose <span class="ui">Replace those 2</span>, <span class="ui">Skip those 2</span> or <span class="ui">Cancel</span>.</p>
+        <p>It is a copy, not a link. Every card can still be changed afterwards, so the normal pattern is to put the shared version everywhere and then edit the two that need saying differently. See also <a href="/resources/documentation/bulkcomments/guide/service-management#batch-copy">Copying with two audiences</a>.</p>
         <p>Updating every issue after an incident or a release? See <a href="/resources/use-cases/incident-and-release-updates">incident and release updates in Jira</a>.</p>
       </section>
 
       <section id="batch-controls" style="scroll-margin-top:100px;">
         <h2>Clear the whole batch</h2>
-        <p><span class="ui">Clear all comments &amp; status changes</span> sits above the composers and <strong>wipes the work rather than the selection</strong>: every comment you have written and every status change you have queued. It asks first &mdash; the button changes to name exactly what it is about to take &mdash; so a stray press costs nothing. It only appears when there is something to clear.</p>
-        <p>Clearing does <em>not</em> send you back to Select &mdash; the issues stay picked, so it is the fast way to rewrite a batch. Nothing has been posted at this point, so there is nothing to undo.</p>
-        <p>On a service project there are two more buttons here, for opening and removing internal notes across the batch &mdash; see <a href="/resources/documentation/bulkcomments/guide/service-management#batch-notes">Internal notes across the batch</a>.</p>
-        <p>Attachments work the same way here as anywhere else in the editor &mdash; see <a href="/resources/documentation/bulkcomments/guide/comment-editor#editor-attachments">The comment editor</a> for how files are attached, sized and uploaded.</p>
+        <p><span class="ui">Clear comments</span> sits above the cards, or under the last one in the All work window, and appears once you have written something. It empties every comment, internal note and attachment in the batch, including a message for all that you have not added yet. It asks first: the button changes to <span class="ui">Clear all 10?</span>, and pressing anywhere else cancels it.</p>
+        <p><strong>Your status changes stay</strong>, and so do the issues you picked, so it is the fast way to rewrite a batch. To clear the status changes, use <a href="#status-for-all"><span class="ui">Set status for all</span></a>.</p>
+        <p>Nothing has been posted at this point, but cleared text cannot be brought back. To empty one card, delete its text yourself.</p>
       </section>
     <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkcomments/guide/step-1-select-issues"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Step 1 — Select</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/guide/comment-editor"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">The comment editor</span></a></nav>
     </div>

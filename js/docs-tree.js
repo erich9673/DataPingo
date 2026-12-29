@@ -23,7 +23,7 @@
           path: '', title: 'Get started',
           children: [
             { path: 'installation', title: 'Installation', blurb: 'Installing on Jira Cloud, and uninstalling.' },
-            { path: 'where-to-open', title: 'Where to open it', blurb: 'The two ways into the app, and what each one does differently.' }
+            { path: 'where-to-open', title: 'Where to open it', blurb: 'The four ways into the app, and what each one does differently.' }
           ]
         },
         {
@@ -31,14 +31,14 @@
           blurb: 'Open the app, pick issues, write a comment on each, send the batch.',
           children: [
             { path: 'guide/about-the-app', title: 'About the app', blurb: 'Terms, keyboard and screen readers, light and dark, what is remembered.' },
-            { path: 'guide/step-1-select-issues', title: 'Step 1 \u2014 Select', blurb: 'Search, the four filters, sort, and the tray that counts against the 25.' },
-            { path: 'guide/step-2-write-comments', title: 'Step 2 \u2014 Comment', blurb: 'The card, the editor, and the controls that act on the whole batch.' },
+            { path: 'guide/step-1-select-issues', title: 'Step 1 \u2014 Select', blurb: 'Search, filter and sort the list, then pick up to 25 issues.' },
+            { path: 'guide/step-2-write-comments', title: 'Step 2 \u2014 Comment', blurb: 'The cards, the details panel, and the controls that act on the whole batch.' },
             { path: 'guide/comment-editor', title: 'The comment editor', blurb: 'Every format and shortcut, tables, code, mentions and attachments.' },
-            { path: 'guide/step-3-send-the-batch', title: 'Step 3 \u2014 Send', blurb: 'The send guard, the live counters, and what each result row means.' },
+            { path: 'guide/step-3-send-the-batch', title: 'Step 3 \u2014 Send', blurb: 'The check before anything posts, and what each result row means.' },
             { path: 'guide/service-management', title: 'Jira Service Management and Customer Service Management', blurb: 'Choosing the audience, sending both a reply and a note, and the batch controls that only requests have.' }
           ]
         },
-        { path: 'admin', title: 'Admin guide', blurb: 'The Jira settings and project permissions that govern what the app can do.' },
+        { path: 'admin', title: 'Admin guide', blurb: 'The Jira settings and space permissions that govern what the app can do.' },
         {
           path: 'technical', title: 'App technical information',
           blurb: 'Scopes, data handling, where it runs, and every ceiling it enforces.',
@@ -53,6 +53,7 @@
           path: 'release-notes', title: 'Release notes',
           blurb: 'Every version, newest first.',
           children: [
+            { path: 'release-notes/v4-9-0', title: 'v4.9.0 \u2014 December 28, 2026', blurb: 'A new design that looks and works like Jira, built around service requests: reply to many at once, with each customer\u2019s details beside you.' },
             { path: 'release-notes/v4-8-0', title: 'v4.8.0 \u2014 September 22, 2026', blurb: 'Yellow now means internal everywhere in the app, matching Jira Service Management\u2019s own convention, and the comment history colours are fixed.' },
             { path: 'release-notes/v4-7-0', title: 'v4.7.0 \u2014 September 22, 2026', blurb: 'The Comment step rebuilt for batches of 25, plus fixes for an internal note that could reach a customer and a send that could post twice.' },
             { path: 'release-notes/v4-6-0', title: 'v4.6.0 \u2014 September 14, 2026', blurb: 'Jira Service Management and Customer Service Management support: each request gets a reply to the customer, an internal note, or both.' },

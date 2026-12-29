@@ -440,6 +440,10 @@
       "destination": "/resources/documentation/bulkcomments/release-notes/v4-8-0.html"
     },
     {
+      "source": "/resources/documentation/bulkcomments/release-notes/v4-9-0",
+      "destination": "/resources/documentation/bulkcomments/release-notes/v4-9-0.html"
+    },
+    {
       "source": "/resources/documentation/bulkcomments/admin",
       "destination": "/resources/documentation/bulkcomments/admin.html"
     },

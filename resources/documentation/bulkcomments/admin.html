@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
   <title>Bulk Comments for Jira — Admin guide</title>
-  <meta name="description" content="Bulk Comments for Jira has no settings of its own. These are the Jira attachment limits and project permissions that decide what it can do, and for whom.">
+  <meta name="description" content="Bulk Comments for Jira has no settings of its own. These are the Jira attachment limits and space permissions that decide what it can do, and for whom.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/documentation/bulkcomments/admin">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/resources/documentation/bulkcomments/admin">
   <meta property="og:title" content="Bulk Comments for Jira — Admin guide">
-  <meta property="og:description" content="Bulk Comments for Jira has no settings of its own. These are the Jira attachment limits and project permissions that decide what it can do, and for whom.">
+  <meta property="og:description" content="Bulk Comments for Jira has no settings of its own. These are the Jira attachment limits and space permissions that decide what it can do, and for whom.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-bulk-comments.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Bulk Comments for Jira — documentation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bulk Comments for Jira — Admin guide">
-  <meta name="twitter:description" content="Bulk Comments for Jira has no settings of its own. These are the Jira attachment limits and project permissions that decide what it can do, and for whom.">
+  <meta name="twitter:description" content="Bulk Comments for Jira has no settings of its own. These are the Jira attachment limits and space permissions that decide what it can do, and for whom.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-bulk-comments.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -181,7 +181,7 @@
       <h1 style="text-align:center;">Admin guide</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">The app has no settings of its own. This is what an administrator controls around it.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v4.8.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v4.9.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -209,7 +209,7 @@
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-6-0">v4.6.0 — September 14, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 12 versions →</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-9-0">v4.9.0 — December 28, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 13 versions →</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
@@ -218,7 +218,7 @@
     <div class="doc-content">
       <section id="site-settings" style="scroll-margin-top:100px;">
         <h2>Site settings that change what the app can do</h2>
-        <p>Two Jira settings, both under <span class="ui">Settings &rarr; System &rarr; Attachments</span>, are read by the app at run time. Everything else it does is governed by ordinary project permissions, below.</p>
+        <p>The app has no settings page. Two Jira settings, both under <span class="ui">Settings &rarr; System &rarr; Attachments</span>, decide what happens to files. Everything else depends on ordinary space permissions, below.</p>
 
         <h3 id="attachment-size">Maximum attachment size</h3>
         <p>The app asks Jira for your site&rsquo;s own limit and applies the <strong>smallest</strong> of three numbers to every file:</p>
@@ -226,43 +226,44 @@
           <thead><tr><th>Ceiling</th><th>Value</th><th>Set by</th></tr></thead>
           <tbody>
             <tr><td>Your site&rsquo;s attachment size</td><td>varies</td><td>A Jira site admin</td></tr>
-            <tr><td>What the app&rsquo;s backend can hold</td><td>150&nbsp;MB</td><td>Fixed</td></tr>
+            <tr><td>What the app&rsquo;s backend can hold</td><td>500&nbsp;MB</td><td>Fixed</td></tr>
             <tr><td>Forge Object Store, per object</td><td>1&nbsp;GB</td><td>Atlassian</td></tr>
           </tbody>
         </table>
-        <p>So an administrator can <strong>lower</strong> the per-file limit below 150&nbsp;MB, but raising the site limit above it changes nothing &mdash; 150&nbsp;MB is the app&rsquo;s own ceiling and stays the binding one on most sites. The limit is checked as a file is dropped in, not after the comment is written, so an oversized file is refused immediately.</p>
+        <p>So an administrator can <strong>lower</strong> the per-file limit below 500&nbsp;MB, but raising the site limit above that changes nothing: 500&nbsp;MB is the app&rsquo;s own limit. A file is checked as it is attached, so one that is too big is refused straight away. If your site&rsquo;s limit is the reason, the message says so and tells the person that a Jira admin can raise it.</p>
 
         <h3 id="attachments-off">Attachments turned off site-wide</h3>
-        <p>If attachments are disabled for the whole site, Jira refuses the upload and the app reports <span class="ui">You do not have permission to attach files to <em>PAY-412</em>.</span> against the affected issues. The comment text still posts &mdash; only the files are rejected.</p>
+        <p>If attachments are disabled for the whole site, Jira refuses the upload. Files go up before any comment is posted, so <strong>nothing in that send is posted</strong> and the reason appears above the Post button. Remove the files and post again.</p>
       </section>
 
       <section id="permissions" style="scroll-margin-top:100px;">
-        <h2>Project permissions</h2>
+        <h2>Space permissions</h2>
         <p><strong>The app acts as you, never as itself.</strong> Every comment, attachment and status change is written with your account, so Jira applies exactly the permissions you already have. If Jira would refuse you, it refuses the app &mdash; there is no elevated path.</p>
-        <p>Four project permissions decide what a given person can do, and they are granted per project by a project administrator:</p>
+        <p>Four Jira permissions decide what a given person can do. They are granted in each space by its administrator:</p>
         <table class="spec-table">
           <thead><tr><th>Permission</th><th>Without it</th></tr></thead>
           <tbody>
             <tr><td><span class="ui">Browse Projects</span></td><td>The issue never appears in the list to be picked.</td></tr>
-            <tr><td><span class="ui">Add Comments</span></td><td>That issue is refused at send and the row names the reason. The rest of the batch is unaffected.</td></tr>
-            <tr><td><span class="ui">Create Attachments</span></td><td>The comment posts; the files on it do not.</td></tr>
-            <tr><td><span class="ui">Transition Issues</span></td><td>The comment posts and the status change is refused &mdash; reported separately, never as a success.</td></tr>
+            <tr><td><span class="ui">Add Comments</span></td><td>Nothing is posted on that issue, and its row in the results says <span class="ui">You do not have permission to comment on this issue.</span> The rest of the batch is unaffected.</td></tr>
+            <tr><td><span class="ui">Create Attachments</span></td><td>A send with a file for that issue stops before anything is posted: <span class="ui">You do not have permission to attach files to PAY-412.</span> Take the file off that issue and post again. Comments without files are fine.</td></tr>
+            <tr><td><span class="ui">Transition Issues</span></td><td>There is no status to pick on that issue. If the permission is taken away after a status was picked, the comment posts and the row says the status was not changed.</td></tr>
           </tbody>
         </table>
-        <p>Because permissions are per project, a batch spanning several projects can partly succeed. Every issue reports its own outcome rather than the batch sharing one.</p>
+        <p>Because permissions differ between spaces, comments in a batch that spans several spaces can post on some issues and be refused on others. The results screen has a row for every issue, with the reason when something was refused.</p>
       </section>
 
       <section id="install-access" style="scroll-margin-top:100px;">
         <h2>Installation and access</h2>
-        <p>Bulk Comments is an <strong>Atlassian Forge</strong> app. It installs site-wide and needs a Jira site administrator, because Forge apps cannot be installed per project. Once installed it appears for everyone who can reach the projects they want to comment on &mdash; there is no per-user enablement step.</p>
+        <p>Bulk Comments is an <strong>Atlassian Forge</strong> app. It installs for the whole site and needs a Jira site administrator. Once installed, everyone on the site finds it in <a href="/resources/documentation/bulkcomments/where-to-open">four places</a>: the Apps menu, an issue&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu, the All work list, and Queues in each service space. There is nothing to switch on for each person or space.</p>
         <p>It requests four scopes, and nothing else:</p>
         <ul>
           <li><span class="scope-flag">read:jira-work</span> &mdash; to list the issues you can already see</li>
           <li><span class="scope-flag">write:jira-work</span> &mdash; to post the comments, attachments and status changes</li>
-          <li><span class="scope-flag">read:jira-user</span> &mdash; to show who an issue is assigned to</li>
-          <li><span class="scope-flag">storage:app</span> &mdash; to hold per-issue job status while a send runs</li>
+          <li><span class="scope-flag">read:jira-user</span> &mdash; to find people for @mentions and show their names</li>
+          <li><span class="scope-flag">storage:app</span> &mdash; to hold files on their way to Jira, and the progress of large ones</li>
         </ul>
-        <p>The app runs entirely on Atlassian infrastructure and carries the <em>Runs on Atlassian</em> badge, so no data leaves your Jira site and there is no external server to allow-list. Uninstalling from <span class="ui">Apps &rarr; Manage apps</span> deletes everything it stored; comments already posted stay on their issues as ordinary Jira comments.</p>
+        <p>The app runs entirely on Atlassian infrastructure and carries the <em>Runs on Atlassian</em> badge. It makes no outside connections, so there is no external server to allow-list. Uninstalling from <span class="ui">Apps &rarr; Manage apps</span> deletes what it stored on Atlassian&rsquo;s platform; comments already posted stay on their issues as ordinary Jira comments.</p>
+        <p>Unsent work stays in the browser of the person writing it: text until it is posted or deleted, attached files for up to 7 days. A copy of each attached file also waits on Atlassian&rsquo;s platform for up to an hour, so it is ready when they post. On a shared computer, each person only gets their own drafts back.</p>
         <p>The step-by-step install is under <a href="/resources/documentation/bulkcomments/installation">Get started &rarr; Installation</a>.</p>
       </section>
 <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkcomments/guide/service-management"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Jira Service Management and Customer Service Management</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/technical"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">App technical information</span></a></nav>

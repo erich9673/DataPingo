@@ -187,7 +187,7 @@
       <h1 style="text-align:center;">About the app</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">The words this guide uses, keyboard and screen-reader support, light and dark, and what the app keeps between visits.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v4.8.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v4.9.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -215,7 +215,7 @@
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-6-0">v4.6.0 — September 14, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 12 versions →</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-9-0">v4.9.0 — December 28, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 13 versions →</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
@@ -225,57 +225,62 @@
 
       <section id="glossary" style="scroll-margin-top:100px;">
         <h2>The words this guide uses</h2>
-        <p>The app has a vocabulary of about ten things. They are all on screen, but it is easier to have them in one place.</p>
-        <p><strong>The app calls them whatever your selection calls them.</strong> Pick only Product Discovery work and it says <em>ideas</em>; pick only service-project work and it says <em>requests</em>; anything else &mdash; including a mix of products &mdash; and it says <em>issues</em>. The word follows through about thirty places, from the button label to the send guard and the results heading. This guide says &ldquo;issue&rdquo; throughout.</p>
+        <p>The app has a few words of its own. They are all on screen, but it is easier to have them in one place.</p>
+        <p><strong>The app calls your work what Jira calls it.</strong> Pick only Jira Product Discovery work and it says <em>ideas</em>. Pick only work from service spaces and it says <em>requests</em>. Anything else, including a mix, is <em>issues</em>. This guide says &ldquo;issue&rdquo; throughout, unless something applies to requests only.</p>
         <table class="spec-table" style="margin:18px 0 8px;">
           <tbody>
-            <tr><td><strong>Comment composer</strong></td><td>One issue on the Comment step, with its own comment editor, attachments and status control. Twenty-five issues means twenty-five composers.</td></tr>
-            <tr><td><strong>Issue navigation</strong></td><td>The column down the left of the Comment step. One row per issue in the batch; press a row to jump to its composer.</td></tr>
-            <tr><td><strong>The details panel</strong></td><td>The read-only column on the right, showing the description, fields, attachments and comment history of whichever composer you are on.</td></tr>
-            <tr><td><strong>The tray</strong></td><td>The strip along the bottom of the Select step holding a chip per issue you have picked, with the <span class="ui">n / 25 selected</span> counter.</td></tr>
-            <tr><td><strong>Internal note</strong></td><td><em>Service projects only.</em> A comment only agents can see. Tinted yellow everywhere in the app.</td></tr>
-            <tr><td><strong>Reply to customer</strong></td><td><em>Service projects only.</em> A comment the customer sees on the portal and receives by email. It cannot be recalled.</td></tr>
-            <tr><td><strong>Second comment</strong></td><td>One request carrying both &mdash; a reply and the internal note behind it, written separately and posted together.</td></tr>
-            <tr><td><strong>The send guard</strong></td><td>The confirmation that appears before a risky send, counting what is about to go out.</td></tr>
-            <tr><td><strong>Ready</strong> / <strong>Status only</strong></td><td>A composer with something to post / a composer that will only move status. An untouched composer carries no badge and is skipped.</td></tr>
+            <tr><td><strong>Card</strong></td><td>One issue on the writing screen, with its own comment box, attachments and status. Twenty-five issues means twenty-five cards.</td></tr>
+            <tr><td><strong>Issue navigation</strong></td><td>The list down the left of the writing screen. One row per issue in the batch; press a row to jump to its card.</td></tr>
+            <tr><td><strong>The details panel</strong></td><td>The read-only column on the right. It follows the card you are on and shows its activity (comments and history), description, fields, SLAs and attachments.</td></tr>
+            <tr><td><strong>The tray</strong></td><td>The strip under the issue list, with the key of every issue you have picked. The count beside <span class="ui">Next</span> reads, for example, <span class="ui">9 of 25 selected</span>.</td></tr>
+            <tr><td><strong>Service space</strong></td><td>A Jira Service Management or Customer Service Management space. Jira used to call spaces projects.</td></tr>
+            <tr><td><strong>Internal note</strong></td><td><em>Service spaces only.</em> A comment only agents can see. Its box is yellow, as it is in Jira.</td></tr>
+            <tr><td><strong>Reply to customer</strong></td><td><em>Service spaces only.</em> A comment the customer can see and receives by email. The email cannot be undone.</td></tr>
+            <tr><td><strong>Both</strong></td><td><em>Service spaces only.</em> The tab that puts two boxes on one request: a reply to the customer and an internal note, posted together.</td></tr>
+            <tr><td><strong>The confirmation</strong></td><td>The box that asks before anything is emailed to a customer, and before other large sends. Also called the send guard. See <a href="/resources/documentation/bulkcomments/guide/step-3-send-the-batch">Step 3</a>.</td></tr>
+            <tr><td><strong>The green tick</strong></td><td>Shown after a card&rsquo;s title once it has a comment to post, a status change, or both. A card without one is skipped.</td></tr>
+            <tr><td><strong>Draft</strong></td><td>The label in the issue list on anything you have written on but not posted yet.</td></tr>
             <tr><td><strong>Batch</strong></td><td>The issues you picked, taken together. One send posts one batch.</td></tr>
           </tbody>
         </table>
       </section>
       <section id="keyboard" style="scroll-margin-top:100px;">
         <h2>Keyboard and screen readers</h2>
-        <p>Everything in the app is reachable without a mouse, and the places where that is easy to get wrong were rebuilt rather than patched.</p>
+        <p>Everything in the app can be reached without a mouse.</p>
         <ul>
-          <li><strong>Nothing is hover-only.</strong> The <span class="ui">&times;</span> on a list row, the <span class="ui">Only</span> shortcut on a status, the controls on a composer header &mdash; all of them are always rendered, because a control that appears on hover cannot be reached by <kbd>Tab</kbd>.</li>
-          <li><strong>The list down the left opens on focus</strong>, not only on hover, so tabbing into the rail expands it.</li>
-          <li><strong>Menus behave like menus.</strong> Opening the <span class="ui">&bull;&bull;&bull;</span> menu or the status picker puts focus on the first item; <kbd>&uarr;</kbd> and <kbd>&darr;</kbd> wrap around; <kbd>Home</kbd> and <kbd>End</kbd> jump to the ends; <kbd>Esc</kbd> closes and puts focus back on the button you opened it from, so you never lose your place.</li>
-          <li><strong>The confirmation dialog traps focus and starts on <span class="ui">Cancel</span></strong> &mdash; deliberately, because a button fires on <kbd>Enter</kbd> being pressed down, so starting on the send button could post the batch with the same keypress that opened the dialog. <kbd>Esc</kbd> cancels, and focus returns to where it was.</li>
-          <li><strong>Progress is announced.</strong> The composer disappears the moment a send starts, so the line reporting progress is a live region &mdash; a screen-reader user hears the send run and hears its outcome, rather than silence.</li>
-          <li><strong>Selected issues are announced as checkboxes</strong>, with their state. At the 25 ceiling the remaining rows stay reachable and explain why they cannot be picked, instead of being switched off and going silent.</li>
-          <li><strong>Every control says what it will do to which issue</strong> &mdash; not &ldquo;Remove&rdquo; but &ldquo;Remove PAY-412 from this batch&rdquo;, not &ldquo;Only&rdquo; but &ldquo;Show only In Review&rdquo;.</li>
-          <li><strong>Keyboard focus is always visible</strong>, and the image viewer is a proper dialog with <kbd>Esc</kbd> and arrow keys.</li>
+          <li><strong>Nothing appears only on hover.</strong> The <span class="ui">&times;</span> on a card or a list row and the <span class="ui">Only</span> shortcut on a status are always there, so <kbd>Tab</kbd> can reach them.</li>
+          <li><strong>Rows in the issue list are checkboxes.</strong> <kbd>Space</kbd> ticks one, and a screen reader says whether it is ticked. At 25 the other rows can still be reached and explain why they cannot be picked.</li>
+          <li><strong>The list down the left opens on focus</strong>, not only on hover, so tabbing into it expands it.</li>
+          <li><strong>The status menus work with the arrow keys.</strong> Opening one on a card, or <span class="ui">Set status for all</span>, puts you on the first item. <kbd>&uarr;</kbd> and <kbd>&darr;</kbd> move and wrap around, <kbd>Home</kbd> and <kbd>End</kbd> jump to the ends, and <kbd>Esc</kbd> closes the menu and returns you to its button.</li>
+          <li><strong>The details panel can be rearranged by keyboard.</strong> In <span class="ui">Edit layout</span>, <kbd>&uarr;</kbd> and <kbd>&darr;</kbd> move the section you are on.</li>
+          <li><strong>The confirmation starts on <span class="ui">Cancel</span></strong>, so pressing <kbd>Enter</kbd> twice by accident cannot send the batch. <kbd>Tab</kbd> stays inside it, <kbd>Esc</kbd> cancels, and you return to where you were.</li>
+          <li><strong>Progress is announced.</strong> A screen reader reads out the progress of a send, then its result.</li>
+          <li><strong>Buttons name the issue they act on</strong>, such as &ldquo;Remove PAY-412 from this batch&rdquo; or &ldquo;Show only In Review&rdquo;.</li>
+          <li><strong>Keyboard focus is always visible</strong>, and the image viewer works with <kbd>Esc</kbd> and the arrow keys.</li>
         </ul>
         
       </section>
       <section id="light-dark" style="scroll-margin-top:100px;">
         <h2>Light and dark</h2>
-        <p>There is no theme setting, because the app has no theme of its own. It renders in whichever colour scheme Jira hands it &mdash; including the editor, the status lozenges and the readiness badges, which are tinted per scheme rather than inverted.</p>
-        <p>Every screen in this guide looks like this in dark:</p>
+        <p>There is no theme setting, because the app follows Jira. Use Jira in dark and the app is dark; use it in light and the app is light. If Jira is set to match your computer, so is the app.</p>
+        <p>In both, it uses Jira&rsquo;s own colours, font and work type icons. An internal note is always yellow, and a blue outline marks the issue you are on. This is the issue list in dark:</p>
         <figure class="doc-figure">
-          <img src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-01-issues-dark.webp" alt="The Select step rendered inside a dark Jira &mdash; the same list, filters and selection tray, here with eight of twenty-five issues picked." width="3360" height="1828" loading="lazy" decoding="async">
-          <figcaption>Dark mode follows Jira&rsquo;s own colour scheme &mdash; nothing is switched in the app.</figcaption>
+          <img src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-01-issues-dark.webp" alt="The issue list in a dark Jira: search and filters along the top, nine of 25 issues ticked, columns for the person, SLA and status, and the keys of the picked issues above the count and the Next button." width="3360" height="1828" loading="lazy" decoding="async">
+          <figcaption>Dark mode follows Jira. There is nothing to switch in the app.</figcaption>
         </figure>
       </section>
       <section id="remembers" style="scroll-margin-top:100px;">
         <h2>What the app remembers</h2>
-        <p>Everything below is stored in your own browser, on your own machine. None of it is sent anywhere, and none of it is visible to anyone else &mdash; clearing your browser data clears all of it.</p>
+        <p>Everything below is kept in your own browser, on your own computer. Clearing your browser data clears all of it. Your drafts, their files and your issue list are kept for your Jira account, so someone else signing in to Jira on the same computer does not see them in the app.</p>
         <ul>
-          <li><strong>Your comments, as you type them</strong> &mdash; every composer&rsquo;s draft is saved continuously, so a refresh, an accidental tab close or a Jira navigation does not cost you the batch you have written. Reopening the app restores the drafts <em>and</em> re-selects the issues they belong to, so you land back where you were rather than on an empty Select step.</li>
-          <li><strong>The layout</strong> &mdash; whether the issue list on the left is pinned open or collapsed to a rail, whether the details panel is open, and the width you dragged each of them to.</li>
-          <li><strong>Your upload speed</strong> &mdash; the last few measured rates, used only to estimate the time left on a send with attachments.</li>
-          <li><strong>Recently seen issues</strong> &mdash; a small cache of issue summaries so a batch restored from a draft can show its titles immediately rather than blank rows while Jira answers.</li>
+          <li><strong>Your comments, as you type them.</strong> A refresh or a closed tab does not cost you what you have written. When you come back, those issues show <span class="ui">Draft</span> in the list. Nothing is ticked for you: pick the issue again and your text is there, still marked as a reply or an internal note.</li>
+          <li><strong>Files attached to a draft</strong>, for up to 7 days. After that the text stays, and the app asks you to attach the file again.</li>
+          <li><strong>The Space type and Space you last chose</strong>, so the list opens on them, along with the last list you saw there, so it appears straight away.</li>
+          <li><strong>Your layout</strong>: whether the list on the left is pinned, whether the details panel is open, how wide each one is, and the order of the panel&rsquo;s sections and which are folded.</li>
+          <li><strong>A short record of recent sends</strong>, for up to 7 days, so the app can warn you before the same comment is posted twice.</li>
         </ul>
-        <p><span class="ui">Clear all comments &amp; status changes</span> clears the saved drafts too, so it is the deliberate way to start over rather than something you have to hunt for.</p>
+        <p>Status changes you have set but not posted are not kept after a refresh, so set those again. If your browser cannot save drafts, as in some private windows, the app tells you on screen.</p>
+        <p><span class="ui">Clear comments</span> on the writing screen deletes the saved text and files for the issues in that batch. It asks you to press it a second time, and it keeps your picked issues and their status changes.</p>
       
       </section>
       <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkcomments/guide"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">User guide</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/guide/step-1-select-issues"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Step 1 — Select</span></a></nav>

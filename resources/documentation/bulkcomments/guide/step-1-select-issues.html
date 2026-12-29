@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
   <title>Bulk Comments for Jira — Step 1: Select</title>
-  <meta name="description" content="Find the issues you want and tick up to 25 — search, the four filters, sort, and the tray that counts against the ceiling.">
+  <meta name="description" content="Find the issues you want and pick up to 25: search, filter by space and status, sort by SLA, and pick several at once.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/documentation/bulkcomments/guide/step-1-select-issues">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/resources/documentation/bulkcomments/guide/step-1-select-issues">
   <meta property="og:title" content="Bulk Comments for Jira — Step 1: Select">
-  <meta property="og:description" content="Find the issues you want and tick up to 25 — search, the four filters, sort, and the tray that counts against the ceiling.">
+  <meta property="og:description" content="Find the issues you want and pick up to 25: search, filter by space and status, sort by SLA, and pick several at once.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-bulk-comments.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Bulk Comments for Jira — documentation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bulk Comments for Jira — Step 1: Select">
-  <meta name="twitter:description" content="Find the issues you want and tick up to 25 — search, the four filters, sort, and the tray that counts against the ceiling.">
+  <meta name="twitter:description" content="Find the issues you want and pick up to 25: search, filter by space and status, sort by SLA, and pick several at once.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-bulk-comments.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -185,9 +185,9 @@
         <img src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/Bulk%20Comments%20for%20Jira%20(80%20x%2080%20px).png" alt="Bulk Comments for Jira" style="width:64px;height:64px;border-radius:14px;box-shadow:0 0 32px rgba(147,51,234,0.25);" width="192" height="192">
       </div>
       <h1 style="text-align:center;">Step 1 &mdash; Select</h1>
-      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Find the issues you want and tick up to 25 &mdash; search, the four filters, sort, and the tray that counts against the ceiling.</p>
+      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Find the issues you want and pick up to 25: search, filter by space and status, sort by SLA, and pick several at once.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v4.8.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v4.9.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -215,7 +215,7 @@
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-6-0">v4.6.0 — September 14, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 12 versions →</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-9-0">v4.9.0 — December 28, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 13 versions →</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
@@ -223,66 +223,87 @@
 
     <div class="doc-content">
       <figure class="doc-figure">
-          <img fetchpriority="high" src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-01-issues-light.webp" alt="The Select step: the issue list with each row showing its key, type mark and status, the search, project, status and sort controls above it, and the 0 of 25 counter along the bottom before anything is picked." width="3360" height="1828" decoding="async">
-          <figcaption>Pick up to 25 issues.</figcaption>
+          <img fetchpriority="high" src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-01-issues-light.webp" alt="The issue list with nine of 25 issues ticked: requests DR-40 to DR-43 and five HLX stories. Search with Basic and JQL, then Space type, Space, Status, Assigned to me and Sort run along the top. Each row shows a person, an SLA and a status. The picked keys sit above the 9 of 25 selected count and the Next button." width="3360" height="1828" decoding="async">
+          <figcaption>Pick up to 25 issues. Requests and ordinary Jira issues can go in the same batch.</figcaption>
         </figure>
-      <p><strong>Find the issues you want and tick up to 25 of them.</strong> Everything you can see in Jira is listed by default; the controls along the top narrow it down, and the tray along the bottom holds everything you have picked &mdash; even across several different searches &mdash; and counts it against the 25.</p>
+      <p><strong>Find the issues you want and tick up to 25 of them.</strong> The controls along the top narrow the list down. The tray along the bottom holds everything you have picked, even across several searches. Then press <span class="ui">Next</span> to write.</p>
 
       <div class="doc-tip">
-          <p><strong>More than 25?</strong> Send in batches. Filter down to the first 25 &mdash; <span class="ui">Select all visible</span> with a project or status filter takes a whole group in two clicks &mdash; send them, then press <span class="ui">Done</span> and pick the next 25. Anything you wrote on issues you have not sent yet is kept, so you can build the next batch straight away.</p>
+          <p><strong>More than 25?</strong> Send in batches. Filter by space or status, tick the checkbox at the top of the list to take the first 25, and send them. Then press <span class="ui">Done</span> and pick the next 25. Anything you wrote on issues you have not sent yet is kept.</p>
         </div>
 
 <section id="finding-issues" style="scroll-margin-top:100px;">
         <h2>Search, filter and sort the issue list</h2>
-        <p>The controls along the top of the Select step, left to right. Every one is applied inside the Jira query rather than to the rows already on screen, so they reorder the whole result set.</p>
+        <p>The controls along the top, left to right. Filters and sorting cover everything Jira finds, not only the rows on screen. <span class="ui">+ Load more</span> at the end of the list brings in the next 50.</p>
 <ul>
-          <li><span class="ui">Search</span> &mdash; by keyword or issue key, in <span class="ui">Basic</span> or <span class="ui">JQL</span> mode. Filtering and sorting happen inside the query, so they reorder the whole result set rather than the rows on screen.
-            <p style="margin:10px 0 0"><strong>A full issue key ignores every filter.</strong> Type <span class="ui">MYQ-3</span> and you get it, even if it is Done or in a filtered-out project. A partial key is a project prefix and <em>does</em> respect filters, as does keyword search &mdash; which matches the <strong>summary</strong>, not the description.</p>
-            <p style="margin:10px 0 0">In <span class="ui">JQL</span> mode the query is authoritative, so the project, status, assignee and sort controls disappear. <kbd>Enter</kbd> runs it; <kbd>&#8679;Enter</kbd> is a new line.</p>
+          <li><span class="ui">Search</span>: by words in the title or by issue key. It searches by itself when you stop typing.
+            <p style="margin:10px 0 0"><strong>A full issue key ignores every filter.</strong> Type <span class="ui">MYQ-3</span> and you get it, even if it is Done or in another space. Words, and the first part of a key such as <span class="ui">MYQ</span>, respect the filters. Descriptions are not searched.</p>
+            <p style="margin:10px 0 0">Switch from <span class="ui">Basic</span> to <span class="ui">JQL</span> to write your own query. It decides everything, so the filters and sort disappear. JQL waits for you: <kbd>Enter</kbd> runs it and <kbd>&#8679;Enter</kbd> starts a new line.</p>
           </li>
 
-          <li><span class="ui">Project</span> &mdash; defaults to <span class="ui">All projects</span>, and appears once you have seen more than one. The list <strong>only ever grows</strong>, so narrowing to one never strands you. It carries its own <span class="ui">Search projects</span> field, matching name or key.
-            <p style="margin:10px 0 0">Every row carries a small mark before its summary, so a mixed list stays readable at a glance:</p>
+          <li><span class="ui">Space type</span>: <span class="ui">All</span>, <span class="ui">Service</span> or <span class="ui">Jira</span>. Service covers Jira Service Management and Customer Service Management. Jira covers Jira and Jira Product Discovery. You see this filter only if your site has both kinds.</li>
+
+          <li><span class="ui">Space</span>: one space, or all of them. The menu lists only spaces of the type you chose, and <span class="ui">Search spaces</span> finds one by name or key.
+            <p style="margin:10px 0 0">A small mark in the menu shows which product a space belongs to:</p>
             <ul style="margin-top:6px;list-style:none;padding-left:2px">
-              <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:7px;color:#D8B4FE"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><strong>Lightning bolt</strong> &mdash; Jira Service Management</li>
-              <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:7px;color:#D8B4FE"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><strong>Person</strong> &mdash; Customer Service Management</li>
-              <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:7px;color:#D8B4FE"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 0 0-3.5 10.9c.5.4.8 1 .9 1.6l.1.5h5l.1-.5c.1-.6.4-1.2.9-1.6A6 6 0 0 0 12 2Z"/></svg><strong>Lightbulb</strong> &mdash; Jira Product Discovery</li>
-              <li><span aria-hidden="true" style="display:inline-block;width:15px;margin-right:7px;text-align:center;color:#7C8698;vertical-align:-2px">&mdash;</span><strong>No mark</strong> &mdash; Jira, the ordinary case</li>
+              <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:7px;color:#D8B4FE"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><strong>Lightning bolt</strong>: Jira Service Management</li>
+              <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:7px;color:#D8B4FE"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><strong>Person</strong>: Customer Service Management</li>
+              <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:7px;color:#D8B4FE"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 0 0-3.5 10.9c.5.4.8 1 .9 1.6l.1.5h5l.1-.5c.1-.6.4-1.2.9-1.6A6 6 0 0 0 12 2Z"/></svg><strong>Lightbulb</strong>: Jira Product Discovery</li>
+              <li><span aria-hidden="true" style="display:inline-block;width:15px;margin-right:7px;text-align:center;color:#7C8698;vertical-align:-2px">&mdash;</span><strong>No mark</strong>: Jira</li>
             </ul>
-            <p style="margin:10px 0 0">The mark matters because it tells you which issues will offer a <span class="ui">Reply to customer</span> choice on the next step. Only the first two ever do.</p>
+            <p style="margin:10px 0 0">Only spaces with the first two marks offer <span class="ui">Reply to customer</span> on the next step.</p>
           </li>
 
-          <li><span class="ui">Status</span> &mdash; tick what you want to see. The names come from each project&rsquo;s <strong>workflow</strong>, not the rows loaded, so you get your own wording and can filter to a status with nothing on screen yet. Narrowing the project narrows this list too. Done is hidden by default. Three shortcuts:
+          <li><span class="ui">Status</span>: tick what you want to see. The names come from each space&rsquo;s own <strong>workflow</strong>, so you can filter to a status even when nothing on screen has it. It starts on <span class="ui">Open</span>, which hides finished work. Three shortcuts:
             <ul style="margin-top:6px">
-              <li><span class="ui">Select all</span> / <span class="ui">Deselect all</span> &mdash; one toggle at the top of the list, which flips depending on where you are</li>
-              <li><span class="ui">Only</span> &mdash; every status carries one, with a count beside it. It jumps straight to that single status instead of making you untick the other nine</li>
-              <li><span class="ui">Reset to open issues</span> &mdash; back to the default in one press</li>
+              <li><span class="ui">Select all</span> / <span class="ui">Deselect all</span>: one button at the top of the menu that switches between the two</li>
+              <li><span class="ui">Only</span>: beside every status. It shows that single status without unticking all the others</li>
+              <li><span class="ui">Reset to open issues</span>: back to the start in one press</li>
             </ul>
-            <p style="margin:10px 0 0">The header then reads how many you have hidden, so a filtered list never looks like an empty one &mdash; and if you switch every status off, it says <span class="ui">No statuses selected, so no issues can match. Pick at least one.</span> rather than showing you a blank list with no explanation. Statuses with nothing in them collapse behind a <span class="ui">Show <em>n</em> empty statuses</span> line.</p>
+            <p style="margin:10px 0 0">The button then says how many you have hidden, such as <span class="ui">3 hidden</span>. Untick every status and the menu says <span class="ui">No statuses selected, so no issues can match. Pick at least one.</span> Statuses with nothing in them are folded behind <span class="ui">Show <em>n</em> empty statuses</span>.</p>
           </li>
 
-          <li><span class="ui">Assigned to me</span> &mdash; off by default, so you see everyone&rsquo;s issues. One click narrows the list to only the issues assigned to you; click again to see everyone&rsquo;s.</li>
+          <li><span class="ui">Assigned to me</span>: off to begin with, so you see everyone&rsquo;s issues. Press it to see only yours, and again to go back.</li>
 
-          <li><span class="ui">Sort</span> &mdash; three fields, each taking its natural direction first:
+          <li><span class="ui">Sort</span>: the arrow beside it reverses the order.
             <ul style="margin-top:6px">
-              <li><span class="ui">Updated</span> &mdash; most recently changed first</li>
-              <li><span class="ui">Issue key</span> &mdash; by key, so a project&rsquo;s issues run in order</li>
-              <li><span class="ui">Summary</span> &mdash; alphabetical, A&ndash;Z</li>
+              <li><span class="ui">Updated</span>: most recently changed first</li>
+              <li><span class="ui">Issue key</span>: by key, so a space&rsquo;s issues run in order</li>
+              <li><span class="ui">Summary</span>: by title, A&ndash;Z</li>
+              <li><span class="ui">SLA</span>: one entry for each SLA on the requests in the list, such as <span class="ui">SLA: Time to first response</span>. The soonest to breach comes first, with overdue requests at the top</li>
             </ul>
-            <p style="margin:10px 0 0">The arrow beside the field flips between ascending and descending.</p>
           </li>
-
-          <li><span class="ui">Select all visible</span> &mdash; ticks every issue currently on screen, up to the 25 ceiling. Once everything visible is picked it flips to <span class="ui">Deselect all</span> and clears them, so it is its own undo. Pair it with the project filter and you can take a whole project in two clicks.</li>
         </ul>
+      </section>
+<section id="columns" style="scroll-margin-top:100px;">
+        <h2>What each row shows</h2>
+        <p>Each row has the work type icon Jira uses, the key and the title, then up to three columns:</p>
+        <ul>
+          <li><strong>Person</strong>: on a request, the customer who raised it. On any other issue, who it is assigned to. The heading reads <span class="ui">Reporter</span>, <span class="ui">Assignee</span>, or both. This column is hidden when the window is narrow.</li>
+          <li><strong>SLA</strong>: the most urgent SLA running on a request: the time left, the time over, or <span class="ui">Paused</span>. It turns amber in the last hour and red once it is breached. The time is from when the list loaded.</li>
+          <li><strong>Status</strong>: where the issue is now.</li>
+        </ul>
+        <p><span class="ui">Draft</span> after a title means you have text saved there that is not posted yet. Pick the issue and your text is waiting on its card.</p>
+      </section>
+<section id="picking" style="scroll-margin-top:100px;">
+        <h2>Pick several at once</h2>
+        <ul>
+          <li><strong>Drag</strong> down the list with the mouse to tick every row you pass. Start on a ticked row and dragging unticks instead.</li>
+          <li><strong>Shift-click</strong> to tick every row between the last one you clicked and this one.</li>
+          <li><strong>The checkbox at the top of the list</strong> ticks everything listed below it, up to 25. Press it again to untick them. Issues you picked in another search stay picked.</li>
+        </ul>
+        <p>On a phone or tablet, tap the rows one by one. Dragging scrolls the list there.</p>
       </section>
 <section id="tray" style="scroll-margin-top:100px;">
         <h2>The selection tray, and the 25 ceiling</h2>
-<p>The tray along the bottom lists every issue you have picked, no matter which search you found it in &mdash; so a selection built from three different queries is still visible in one place, with the counter reading <span class="ui">n / 25 selected</span>. Press the <span class="ui">&times;</span> on any chip to drop that issue without going back to hunt for it.</p>
-        <p><strong>At 25</strong> &mdash; the ceiling is on issues, not comments &mdash; the unpicked rows dim and explain themselves with <span class="ui">Selection is limited to 25</span>. <span class="ui">Select all visible</span> flips to <span class="ui">Deselect all</span>.</p>
+<p>The tray along the bottom shows the key of every issue you have picked, no matter which search you found it in. Press the <span class="ui">&times;</span> on a key to drop that issue. The count beside <span class="ui">Next</span> reads, for example, <span class="ui">9 of 25 selected</span>, and <span class="ui">Clear</span> at the top of the list unticks everything.</p>
+        <p><strong>At 25</strong> the other rows fade, and pointing at one says <span class="ui">Selection is limited to 25</span>. The limit is on issues, not comments, so a request that gets both a reply and a note still counts as one.</p>
       </section>
 <section id="on-open" style="scroll-margin-top:100px;">
         <h2>What happens when you open the app</h2>
-<p><strong>When you open the app</strong> the previous list paints immediately from your browser while the fresh search runs behind it. Every issue carried over from a draft is checked against Jira at the same time; anything deleted or out of reach is dropped with a notice naming it &mdash; <span class="ui">PAY-412 is no longer available &mdash; removed.</span></p>
+<p><strong>The first time</strong>, the list shows open requests from all your service spaces. If there are none, it shows open issues from every space. After that it opens on the Space type and Space you last chose. Opened from under a service space&rsquo;s queues, it shows that space&rsquo;s open requests.</p>
+        <p><strong>Nothing is ticked for you</strong>, unless you came from an issue&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu, which ticks that issue. If it has been deleted, or you can no longer see it, the app drops it and says so, for example <span class="ui">PAY-412 is no longer available &mdash; removed.</span> If you ticked issues in Jira&rsquo;s All work list, you skip this step and go straight to writing. See <a href="/resources/documentation/bulkcomments/where-to-open">where to open it</a>.</p>
+        <p><strong>If you go on to write and come back</strong>, your search, filters and ticks are as you left them.</p>
       
       </section><nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkcomments/guide/about-the-app"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">About the app</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/guide/step-2-write-comments"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Step 2 — Comment</span></a></nav>
     </div>

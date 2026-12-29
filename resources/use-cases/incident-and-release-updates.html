@@ -32,8 +32,10 @@
   <script type="text/javascript" src="https://embeds.iubenda.com/widgets/2c5853ca-02d6-4d0f-abc9-99800b8bbcb6.js"></script>
   <script src="/js/analytics.min.js"></script>
   <link rel="stylesheet" href="/css/pages/resources-use-cases-incident-and-release-updates.min.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Incident and Release Updates in Jira","description":"How teams use Bulk Comments for Jira to update every affected issue after an incident or release — a different comment on each, in one pass.","image":"https://datapingo.com/assets/img/og-bulk-comments.png","datePublished":"2026-09-16","dateModified":"2026-09-30","author":{"@type":"Organization","@id":"https://datapingo.com/#organization","name":"DataPingo"},"publisher":{"@type":"Organization","@id":"https://datapingo.com/#organization","name":"DataPingo","logo":{"@type":"ImageObject","url":"https://datapingo.com/assets/img/favicon-512.png","width":512,"height":512}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://datapingo.com/resources/use-cases/incident-and-release-updates"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Incident and Release Updates in Jira","description":"How teams use Bulk Comments for Jira to update every affected issue after an incident or release — a different comment on each, in one pass.","image":"https://datapingo.com/assets/img/og-bulk-comments.png","datePublished":"2026-09-16","dateModified":"2026-12-28","author":{"@type":"Organization","@id":"https://datapingo.com/#organization","name":"DataPingo"},"publisher":{"@type":"Organization","@id":"https://datapingo.com/#organization","name":"DataPingo","logo":{"@type":"ImageObject","url":"https://datapingo.com/assets/img/favicon-512.png","width":512,"height":512}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://datapingo.com/resources/use-cases/incident-and-release-updates"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://datapingo.com/"},{"@type":"ListItem","position":2,"name":"Use Cases","item":"https://datapingo.com/resources/use-cases"},{"@type":"ListItem","position":3,"name":"Incident and Release Updates in Jira","item":"https://datapingo.com/resources/use-cases/incident-and-release-updates"}]}</script>
+  <link rel="stylesheet" href="/css/pages/resources-use-cases-incident-and-release-updates-3.min.css">
+  <link rel="stylesheet" href="/css/pages/resources-use-cases-incident-and-release-updates-4.min.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -199,8 +201,8 @@
         <h2>Key Takeaways</h2>
         <ul>
           <li>Update up to 25 Jira issues in one pass instead of opening each one</li>
-          <li>Write one comment, copy it to the rest from that card&rsquo;s &ldquo;&bull;&bull;&bull;&rdquo; menu, then change only the ones that need saying differently</li>
-          <li>On Jira Service Management, choose an internal note or a customer reply per request</li>
+          <li>Write one comment, press Copy to all, then change only the ones that need saying differently</li>
+          <li>On service requests, choose an internal note, a reply to the customer or both, and see each customer&rsquo;s name before replies go out</li>
         </ul>
       </div>
 
@@ -217,7 +219,6 @@
         <svg style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 495" role="img" aria-labelledby="dgTitle dgDesc">
           <title id="dgTitle">Comments and status changes staged on one page, and each issue after a single send</title>
           <desc id="dgDesc">Left: four Jira issues selected on one page, each with its comment written and ready. PROJ-101 and PROJ-104 are engineering issues, each with one comment and a move to Done queued. SUP-88 carries two comments, a customer reply and an internal note. SUP-92 carries an internal note only. Right: the result for each issue after a single send. The send shown covers these four issues: five comments, two statuses moved, one customer emailed.</desc>
-          <link rel="stylesheet" href="/css/pages/resources-use-cases-incident-and-release-updates-3.min.css">
 
           <text class="hdr" x="10" y="20">Written on one page &#183; ready</text>
           <text class="hdr" x="580" y="20">After one send</text>
@@ -251,7 +252,7 @@
           <g>
             <rect class="card" x="8" y="208" width="452" height="120" rx="10"/>
             <text class="key" x="24" y="234">SUP-88</text>
-            <text class="aud" x="24" y="254" fill="#8C62D2">Reply to customer</text>
+            <text class="aud" x="24" y="254" fill="#E8F4FF">Reply to customer</text>
             <text class="body" x="24" y="272">&#8220;Service was restored at 14:20 UTC.&#8221;</text>
             <text class="aud" x="24" y="298" fill="#F7C983">Internal note</text>
             <text class="body" x="24" y="316">&#8220;Incident link and timeline for the team&#8221;</text>
@@ -260,21 +261,20 @@
             <rect class="res" x="580" y="208" width="412" height="120" rx="10"/>
             <text class="key" x="596" y="234">SUP-88</text>
             <path d="M596 253 l5 5 l11 -12" fill="none" stroke="#C084FC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <text class="out" x="620" y="258">Sent to customer</text>
-            <path d="M596 277 l5 5 l11 -12" fill="none" stroke="#C084FC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <text class="out" x="620" y="282" fill="#F7C983">+ Internal note</text>
+            <text class="out" x="620" y="258">2 comments posted</text>
+            <text class="out" x="620" y="282">Internal + Sent to customer</text>
           </g>
           <g>
             <rect class="card" x="8" y="338" width="452" height="76" rx="10"/>
             <text class="key" x="24" y="364">SUP-92</text>
             <text class="aud" x="24" y="384" fill="#F7C983">Internal note</text>
-            <text class="body" x="24" y="402">&#8220;Still investigating your specific case.&#8221;</text>
+            <text class="body" x="24" y="402">&#8220;Still investigating this one.&#8221;</text>
           </g>
           <g>
             <rect class="res" x="580" y="338" width="412" height="76" rx="10"/>
             <text class="key" x="596" y="364">SUP-92</text>
             <path d="M596 383 l5 5 l11 -12" fill="none" stroke="#C084FC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <text class="out" x="620" y="388" fill="#F7C983">Internal note added &#183; still open</text>
+            <text class="out" x="620" y="388" fill="#F7C983">Comment posted &#183; Internal</text>
           </g>
 
           <path d="M484 225 H556" stroke="#C084FC" stroke-width="2" fill="none"/>
@@ -284,17 +284,17 @@
           <text class="lbl" x="28" y="455">One send</text>
           <text class="mut" x="28" y="473">5 comments across these 4 issues &#183; 2 statuses moved &#183; 1 customer emailed</text>
         </svg>
-        <figcaption>With just one click, you will update 5 comments across these 4 issues, change 2 statuses and email 1 customer.</figcaption>
+        <figcaption>One send posts 5 comments across these 4 issues, changes 2 statuses and emails 1 customer.</figcaption>
       </figure>
 
 
       <h2 id="same-message">When every issue needs the same words</h2>
-      <p>Not every batch needs a different message. A release ships and all of them get the same line. Write it on one card, open that card&rsquo;s <em>&bull;&bull;&bull;</em> menu and pick <em>Copy this comment to 3 issues</em>, and it lands on every other card in the batch &mdash; as a copy, not a link, so you can still change the one or two that need saying differently.</p>
+      <p>Not every batch needs a different message. A release ships and all of them get the same line. Write it on one card and press <em>Copy to all</em>, and it lands on every other Jira issue in the batch. Each one is its own copy, so you can still change the one or two that need saying differently.</p>
+      <p>For service requests, <em>Add reply to customer for all</em> and <em>Add internal note for all</em> do the same from one box at the top. <em>Set status for all</em> sets the new status on every issue that can move to it.</p>
       <figure class="uc-figure">
         <svg style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 452" role="img" aria-labelledby="dg2Title dg2Desc">
           <title id="dg2Title">One comment written once and copied to four issues, then sent</title>
-          <desc id="dg2Desc">Left: four Jira issues on one page. The first carries a comment reading &#8220;Released in 4.6.1 &#8212; closing this out.&#8221; The other three show the same comment, copied across from the first card&rsquo;s actions menu. All four also have a move to Done queued. Right: after a single send, every issue shows the comment posted and moved to Done. Four comments across four issues, four statuses moved.</desc>
-          <link rel="stylesheet" href="/css/pages/resources-use-cases-incident-and-release-updates-4.min.css">
+          <desc id="dg2Desc">Left: four Jira issues on one page. The first carries a comment reading &#8220;Released in 4.6.1 &#8212; closing this out.&#8221; The other three show the same comment, copied across with Copy to all. All four also have a move to Done queued. Right: after a single send, every issue shows the comment posted and moved to Done. Four comments across four issues, four statuses moved.</desc>
 
           <text class="hdr" x="10" y="20">Written once &#183; copied to all</text>
           <text class="hdr" x="580" y="20">After one send</text>
@@ -376,7 +376,7 @@
       <ul>
         <li>Twenty issues means twenty tabs and twenty pastes</li>
         <li>Writing a specific update for each is slow, so one generic message gets used everywhere</li>
-        <li>On service projects, an internal note gets posted as a customer reply by mistake</li>
+        <li>In service spaces, an internal note gets posted as a customer reply by mistake</li>
         <li>Issues get skipped, and nobody notices until someone asks</li>
       </ul>
 
@@ -387,30 +387,30 @@
         <div class="uc-step-row">
           <div class="uc-step-label">
             <span class="uc-step-num">1</span>
-            <p><strong>Select.</strong> Find the affected issues &mdash; search by keyword or paste an issue key, narrow by project and status, or switch to <code>JQL</code> for something more precise. Pick up to 25 in one go.</p>
+            <p><strong>Select.</strong> Find the affected issues. Search by keyword, paste an issue key, narrow by space and status, or switch to <code>JQL</code> for something more precise. Pick up to 25 in one go. You can also tick them in Jira&rsquo;s All work list and open Bulk Comments from the Apps menu there.</p>
           </div>
           <div class="uc-step-screenshot">
-            <img src="/assets/img/Bulk Comments for Jira Assets/screens/bcj-uc-01-issues.webp" alt="Selecting up to 25 Jira issues in Bulk Comments for Jira" loading="lazy" width="1680" height="914">
+            <img src="/assets/img/Bulk Comments for Jira Assets/screens/bcj-uc-01-issues.webp" alt="The list of issues in Bulk Comments for Jira with PROJ-101, PROJ-104, SUP-88 and SUP-92 ticked, and a count of 4 of 25 selected" loading="lazy" width="1680" height="914">
           </div>
         </div>
 
         <div class="uc-step-row">
           <div class="uc-step-label">
             <span class="uc-step-num">2</span>
-            <p><strong>Comment.</strong> Every issue you picked becomes a card with its own comment box, all on one page, with a list down the left to jump between them and a read-only panel on the right that follows whichever card you are writing in. Write one, copy it to the rest from that card&rsquo;s <em>&bull;&bull;&bull;</em> menu, then edit the cards that need different wording &mdash; or write each from scratch. On Jira Service Management and Customer Service Management, choose an internal note or a reply to the customer &mdash; and one request can carry both, the reply on top because that is how Jira will show them.</p>
+            <p><strong>Comment.</strong> Every issue you picked becomes a card with its own comment box, all on one page. A list on the left jumps between them, and a panel on the right shows the comments and details of the one you are on. Write one and press <em>Copy to all</em>, then edit the cards that need different wording, or write each from scratch. A comment on a Jira issue is only copied to other Jira issues, never to a customer&rsquo;s request. In Jira Service Management and Customer Service Management, each request has three tabs: <em>Internal note</em>, which is yellow, <em>Reply to customer</em>, and <em>Both</em>.</p>
           </div>
           <div class="uc-step-screenshot">
-            <img src="/assets/img/Bulk Comments for Jira Assets/screens/bcj-uc-02-write.webp" alt="Each selected issue gets its own comment box, with the reply to the customer stacked above the internal note" loading="lazy" width="1680" height="914">
+            <img src="/assets/img/Bulk Comments for Jira Assets/screens/bcj-uc-02-write.webp" alt="SUP-88 on the Both tab, with a reply to the customer above a yellow internal note, and the other issues&rsquo; cards around it" loading="lazy" width="1680" height="914">
           </div>
         </div>
 
         <div class="uc-step-row">
           <div class="uc-step-label">
             <span class="uc-step-num">3</span>
-            <p><strong>Send.</strong> Set a status under any comment box while you write. Before anything posts, a confirmation names exactly how many customers will be emailed. Then all the comments go out in a single send, and every row says what happened to that issue &mdash; posted, not sent, or a status change Jira refused. Retry picks up whatever did not post and leaves anything that did alone, so an incident update is never sent twice.</p>
+            <p><strong>Send.</strong> Set a new status on any card while you write, and a resolution if that status needs one. When a customer will be emailed, a confirmation lists each request with its customer&rsquo;s name before anything posts. Then all the comments go out in a single send, and every row says what happened to that issue, with a link to the comment. Retry sends only what did not post, and if Jira never confirmed a comment it looks there first, so an incident update does not go out twice.</p>
           </div>
           <div class="uc-step-screenshot">
-            <img src="/assets/img/Bulk Comments for Jira Assets/screens/bcj-uc-03-send.webp" alt="Every comment posted in a single send, each row showing which audience it reached" loading="lazy" width="1680" height="914">
+            <img src="/assets/img/Bulk Comments for Jira Assets/screens/bcj-uc-03-send.webp" alt="The results screen: 5 comments posted and 2 statuses changed, with a row for each of the four issues showing who received the comment" loading="lazy" width="1680" height="914">
           </div>
         </div>
 

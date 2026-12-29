@@ -181,7 +181,7 @@
       <h1 style="text-align:center;">Help and support</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">The messages the app can show you, what each one means, and what to do about it.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v4.8.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v4.9.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -208,7 +208,7 @@
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/troubleshooting" class="is-current" aria-current="page">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-6-0">v4.6.0 — September 14, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 12 versions →</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-9-0">v4.9.0 — December 28, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 13 versions →</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
@@ -218,31 +218,36 @@
 
       <section id="files" style="scroll-margin-top:100px;">
         <h2>Files and uploads</h2>
-        <p>Attachments are the slowest and most failure-prone part of a send, so most of the guardrails live here.</p>
+        <p>Files go up before any comment posts, so when an upload fails, nothing has been posted.</p>
         <div class="ts-item">
-          <p class="ts-msg">This app can attach files up to 150&nbsp;MB &mdash; attach it directly in Jira on each issue that needs it.</p>
-          <p class="ts-cause">One file is over the per-file ceiling. The limit is per file, not per comment &mdash; three 140&nbsp;MB files are fine, one 160&nbsp;MB file is not.</p>
-          <p class="ts-fix">Do exactly what the message says: attach that one file to each issue directly in Jira, outside the app, then write the rest of the comment here as usual.</p>
+          <p class="ts-msg"><em>file</em> &mdash; over the 500&nbsp;MB per-file limit, so it was not attached.</p>
+          <p class="ts-cause">The file is larger than the app can carry. The limit is per file, not per comment: three 400&nbsp;MB files are each fine, one 600&nbsp;MB file is not. If the message says <em>this site&rsquo;s</em> limit instead, your Jira site allows less than 500&nbsp;MB.</p>
+          <p class="ts-fix">Attach that file directly in Jira on each issue that needs it, and write the comment here as usual. If it is your site&rsquo;s limit, a Jira admin can raise it in <span class="ui">Settings &rarr; System &rarr; Attachments</span>.</p>
         </div>
         <div class="ts-item">
-          <p class="ts-msg">This send is too large. Your comments total <em>n</em>&nbsp;MB &mdash; over the 2048&nbsp;MB limit for one send. Remove some files, or send in smaller batches.</p>
-          <p class="ts-cause">The app caps a single send at <strong>2&nbsp;GB written into Jira in total</strong>, counted across every issue in the batch. A file is written once for every issue it lands on, so the total is file size &times; issue count &mdash; a 140&nbsp;MB video sent to 15 issues writes 2100&nbsp;MB. See <a href="/resources/documentation/bulkcomments/limits">Limits</a>. This is separate from the 150&nbsp;MB per-file ceiling &mdash; a batch can breach the total while every individual file is well inside its own limit.</p>
-          <p class="ts-fix">Split the batch. Send half the issues, then the rest &mdash; the total resets per send. Nothing was posted when the limit tripped, so there is nothing to clean up first. Remember that a file lands once per issue, so dropping issues from the selection cuts the total faster than shrinking the file does.</p>
+          <p class="ts-msg">This send is too large. The files in this send total 2.05&nbsp;GB, counting a copy on each issue. The limit is 2&nbsp;GB per send.</p>
+          <p class="ts-cause">One send can add <strong>2&nbsp;GB to Jira in total</strong>. Jira stores a copy of a file on every issue it goes to, so the total is file size &times; number of issues: a 140&nbsp;MB video sent to 15 issues is 2.05&nbsp;GB. See <a href="/resources/documentation/bulkcomments/limits">Limits</a>.</p>
+          <p class="ts-fix">Remove some files, or send to fewer issues at a time. The total starts again with each send. Nothing was posted, so there is nothing to clean up. If you need a higher limit, email <a href="mailto:contact@datapingo.com">contact@datapingo.com</a>.</p>
+        </div>
+        <div class="ts-item">
+          <p class="ts-msg">A file is missing. <em>file</em> on <em>PAY-412</em> won&rsquo;t be posted, because this browser didn&rsquo;t keep it with your draft.</p>
+          <p class="ts-cause">Files in a draft are kept in your browser for up to 7 days. A private window or a full disk can stop the browser from keeping them.</p>
+          <p class="ts-fix">Press <span class="ui">Cancel</span> and attach the file again. If you go ahead, the comment posts without it.</p>
         </div>
         <div class="ts-item">
           <p class="ts-msg">Jira did not finish attaching the files in time. Nothing was posted &mdash; try fewer issues, or a smaller file.</p>
-          <p class="ts-cause">The upload ran past the time the platform allows. Larger files across more issues multiply: the same file going to 25 issues is 25 uploads.</p>
-          <p class="ts-fix">Send to fewer issues in one pass, or shrink the file. Nothing was posted, so there is nothing to clean up before retrying.</p>
+          <p class="ts-cause">The upload ran past the time the app allows. The same file going to 25 issues is attached 25 times.</p>
+          <p class="ts-fix">Send to fewer issues at a time, or use a smaller file.</p>
         </div>
         <div class="ts-item">
           <p class="ts-msg">The upload stopped making progress and was abandoned. Nothing was posted &mdash; try a smaller file, or fewer issues.</p>
-          <p class="ts-cause">The transfer stalled rather than failed outright, usually a slow or interrupted connection.</p>
-          <p class="ts-fix">Check your connection and retry. Keep the tab open while a large send runs &mdash; closing it stops the upload.</p>
+          <p class="ts-cause">The upload stalled, usually because of a slow or interrupted connection.</p>
+          <p class="ts-fix">Check your connection and post again. Keep the tab open until the send is done. If you leave while files are going up, nothing is posted.</p>
         </div>
         <div class="ts-item">
           <p class="ts-msg">Your Jira site is out of storage, so <em>file</em> could not be attached. Free up space in Jira admin &rarr; Storage (or delete old attachments), then try again.</p>
-          <p class="ts-cause">This is Jira&rsquo;s own limit, not the app&rsquo;s. A file lands once on every issue you send to, so a 60&nbsp;MB video across 25 issues writes 1.5&nbsp;GB.</p>
-          <p class="ts-fix">Free space in Jira, or send to fewer issues. The confirmation before a large send shows the total it is about to write, so you can drop issues before anything is posted.</p>
+          <p class="ts-cause">This is Jira&rsquo;s own limit, not the app&rsquo;s. A 60&nbsp;MB video sent to 25 issues adds about 1.5&nbsp;GB.</p>
+          <p class="ts-fix">Free up space in Jira, or send to fewer issues. The confirmation before a large send shows how much it will add.</p>
         </div>
       </section>
 
@@ -250,89 +255,106 @@
         <h2>Permissions</h2>
         <p>The app acts as you. If Jira would refuse you, it refuses the app.</p>
         <div class="ts-item">
-          <p class="ts-msg">No permission to comment on this issue</p>
-          <p class="ts-cause">One or more selected issues sit in a project where your account cannot add comments.</p>
-          <p class="ts-fix">Remove those issues from the selection, or ask a project admin for the Add Comments permission. The rest of the batch is unaffected.</p>
+          <p class="ts-msg">You do not have permission to comment on this issue.</p>
+          <p class="ts-cause">The issue is in a space where your account cannot add comments.</p>
+          <p class="ts-fix">Ask a space admin for the Add Comments permission, or leave that issue out. The rest of the batch is unaffected.</p>
         </div>
         <div class="ts-item">
           <p class="ts-msg">You do not have permission to attach files to <em>PAY-412</em>.</p>
-          <p class="ts-cause">You can comment on the issue but not attach files to it &mdash; these are separate Jira permissions.</p>
-          <p class="ts-fix">Post the comment without the attachment, or ask for the Create Attachments permission on that project.</p>
+          <p class="ts-cause">You can comment on the issue but not attach files to it. These are separate Jira permissions. Files go up first, so nothing in the batch was posted.</p>
+          <p class="ts-fix">Remove the file from that issue&rsquo;s comment, or ask for the Create Attachments permission in that space. Then post again.</p>
         </div>
       </section>
 
       <section id="statuses" style="scroll-margin-top:100px;">
         <h2>Status changes</h2>
-        <p>Transitions come from each issue&rsquo;s own workflow, so what is available differs per issue.</p>
+        <p>The statuses you can pick come from each issue&rsquo;s own workflow, so they differ from issue to issue.</p>
         <div class="ts-item">
-          <p class="ts-msg">That status change needs a field this app can&rsquo;t set &mdash; do it in Jira</p>
-          <p class="ts-cause">The transition has a screen attached that requires input &mdash; a resolution, an assignee, a custom field.</p>
-          <p class="ts-fix">Move that issue in Jira, where the transition screen can be filled in. Its comment still posts normally from here.</p>
+          <p class="ts-msg">A status is greyed out in the menu, or: That status change needs a field this app can&rsquo;t set. Please do it in Jira.</p>
+          <p class="ts-cause">The workflow asks for a field before it allows the move. The app can fill in a resolution, which you choose on the card. It cannot fill in any other required field, such as an assignee or a custom field. Hover over the greyed-out status to see which one it needs.</p>
+          <p class="ts-fix">Change that issue&rsquo;s status in Jira. Its comment still posts from here.</p>
         </div>
         <div class="ts-item">
-          <p class="ts-msg">Moved in Jira since you picked it &mdash; reload and choose the status change again</p>
-          <p class="ts-cause">Somebody moved the issue between the moment you chose the transition and the moment you sent, so the transition you picked is no longer on the workflow from where the issue now sits.</p>
-          <p class="ts-fix">Reload the app and pick the status change again from where the issue is now. The comment on that issue is unaffected.</p>
+          <p class="ts-msg">Moved in Jira since you picked it. Reload and choose the status change again.</p>
+          <p class="ts-cause">Someone moved the issue after you picked the status, so that step no longer exists from where the issue is now.</p>
+          <p class="ts-fix">If the comment posted, change the status in Jira. If you were only changing the status, reload the app and pick it again.</p>
         </div>
         <div class="ts-item">
-          <p class="ts-msg"><em>n</em> status changes failed &mdash; the comments posted, change the status in Jira</p>
-          <p class="ts-cause">Two different things happened to one issue: the comment posted and the transition was refused.</p>
-          <p class="ts-fix">Move those issues in Jira. <strong>Retry will not pick them up, and that is deliberate</strong> &mdash; their comments are already in Jira, so re-running one would post its comment a second time. The rows name the issues, and each links straight to it.</p>
+          <p class="ts-msg">2 status changes failed, but the comments posted. Please change the status in Jira.</p>
+          <p class="ts-cause">The comments are in Jira, but Jira refused the status changes. The reason is under each row.</p>
+          <p class="ts-fix">Change those statuses in Jira. <strong>Retry leaves these issues alone on purpose</strong>, because their comments are already there. Each row has a link to its issue.</p>
+        </div>
+        <div class="ts-item">
+          <p class="ts-msg">Status not changed yet</p>
+          <p class="ts-cause">The status change is waiting for a comment on the same issue that did not post, or that Jira did not confirm. The app waits so that a request is not resolved without its reply.</p>
+          <p class="ts-fix">Use the retry button. Once the comment is in, the status changes too.</p>
         </div>
         <div class="ts-item">
           <p class="ts-msg">I need to take a send back</p>
-          <p class="ts-cause">There is no undo. A customer reply is emailed the moment it posts, so nothing could reliably take one back.</p>
-          <p class="ts-fix">Delete the comments on the issues in Jira. The results screen lists every issue the send touched, with a link to each one, so you have the record of what to remove. Two things cannot be reversed: an email that has already reached a customer, and a status transition &mdash; move those back in Jira yourself. The send guard is what prevents this: before anything posts it names how many customers will be emailed, how many comments post and across how many issues, and &mdash; when the send carries files &mdash; how much storage it will add.</p>
+          <p class="ts-cause">There is no undo. A customer reply is emailed as soon as it posts.</p>
+          <p class="ts-fix">Delete the comments in Jira. Each row of the results links to its comment, so open them before you press <span class="ui">Done</span>. Move any statuses back in Jira too. An email that has already reached a customer cannot be taken back, which is why the app <a href="/resources/documentation/bulkcomments/guide/step-3-send-the-batch#confirmation">asks you to confirm</a> before it sends one.</p>
         </div>
       </section>
 
       <section id="sending" style="scroll-margin-top:100px;">
         <h2>Sending</h2>
-        <p>What the footer counts and what stops a send from starting.</p>
+        <p>What stops a send from starting, and what to do when part of one does not go through.</p>
         <div class="ts-item">
-          <p class="ts-msg">Add a comment or a status change to at least one issue.</p>
-          <p class="ts-cause">Every selected issue still carries no badge, meaning nothing has been done to it yet, so there is nothing to send.</p>
-          <p class="ts-fix">Open an issue and give it a comment, an attachment or a status change. Any one of the three makes it ready; the footer count tells you how many are.</p>
+          <p class="ts-msg">The Post button is greyed out</p>
+          <p class="ts-cause">Either nothing is written yet, the details of the issues are still loading, or a message above the button is waiting for an answer.</p>
+          <p class="ts-fix">Write a comment, attach a file or pick a status on at least one issue. If there is a message above the button, answer that first.</p>
         </div>
         <div class="ts-item">
-          <p class="ts-msg">Maximum 25 issues per bulk post</p>
-          <p class="ts-cause">The selection is over the per-send ceiling.</p>
-          <p class="ts-fix">Send in batches of 25. The tray along the bottom of the Select step lets you drop issues with the &times; on each chip.</p>
+          <p class="ts-msg">Your message for all isn&rsquo;t on the requests yet.</p>
+          <p class="ts-cause">You wrote a message in the box for all requests but did not add it to the cards. Only what is on the cards gets posted.</p>
+          <p class="ts-fix">Press <span class="ui">Add to all</span> under the message, or close it with the <span class="ui">&times;</span>, then post.</p>
         </div>
         <div class="ts-item">
-          <p class="ts-msg">Some issues succeeded and some did not</p>
-          <p class="ts-cause">Each issue is tracked on its own, so a partial result is normal rather than a broken run. It has two causes: Jira refused the post (<span class="ui">failed</span>), or the send ran out of time before that issue was started (<span class="ui">not sent</span> &mdash; nothing was posted to it).</p>
-          <p class="ts-fix">Use the retry button on the results screen &mdash; it reads <span class="ui">Retry n failed</span>, <span class="ui">Retry n unsent</span> or <span class="ui">Send the remaining n</span> depending on what is left. It re-runs only issues where nothing was posted, and leaves everything already delivered alone.</p>
+          <p class="ts-msg">Selection is limited to 25</p>
+          <p class="ts-cause">One send takes 25 issues. If you ticked more in Jira&rsquo;s All work list, the first 25 are loaded and the app says how many were left out.</p>
+          <p class="ts-fix">Send in batches of 25. To make room, untick an issue or remove it with the <span class="ui">&times;</span> on its key above the count.</p>
         </div>
         <div class="ts-item">
-          <p class="ts-msg">Not sent &mdash; out of time</p>
-          <p class="ts-cause">A send gets 25 seconds from Atlassian before the run is stopped. The app stops <em>starting</em> new issues with time to spare and answers with what it has.</p>
-          <p class="ts-fix">Nothing was posted to those issues, so retrying is safe &mdash; the retry button covers them. If it keeps happening, the batch is heavy rather than broken: send in smaller groups, or attach fewer files per issue.</p>
+          <p class="ts-msg">Some issues posted and some did not</p>
+          <p class="ts-cause">Each issue has its own result, so this is normal. Either Jira refused the comment, and the row says why, or the send ran out of time before it reached that issue.</p>
+          <p class="ts-fix">Use the retry button on the results. It reads <span class="ui">Retry 2 failed</span>, <span class="ui">Send the remaining 3</span>, <span class="ui">Send the missing comment</span> or <span class="ui">Retry 4 unsent</span>, depending on what is left. It never posts a comment that is already in Jira.</p>
         </div>
         <div class="ts-item">
-          <p class="ts-msg">The send was interrupted, so we don&rsquo;t know which comments went through</p>
-          <p class="ts-cause">The connection dropped before any result came back, so the app genuinely cannot tell what landed. Some comments may already be in Jira.</p>
-          <p class="ts-fix"><strong>Check the issues in Jira before sending again</strong> &mdash; anything already posted would be posted twice. Send is held until you press <span class="ui">I&rsquo;ve checked &mdash; let me send</span>.</p>
+          <p class="ts-msg">Not sent, out of time</p>
+          <p class="ts-cause">Atlassian gives a send 25 seconds to post. The app stops starting new issues before that, so it can still tell you what was done.</p>
+          <p class="ts-fix">Nothing was posted to those issues, so press <span class="ui">Send the remaining</span>. If it keeps happening, send to fewer issues at a time, or attach fewer files.</p>
+        </div>
+        <div class="ts-item">
+          <p class="ts-msg">Not confirmed</p>
+          <p class="ts-cause">Jira never gave a clear answer about this comment, so it may already be posted.</p>
+          <p class="ts-fix">Press <span class="ui">Check and retry</span>. The app looks in Jira first and does not post the comment again if it is there. If it still cannot tell, open the issue and look.</p>
+        </div>
+        <div class="ts-item">
+          <p class="ts-msg">Jira&rsquo;s answer never arrived, so we don&rsquo;t know if <em>PAY-412</em> was posted. Check in Jira before you post again.</p>
+          <p class="ts-cause">The page was closed or the connection dropped while the comments were posting. The app checked in Jira by itself and could not be sure.</p>
+          <p class="ts-fix">Open the issue. If the comment is there, clear its text in the app. Then press <span class="ui">I&rsquo;ve checked, let me post</span>. If the app offers <span class="ui">Check again</span>, you can try that first.</p>
+        </div>
+        <div class="ts-item">
+          <p class="ts-msg">You already posted this comment on <em>PAY-412</em>. Posting again would send it twice.</p>
+          <p class="ts-cause">The app is open in more than one tab, and the same comment went out from another one. If the message says an issue <em>is being posted from another tab</em>, that tab is still working. Wait for it to finish.</p>
+          <p class="ts-fix">Press <span class="ui">Remove from here</span>. If you do want to send the same words again, press <span class="ui">Let me post again</span>.</p>
         </div>
       </section>
 
       <section id="license" style="scroll-margin-top:100px;">
         <h2>License</h2>
-        <p>The license is checked at the moment you send. Everything else &mdash; browsing issues, writing, reviewing an earlier send &mdash; keeps working either way.</p>
+        <p>The license matters only when you send. Browsing issues and writing keep working either way.</p>
         <div class="ts-item">
-          <p class="ts-msg">This site&rsquo;s license is no longer active. Bulk Comments is free for teams of 10 or fewer &mdash; renew on the Atlassian Marketplace.</p>
-          <p class="ts-cause">Atlassian reports this site&rsquo;s subscription as expired or cancelled. It is not about your own Jira permissions &mdash; sending is unavailable for everyone on the site until it is renewed. On a site of 10 users or fewer this usually means an evaluation ended: the free tier is a subscription of its own, and a trial does not roll into it automatically.</p>
-          <p class="ts-fix">A site admin opens the listing&rsquo;s <span class="ui">Pricing</span> tab and uses <span class="ui">Get it now</span>, which starts the subscription &mdash; at no cost for 10 users or fewer. <span class="ui">Apps &rarr; Manage apps</span> in Jira will not help here: it lists what is installed and has no subscribe control. Nothing you have written is lost &mdash; drafts survive &mdash; and the app re-checks when you come back to the tab, so the same send goes through with nothing to retype.</p>
+          <p class="ts-msg">This site&rsquo;s license is no longer active. Bulk Comments is free for teams of 10 or fewer.</p>
+          <p class="ts-cause">Atlassian reports this site&rsquo;s subscription as expired or cancelled. It is not about your own Jira permissions: nobody on the site can send until it is renewed. On a site of 10 users or fewer this usually means a trial ended. The free tier is a subscription of its own, and a trial does not turn into it automatically.</p>
+          <p class="ts-fix">A site admin opens the listing&rsquo;s <span class="ui">Pricing</span> tab and uses <span class="ui">Get it now</span>, which starts the subscription, at no cost for 10 users or fewer. <span class="ui">Apps &rarr; Manage apps</span> in Jira will not help here: it lists what is installed and has no subscribe control.</p>
         </div>
         <div class="ts-item">
-          <p class="ts-msg">The send button is greyed out, with &ldquo;This site&rsquo;s license is no longer active&rdquo; beside it.</p>
-          <p class="ts-cause">The same thing, said before you start rather than after. The button is disabled deliberately so you do not pick 25 issues and write 25 comments only to be refused at the end.</p>
-          <p class="ts-fix">Use <span class="ui">Renew on Marketplace &rarr;</span> beside the message, then return to this tab. If it is still disabled, reload once. Browsing and writing are never blocked; only the send itself is.</p>
+          <p class="ts-msg">The Post button is greyed out, with &ldquo;This site&rsquo;s license is no longer active&rdquo; above it.</p>
+          <p class="ts-cause">The same thing, shown on the writing screen before you send. The button stays off until the subscription is active.</p>
+          <p class="ts-fix">Press <span class="ui">Renew on Marketplace</span> beside the message, then return to this tab. The app checks again when you come back, and your comments are still there. If the button is still off, reload once.</p>
         </div>
       </section>
-
-
-
 
       <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkcomments/faq"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">FAQ</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/release-notes"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Release notes</span></a></nav>
     </div>

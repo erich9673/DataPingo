@@ -185,9 +185,9 @@
         <img src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/Bulk%20Comments%20for%20Jira%20(80%20x%2080%20px).png" alt="Bulk Comments for Jira" style="width:64px;height:64px;border-radius:14px;box-shadow:0 0 32px rgba(147,51,234,0.25);" width="192" height="192">
       </div>
       <h1 style="text-align:center;">Jira Service Management and Customer Service Management</h1>
-      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Only service and customer-service projects offer a choice of audience. Everywhere else the app posts one ordinary comment.</p>
+      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">On requests you choose who reads each comment: the customer, your team, or both with two comments. Everywhere else the app posts one ordinary comment.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v4.8.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v4.9.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -215,7 +215,7 @@
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-6-0">v4.6.0 — September 14, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 12 versions →</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-9-0">v4.9.0 — December 28, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 13 versions →</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
@@ -225,46 +225,45 @@
 
       <section id="audience" style="scroll-margin-top:100px;">
         <h2>Choose who reads it &mdash; internal note or customer reply</h2>
-        <p>On a Jira Service Management or Customer Service Management request, a comment is one of two different things. An <span class="ui">Internal</span> note is seen by agents only. A <span class="ui">Reply to customer</span> reaches the customer and emails them. They are never the same sentence, and on a batch of twenty-five that difference is the whole job.</p>
-        <p><strong>Every request starts on <span class="ui">Reply to customer</span>.</strong> That is the default because an agent bulk-commenting on a service project is usually answering customers, and an internal note is the exception. Switch a request to <span class="ui">Internal</span> and it stays there &mdash; the default is only ever applied to a request you have not decided on yet, so it cannot come back and undo your choice.</p>
-        <p>So every service-project composer carries the choice in its header. It is per request, not per send &mdash; one run can answer three customers and leave two notes for the team. Issues from Jira and Jira Product Discovery have no such distinction and show no control; their comments are simply comments.</p>
-        <p><strong>Yellow means internal, everywhere</strong> &mdash; the toggle, the tint on a comment box, the badges in comment history and the badges on the results screen. The accent colour is anything the customer receives. It is Jira&rsquo;s own convention in the service project issue view.</p>
+        <p>On a Jira Service Management or Customer Service Management request, a comment is one of two things. An <span class="ui">Internal note</span> is seen by agents only. A <span class="ui">Reply to customer</span> reaches the customer and emails them.</p>
+        <p>Every request card has three tabs above its box: <span class="ui">Internal note</span>, <span class="ui">Reply to customer</span> and <span class="ui">Both</span>. You choose per request, so one send can answer three customers and leave two notes for the team. Issues in Jira and ideas in Jira Product Discovery have no tabs, because their comments are simply comments.</p>
+        <p><strong>Every request starts on <span class="ui">Reply to customer</span>.</strong> Most comments on requests are answers to customers. Switch a request to <span class="ui">Internal note</span> and it stays there, including when you come back to a draft later. Switching between the two tabs brings your text along.</p>
+        <p><strong>Yellow means internal, everywhere:</strong> the box you write in, the labels in comment history and the labels on the results. A reply to the customer has no color. These are Jira&rsquo;s own colors. A blue outline only shows which request you are on.</p>
+        <p>To help you answer, each card shows the customer&rsquo;s name, who spoke last and the SLA. The customer&rsquo;s latest message is on the card when the details panel is closed, and in the panel when it is open.</p>
         <div class="doc-warning">
-          <p><strong>A reply to a customer cannot be taken back.</strong> The email is gone the moment it posts. This is why there is no undo, and why the confirmation before a send names exactly how many customers that send will reach &mdash; that number is the last thing you see before it goes.</p>
+          <p><strong>A reply to a customer cannot be taken back.</strong> The email leaves as soon as the reply posts. So before any send that emails a customer, the app lists each request with the customer&rsquo;s name and asks you to confirm. It asks before resolving requests too, because Jira usually emails the customer about that. See <a href="/resources/documentation/bulkcomments/guide/step-3-send-the-batch#confirmation">the confirmation</a>.</p>
         </div>
       </section>
       <section id="two-comments" style="scroll-margin-top:100px;">
         <h2>Put both on one request &mdash; a reply and a note</h2>
-        <p>Answering a customer usually leaves something to record that the customer should not read: what actually caused it, what you tried, what to watch next time. One request can carry both.</p>
-        <p><span class="ui">Add a second comment</span> sits at the foot of a service-project composer, naming the audience it will add &mdash; <span class="ui">internal note</span> on a composer set to reply to the customer, <span class="ui">reply to customer</span> on one set to internal. Press it and a second box opens beneath the first. Write them separately; they post together as one issue&rsquo;s work.</p>
-        <p><strong>The composer is stacked the way Jira will show it.</strong> Jira lists newest first, so the comment that posts <em>last</em> ends up on top. The upper box reads <span class="ui">posted last &middot; shows on top</span>, the lower one <span class="ui">posted first</span>.</p>
-        <p>To swap them, use <span class="ui">Move&nbsp;up</span> on the lower box. Both still post &mdash; it only changes which one ends up on top.</p>
-        <p>The second box is always the opposite audience to the first, so a pair can never drift into two comments that both go to the customer. Close it with the <span class="ui">&times;</span> on its header and the composer goes back to a single comment.</p>
-        <p><strong>On a composer carrying both, the <span class="ui">Internal</span> / <span class="ui">Reply to customer</span> toggle swaps the two comments, text and all</strong> &mdash; the same action as <span class="ui">Move up</span>, from the header. Your sentences travel with their audience; the toggle only decides which ends up on top.</p>
-        <p><strong>A composer written only in its second box still sends</strong> &mdash; the note posts as that issue&rsquo;s one comment, carrying its own audience.</p>
-        <p>This is why twenty-five issues can produce fifty comments. The cap the app enforces is on issues, not comments &mdash; see <a href="/resources/documentation/bulkcomments/limits">Limits</a>.</p>
-      
+        <p>Answering a customer often leaves something the customer should not read: what caused it, what you tried, what to watch next time. Pick the <span class="ui">Both</span> tab and a second box opens under the first. Write them separately and they post together.</p>
+        <figure class="doc-figure">
+          <img src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-04-both-light.webp" alt="One request, DR-40, on the Both tab: the customer&rsquo;s latest message at the top, the box for the reply to the customer under it, and the yellow internal note box below." width="3360" height="1828" loading="lazy" decoding="async">
+          <figcaption>One request, two comments: a reply for the customer and a note for the team.</figcaption>
+        </figure>
+        <p><strong>The boxes are in the order Jira will show them.</strong> Jira lists the newest comment first, so the one that posts last ends up on top. The upper box reads <span class="ui">posted last &middot; shows on top</span>, the lower one <span class="ui">posted first</span>. To swap them, press <span class="ui">Move&nbsp;up</span> on the lower box. Both still post.</p>
+        <p><strong>To go back to one comment, pick one of the other tabs.</strong> That tab&rsquo;s box stays. The other box is hidden and its text is kept but not posted. Pick <span class="ui">Both</span> again and it comes back.</p>
+        <p>You do not have to fill in both boxes. If only one has text, only that one posts, to the audience on its label.</p>
+        <p>This is how 25 requests can carry 50 comments. See <a href="/resources/documentation/bulkcomments/limits">Limits</a>.</p>
       </section>
 
       <section id="batch" style="scroll-margin-top:100px;">
         <h2>Working across the whole batch</h2>
-        <p>Two of the batch controls on the Comment step exist only for service projects, because only a request can carry a second, internal comment. Both name the number they will actually affect &mdash; on a mixed batch that is the service-project requests in it, not everything you picked.</p>
+        <p>Two buttons above the cards write one message for every request, and each box can also be copied to the others. In a batch that mixes requests with Jira issues or ideas, these go to the requests only.</p>
 
-        <h3 id="batch-notes" style="scroll-margin-top:100px;">Opening and removing internal notes</h3>
-        <ul>
-          <li><span class="ui">Add internal note to <em>n</em> requests</span> &mdash; opens a second, internal box on every request that can have one and does not already, ready to type into. <strong>It writes nothing for you</strong>; the boxes arrive empty so you can say something different on each.</li>
-          <li><span class="ui">Delete all internal notes</span> &mdash; the reverse. It takes the boxes away along with whatever is in them. <strong>It only asks twice when something is written in them</strong> &mdash; open a box on every request, change your mind, and one press closes them all, because there is nothing to lose.</li>
-        </ul>
-        <p><strong>Clearing is not the same as deleting.</strong> <span class="ui">Clear all comments &amp; status changes</span> empties your internal notes but leaves the boxes open, because it names comments and status changes and a box is neither. If you want the boxes gone, <span class="ui">Delete all internal notes</span> is the one.</p>
+        <h3 id="batch-notes" style="scroll-margin-top:100px;">One note or one reply for every request</h3>
+        <ol>
+          <li>Press <span class="ui">Add internal note for all</span> or <span class="ui">Add reply to customer for all</span>. A box opens above the cards.</li>
+          <li>Write the message and press <span class="ui">Add to all 4</span> (the button counts yours).</li>
+          <li>It is now on each card, where you can still change any one of them. Nothing is sent until you post.</li>
+        </ol>
+        <p><strong>Your own writing is safe.</strong> If some requests already have a reply or note, the app tells you how many and adds nothing until you choose to replace those or skip them. A request that has only the other kind of comment keeps it and gets both.</p>
+        <p>Changed your mind? The <span class="ui">&times;</span> on the box deletes the message and leaves the cards as they were. To empty the cards, press <span class="ui">Clear comments</span> twice. It clears every comment, note and file in the batch, and keeps your selection and your status changes.</p>
 
-        <h3 id="batch-copy" style="scroll-margin-top:100px;">Copying with two audiences</h3>
-        <p>A request can hold two comments and they are not interchangeable, so the <span class="ui">&bull;&bull;&bull;</span> menu carries <strong>one entry per audience</strong>:</p>
-        <ul>
-          <li><span class="ui">Copy this comment to <em>n</em> issues <em>(reply to customer only)</em></span> &mdash; the label says so explicitly, so it can never drop your customer-facing wording into somebody&rsquo;s internal note.</li>
-          <li><span class="ui">Copy this comment to <em>n</em> internal notes</span> &mdash; the same for the other half.</li>
-        </ul>
-        <p><strong>Neither action opens a box, and neither changes any composer&rsquo;s audience.</strong> A reply copies onto replies and a note onto notes, so copying can never turn an internal note into a customer email. That is also why the two counts usually differ from each other, and from the size of the batch.</p>
-        <p>The rest of the Comment step &mdash; the editor, the details panel, status changes &mdash; works the same on a request as anywhere else: see <a href="/resources/documentation/bulkcomments/guide/step-2-write-comments">Step&nbsp;2 &mdash; Comment</a>.</p>
+        <h3 id="batch-copy" style="scroll-margin-top:100px;">Copying one box to the others</h3>
+        <p>Once a box has text in it, it shows <span class="ui">Copy to all</span>. A reply is copied as a reply and a note as a note, so copying never turns an internal note into an email to a customer. It asks before it replaces anything, the same way.</p>
+        <p>It copies only between requests, never to a Jira issue or an idea. In a mixed batch the button shows how many it reaches, such as <span class="ui">Copy to 3</span>.</p>
+        <p>The rest of the screen, including the editor, the details panel and status changes, works the same on a request as anywhere else. If the workflow asks for a resolution when you resolve a request, you choose it on the card. See <a href="/resources/documentation/bulkcomments/guide/step-2-write-comments">Step&nbsp;2 &mdash; Comment</a>.</p>
       </section>
     <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkcomments/guide/step-3-send-the-batch"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Step 3 — Send</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/admin"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Admin guide</span></a></nav>
     </div>

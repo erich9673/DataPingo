@@ -148,7 +148,7 @@
     <div class="section-wrap page-content-max">
 
       <div style="background:var(--black-2);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:32px;">
-        <p style="color:var(--slate);margin:0;font-size:0.9rem;"><span class="meta-item"><strong style="color:var(--white);">Last Updated:</strong> December 10, 2026</span><span class="meta-sep"> &nbsp;&middot;&nbsp; </span><span class="meta-item"><strong style="color:var(--white);">Company:</strong> DataPingo</span></p>
+        <p style="color:var(--slate);margin:0;font-size:0.9rem;"><span class="meta-item"><strong style="color:var(--white);">Last Updated:</strong> December 28, 2026</span><span class="meta-sep"> &nbsp;&middot;&nbsp; </span><span class="meta-item"><strong style="color:var(--white);">Company:</strong> DataPingo</span></p>
       </div>
 
       <div style="background:var(--black-2);border:1px solid var(--teal-border);border-radius:12px;padding:24px;margin-bottom:40px;">
@@ -192,7 +192,7 @@
             <tr style="border-bottom:1px solid var(--border);">
               <td style="padding:14px 16px;color:var(--white);font-weight:600;vertical-align:top;"><a href="/products/bulk-comments" style="color:inherit;">Bulk Comments for Jira</a></td>
               <td data-label="Atlassian scopes" style="padding:14px 16px;color:var(--slate);vertical-align:top;"><span class="scope-list"><code>read:jira-work</code><span><code>write:jira-work</code> <span class="scope-flag">allowImpersonation</span></span><code>read:jira-user</code><code>storage:app</code></span></td>
-              <td data-label="Working data while an action runs" style="padding:14px 16px;color:var(--slate);vertical-align:top;">Files you attach are held in Atlassian's Forge Object Store until they are posted to each selected issue, then deleted; files that are never sent expire within one hour. The progress of each send is tracked until it completes. Writing uses impersonation so that large files, which finish uploading after you have moved on, are still posted as you.</td>
+              <td data-label="Working data while an action runs" style="padding:14px 16px;color:var(--slate);vertical-align:top;">Files you attach are held in Atlassian's Forge Object Store until they are posted to each selected issue, then deleted; files that are never sent expire within one hour. Files on a comment you have not posted yet are also kept with your draft in your own browser, for up to 7 days. For files over 80 MB the app also keeps a short progress record with no comment text in it, which expires after a day. Writing uses impersonation so that those large files, which a background job adds to Jira, are still posted as you.</td>
             </tr>
             <tr style="border-bottom:1px solid var(--border);">
               <td style="padding:14px 16px;color:var(--white);font-weight:600;vertical-align:top;"><a href="/products/issue-order" style="color:inherit;">Issue Order for Jira</a></td>

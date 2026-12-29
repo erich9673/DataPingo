@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
   <title>Bulk Comments for Jira — Step 3: Send</title>
-  <meta name="description" content="Step 3 of Bulk Comments for Jira: the send guard, the live counters, what each issue's result means, and how Retry re-runs only what did not land.">
+  <meta name="description" content="Step 3 of Bulk Comments for Jira: when the app asks you to confirm, what each issue's result means, and how Retry sends only what did not post.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/documentation/bulkcomments/guide/step-3-send-the-batch">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/resources/documentation/bulkcomments/guide/step-3-send-the-batch">
   <meta property="og:title" content="Bulk Comments for Jira — Step 3: Send">
-  <meta property="og:description" content="Step 3 of Bulk Comments for Jira: the send guard, the live counters, what each issue's result means, and how Retry re-runs only what did not land.">
+  <meta property="og:description" content="Step 3 of Bulk Comments for Jira: when the app asks you to confirm, what each issue's result means, and how Retry sends only what did not post.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-bulk-comments.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Bulk Comments for Jira — documentation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bulk Comments for Jira — Step 3: Send">
-  <meta name="twitter:description" content="Step 3 of Bulk Comments for Jira: the send guard, the live counters, what each issue's result means, and how Retry re-runs only what did not land.">
+  <meta name="twitter:description" content="Step 3 of Bulk Comments for Jira: when the app asks you to confirm, what each issue's result means, and how Retry sends only what did not post.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-bulk-comments.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -185,9 +185,9 @@
         <img src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/Bulk%20Comments%20for%20Jira%20(80%20x%2080%20px).png" alt="Bulk Comments for Jira" style="width:64px;height:64px;border-radius:14px;box-shadow:0 0 32px rgba(147,51,234,0.25);" width="192" height="192">
       </div>
       <h1 style="text-align:center;">Step 3 &mdash; Send</h1>
-      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">The send guard, the live counters, what each result row means, and how Retry decides what to re-run.</p>
+      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">When the app asks you to confirm, what happens while it posts, and what each result means.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v4.8.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v4.9.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -215,7 +215,7 @@
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-6-0">v4.6.0 — September 14, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 12 versions →</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-9-0">v4.9.0 — December 28, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-7-0">v4.7.0 — September 22, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 13 versions →</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
@@ -223,97 +223,102 @@
 
     <div class="doc-content">
       <figure class="doc-figure">
-          <img fetchpriority="high" src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-03-send-light.webp" alt="The Send step: eight of eight issues updated, with Updated, Sending and Failed counters above a row per issue &mdash; two badged SENT TO CUSTOMER and, where a note went with it, + INTERNAL. The only action is Done." width="3360" height="1828" decoding="async">
-          <figcaption>Send them all in one pass.</figcaption>
+          <img fetchpriority="high" src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-03-send-light.webp" alt="The results of a send: 10 comments posted, then 5 statuses changed. Nothing failed. Under it, one row per issue: the requests are labelled Internal or Sent to customer, the five stories say moved to Done, and every row has a View comment link. The button at the bottom is Done." width="3360" height="1828" decoding="async">
+          <figcaption>The results: what happened on each issue, with a link to each comment.</figcaption>
         </figure>
-      <p><strong>Everything posts in one pass, and every issue reports back on its own.</strong></p>
+      <p><strong>Everything posts in one pass, and every issue reports its own result.</strong> Press <span class="ui">Post 10 comments</span> (the button counts yours) and the app asks you to confirm if the send needs it, posts, then shows what happened. If the batch only moves issues, the button reads <span class="ui">Change 4 statuses</span>.</p>
 
       <section id="statuses" style="scroll-margin-top:100px;">
-        <h2>What each status means</h2>
-        <p>Every issue reports its own outcome rather than sharing one tick with the batch. These are all the values a row can take:</p>
+        <h2>What each result means</h2>
+        <p>The line at the top says how the send went as a whole. Under it, each issue has a row:</p>
         <table class="spec-table" style="margin:18px 0 20px;">
           <thead><tr><th>The row reads</th><th>What it means</th></tr></thead>
           <tbody>
-            <tr><td><span class="ui">Sending&hellip;</span></td><td>In flight. The counters above move with it.</td></tr>
-            <tr><td><span class="ui">Updated</span></td><td>The comment posted.</td></tr>
-            <tr><td><span class="ui">Status changed</span></td><td>The issue carried a status change and no comment, and it moved.</td></tr>
-            <tr><td><span class="ui">No change needed</span></td><td>The move you queued turned out to land on the status the issue was already in, so it was skipped. Nothing was written to the history and no automation was triggered &mdash; but it is reported rather than hidden, because you did ask for it.</td></tr>
-            <tr><td><span class="ui">Failed</span></td><td>Jira refused, and the row carries the reason Jira gave rather than a generic message.</td></tr>
-            <tr><td><span class="ui">Not sent &mdash; out of time</span></td><td>The send ran out of time before this issue was started. Nothing was posted to it.</td></tr>
+            <tr><td><span class="ui">Comment posted</span></td><td>The comment is in Jira. It reads <span class="ui">2 comments posted</span> when a request got both a reply and a note, and <span class="ui">Posted with 2 files</span> when files went with it.</td></tr>
+            <tr><td><span class="ui">moved to Done</span></td><td>The status changed too. Hover over it to see the status it came from.</td></tr>
+            <tr><td><span class="ui">already Done</span></td><td>The issue was already in the status you picked, so the move was skipped. Nothing was added to its history and no automation ran.</td></tr>
+            <tr><td><span class="ui">Status not changed</span></td><td>The comment posted, but Jira refused the status change. The reason is under the row.</td></tr>
+            <tr><td><span class="ui">Not confirmed</span></td><td>Jira never gave a clear answer, so the comment may or may not be there. See <a href="#not-confirmed">Not confirmed</a>.</td></tr>
+            <tr><td><span class="ui">Not sent, out of time</span></td><td>The send ran out of time before it reached this issue. Nothing was posted to it.</td></tr>
+            <tr><td>A sentence in red</td><td>Nothing was posted here, and the sentence says why, such as <em>You do not have permission to comment on this issue.</em></td></tr>
           </tbody>
         </table>
-        <p>The counters above the rows &mdash; <span class="ui">Updated</span>, <span class="ui">Sending</span>, <span class="ui">Failed</span>, and <span class="ui">Status failed</span> or <span class="ui">Not sent</span> when there are any &mdash; are running totals of the same values, and update live as the send goes.</p>
+        <p><strong>On a request, the row also says who can see the comment:</strong> <span class="ui">Sent to customer</span> or a yellow <span class="ui">Internal</span>, with <span class="ui">+ Internal</span> or <span class="ui">+ Sent to customer</span> for the second of two comments. The app reads this back from the comment Jira created, not from what you asked for. If the two ever disagree, the row says <span class="ui">visibility differs</span> and the line at the top tells you what to do.</p>
+        <p><span class="ui">View comment</span> opens the issue at that comment in a new tab. When a request got both, it opens the reply to the customer. A row with no new comment reads <span class="ui">View issue</span> or <span class="ui">View request</span> instead.</p>
       </section>
 
       <section id="confirmation" style="scroll-margin-top:100px;">
-        <h2>Send guard</h2>
-        <p>Some sends are worth a second look, so the <strong>send guard</strong> stops and describes the one you are about to make. Every line is counted from your actual batch, and lines with nothing to say do not appear.</p>
-        <p><strong>Two of the limits are refusals rather than warnings.</strong> A single file over <strong>150&nbsp;MB</strong> is rejected the moment you attach it, and a send that would write more than <strong>2&nbsp;GB</strong> into Jira is stopped here, before anything posts. Everything else the guard raises is a confirmation you can accept &mdash; see <a href="/resources/documentation/bulkcomments/limits">Limits</a> for every ceiling in one table.</p>
-
-        <p><strong>The send guard appears when any one of these is true:</strong></p>
+        <h2>The confirmation before a send</h2>
+        <p>A small send of internal notes or ordinary comments goes straight out. The app asks first when any one of these is true:</p>
         <ul>
+          <li>a <strong>customer will be emailed</strong>, at any batch size: by a reply, or because you are moving their request to a done status, which Jira usually emails them about</li>
           <li>the send reaches <strong>10 or more issues</strong></li>
-          <li>any comment in it <strong>@mentions</strong> someone &mdash; they are notified once per issue, so a mention across 25 issues is 25 notifications</li>
-          <li>the attachments come to <strong>50&nbsp;MB or more</strong>, which catches the send that is small in issue count and heavy in bytes</li>
-          <li>any comment is a <strong>reply to a customer</strong> &mdash; at any size, because that one cannot be taken back</li>
+          <li>a comment <strong>@mentions</strong> someone</li>
+          <li>the files come to <strong>50&nbsp;MB or more</strong>, or would add <strong>250&nbsp;MB or more</strong> to Jira once each issue has its copy</li>
+          <li>a <strong>file is missing</strong> from a draft you came back to, because the browser did not keep it</li>
         </ul>
 
-        <p><strong>What it tells you.</strong> The heading names the riskiest thing about the send: <span class="ui">Email 3 customers?</span> when any reply is customer-facing, <span class="ui">Post to 12 issues?</span> when none is, or <span class="ui">Move 4 issues?</span> when the batch is status changes only. Underneath, in order:</p>
+        <figure class="doc-figure">
+          <img src="/assets/img/Bulk%20Comments%20for%20Jira%20Assets/screens/bcj-06-confirm-light.webp" alt="The confirmation, titled Send 4 replies to customers?, listing four requests with each customer&rsquo;s name, and the buttons Cancel and Post and email." width="3360" height="1828" loading="lazy" decoding="async">
+          <figcaption>Each request and its customer, before anything is emailed.</figcaption>
+        </figure>
+
+        <p><strong>What it tells you.</strong> The title says what the send does: <span class="ui">Send 4 replies to customers?</span>, <span class="ui">Resolve 3 requests and email customers?</span>, <span class="ui">Post to 12 issues?</span> or <span class="ui">Move 12 issues?</span> Under it, only the lines that apply:</p>
         <ul>
-          <li><strong>The customers, first and in the warning colour</strong> &mdash; <em>&ldquo;3 replies are set to Reply to customer &mdash; those customers get them by email. This cannot be undone.&rdquo;</em> First because it is the only irreversible part: a comment can be deleted, the email has left.</li>
-          <li><strong>What posts, and under whose name</strong> &mdash; <em>&ldquo;14 comments post under your name across 9 issues. The other 11 are internal.&rdquo;</em> Comments and issues are different numbers once a request carries both halves.</li>
-          <li><strong>Watchers</strong> &mdash; everyone watching each issue is notified.</li>
-          <li><strong>Mentions</strong> &mdash; called out separately, because a mention notifies once <em>per issue</em>.</li>
-          <li><strong>The storage arithmetic, on a heavy send only</strong> &mdash; <em>&ldquo;Keep this tab open. This send adds 1350&nbsp;MB to Jira (150&nbsp;MB &times; 9 issues). Make sure you have room for 1350&nbsp;MB.&rdquo;</em> In practice this is the <strong>50&nbsp;MB</strong> line: a comment carrying 50&nbsp;MB or more of files gets it, whatever the issue count. A second rule catches small files spread far enough to write <strong>250&nbsp;MB or more into Jira</strong>. Confirming acknowledges both halves &mdash; that the comment carries files this large, and that your site has room for the multiplied total. Either threshold alone is enough, since a file uploads once however many issues it lands on but its storage multiplies. The &times; shows only when the issues carry the same files.</li>
-          <li><strong>Video</strong> &mdash; a note that Jira may take a minute to process it, so a grey placeholder does not read as a failure.</li>
-          <li><strong>What is being skipped</strong> &mdash; <em>&ldquo;3 issues with no comment &mdash; skipped.&rdquo;</em></li>
+          <li><strong>Who gets an email.</strong> Every request that emails a customer is listed with the name of the person who raised it, and <span class="ui">Reply to customer</span>, <span class="ui">Resolved</span> or <span class="ui">Reply + resolved</span>. Read the names: this is where a wrong one gets caught. Other people on the request may be emailed too, and they are not listed.</li>
+          <li><strong>What else posts</strong>, such as <em>The other 3 comments don&rsquo;t go to a customer.</em></li>
+          <li><strong>Who else is notified.</strong> Watchers on each issue, and anyone you @mention, once for each issue.</li>
+          <li><strong>How much it adds to Jira</strong>, on a send with a lot of files: <em>This send adds 360&nbsp;MB to Jira (60&nbsp;MB &times; 6 requests).</em></li>
+          <li><strong>What is left out:</strong> a missing file, or issues with nothing written.</li>
         </ul>
-        <p>The button repeats the number rather than saying &ldquo;Confirm&rdquo;: <span class="ui">Post 14 &mdash; email 3 customers</span>. <span class="ui">Cancel</span> takes focus, <kbd>Esc</kbd> closes, and tabbing stays inside &mdash; so the dangerous button is never the one your hands land on.</p>
+        <p>The button says what it does: <span class="ui">Post and email</span>, <span class="ui">Resolve and email</span>, <span class="ui">Post 12 comments</span> or <span class="ui">Change status</span>. The dialog opens on <span class="ui">Cancel</span>, so pressing Enter by habit sends nothing, and <kbd>Esc</kbd> closes it.</p>
 
         <div class="doc-warning">
-          <p><strong>A send over 2&nbsp;GB is refused rather than confirmed.</strong> The dialog changes to <span class="ui">This send is too large</span>, names your total against the limit, and offers only <span class="ui">Back to comments</span>. Nothing is posted &mdash; the send stops before it starts rather than failing halfway and leaving some issues done and some not.</p>
+          <p><strong>A send over 2&nbsp;GB is stopped here.</strong> The dialog reads <span class="ui">This send is too large</span>, shows your total against the limit, and offers only <span class="ui">Back to comments</span>. Nothing is posted. Remove some files or send in smaller batches, or email <a href="mailto:contact@datapingo.com">contact@datapingo.com</a> if you need a higher limit. A single file over 500&nbsp;MB is refused earlier, when you attach it. See <a href="/resources/documentation/bulkcomments/limits">Limits</a>.</p>
         </div>
       </section>
 
       <section id="the-send" style="scroll-margin-top:100px;">
-        <h2>After sending</h2>
-        <p><strong>You land here as soon as the upload starts, not when posting finishes</strong> &mdash; on a send carrying files the upload is most of the wait. It reads <span class="ui">Step 1 of 2 &middot; Uploading 3 of 8 &middot; 42 MB of 110 MB &middot; 4.1 MB/s &middot; ~0:16 left&hellip;</span>, then <span class="ui">Step 2 of 2 &middot; Adding to issues</span>, with <span class="ui">Cancel</span> under it throughout.</p>
+        <h2>While it posts, and after</h2>
+        <p><strong>Files go up first.</strong> The screen reads <span class="ui">Adding your files</span> and counts them: <span class="ui">Step 1 of 2: uploading</span>, then <span class="ui">Step 2 of 2: adding to issues</span>. You can press <span class="ui">Cancel</span> during this part. Files already added are taken back off the issues, and nothing is posted. The same happens if an upload fails.</p>
+        <p><strong>Then the comments post.</strong> The screen reads <span class="ui">Posting</span>, with a clock. Results for all the issues arrive together.</p>
         <div class="doc-tip">
-          <p><strong>Cancelling rolls back.</strong> Files already written to issues are removed again, so you are never left with attachments scattered across a dozen issues and no comment explaining them. The same rollback runs if part of the upload fails.</p>
+          <p><strong>Keep the tab open until it is done.</strong> Your browser asks before you close or reload it during a send, but clicking a link in Jira leaves without asking. If you leave while files are going up, nothing is posted. If you leave while comments are posting, see <a href="#left-early">what happens when you come back</a>.</p>
         </div>
-        <p>When the run finishes the heading names what the send actually did: <span class="ui">Comments posted</span>, or <span class="ui">Status changes applied</span> when the batch only moved issues, or <span class="ui">Issues updated</span> when it was a mix &mdash; and it tells you how long it took, down to <span class="ui">took 3m 05s</span>.</p>
-
-        
-        
-        <p>Alongside those, a service-project row carries the audience it reached, and a row whose issue also moved carries the move itself &mdash; named at both ends, <span class="ui">WAITING FOR SUPPORT &rarr; ESCALATED</span>, because afterwards the issue only shows where it ended up, so where it came from is precisely the part you can no longer look up.</p>
-        <p><strong>Retry names what is left</strong> &mdash; <span class="ui">Retry <em>n</em> failed</span>, <span class="ui">Send the remaining <em>n</em></span>, or <span class="ui">Retry <em>n</em> unsent</span> when there is some of each. It re-runs only issues where <em>nothing</em> was posted, which is why it skips an issue whose comment landed and whose status change was refused. <span class="ui">Done</span> clears the batch.</p>
-      
-        <p><strong>Every row says who saw it.</strong> On a service project a row carries <span class="ui">SENT TO CUSTOMER</span>, and adds <span class="ui">+ INTERNAL</span> when that request also carried a note &mdash; same colours as everywhere else.</p>
-        <p><strong>That badge is read back off the comment Jira created</strong>, not off what was requested &mdash; so the screen can tell you when the two disagree. A row can read <span class="ui">visibility differs</span>, or <span class="ui">+ Visibility unknown</span> where Jira did not report on a second comment. Rare, and shown rather than smoothed over.</p>
-        <p>Every row opens its issue: click the <span class="ui">issue key</span> or the <span class="ui">&#8599;</span> on the right and it opens in a new tab &mdash; scroll to the bottom of the issue to see the comment or the change that landed.</p>
+        <p>When it finishes, the title says what was done, such as <span class="ui">10 comments posted</span> or <span class="ui">4 statuses changed</span>, followed by anything that needs you and how long it took. <span class="ui">Done</span> takes you back to the list, or closes the window if you came from All work. Anything that did not post keeps its text and stays selected.</p>
         <div class="doc-tip">
-          <p><strong>Video takes a while to appear, and that is Jira.</strong> Each issue&rsquo;s copy is processed separately &mdash; roughly five to ten minutes for a 100&nbsp;MB file &mdash; and shows a grey box until it finishes. The files are already uploaded; nothing needs re-sending.</p>
+          <p><strong>Video takes a while to play, and that is Jira.</strong> Jira prepares each issue&rsquo;s copy separately, roughly 5 to 10 minutes for a 100&nbsp;MB file, and shows a grey box until then. The files are already uploaded, so nothing needs sending again.</p>
         </div>
         <div class="doc-warning">
-          <p><strong>There is no undo.</strong> By the time you could press it a customer&rsquo;s email has already gone. The send guard replaces it &mdash; see <a href="#confirmation">the send guard</a>.</p>
-          <p>To remove a comment after the fact, delete it on the issue in Jira. Deleting a customer-facing reply does not unsend the email.</p>
+          <p><strong>There is no undo.</strong> A customer&rsquo;s email has left by the time you could press it. That is why the app <a href="#confirmation">asks first</a>.</p>
+          <p>To remove a comment afterwards, delete it on the issue in Jira. Deleting a reply does not take back the email.</p>
         </div>
       </section>
 
       <section id="failures" style="scroll-margin-top:100px;">
         <h2>When something does not land</h2>
-        <p>Most sends finish with nothing in the <span class="ui">Failed</span> column. When part of one does not land, it is one of three things.</p>
+        <p><strong>Retry never posts a comment that is already in Jira.</strong> It sends only what is missing, and the button names it: <span class="ui">Retry 2 failed</span>, <span class="ui">Send the remaining 3</span>, <span class="ui">Send the missing comment</span>, or <span class="ui">Retry 4 unsent</span> for a mix. If one of the two comments on a request failed, only that one goes again.</p>
 
         <h3 id="status-refused" style="scroll-margin-top:100px;">The comment posted but the status change was refused</h3>
-        <p>A comment that posted and a transition Jira rejected are two different things, counted separately: <span class="ui"><em>n</em> status changes failed &mdash; the comments posted, change the status in Jira</span>.</p>
-        <p>The column is separate on purpose, because <strong>Retry never re-runs an issue whose comment already landed</strong> &mdash; that would post it twice. Make those moves in Jira instead.</p>
-        <p>The commonest cause is the issue moving in Jira after you picked it, so the transition no longer exists from where it now sits. The row says exactly that.</p>
+        <p>The line at the top says how many, and asks you to change those statuses in Jira. Retry leaves these issues alone, because their comments are already there.</p>
+        <p>The usual cause is that someone moved the issue after you picked the status, so that step no longer exists. The other is a workflow that asks for a field the app cannot fill in. A resolution is fine: you choose it on the card. Any other required field has to be filled in Jira.</p>
+        <p>It also works the other way round. If a reply or note does not post, the status change waits for it, so a request is never resolved without the reply that explains it.</p>
 
         <h3 id="out-of-time" style="scroll-margin-top:100px;">The send ran out of time, or was interrupted</h3>
-        <p>A send has a budget. Past it the app stops starting new issues and answers with what it has, marking the rest <span class="ui">Not sent &mdash; out of time</span>; nothing was posted to them. <strong>Retry</strong> covers those alongside anything that failed &mdash; a known partial result is safe to retry, which is what the budget buys.</p>
-        <p>If the connection drops and no result comes back at all, Send is held: <em>&ldquo;the send was interrupted, so we don&rsquo;t know which comments went through &mdash; check the issues in Jira before sending again&rdquo;</em>, until you press <span class="ui">I&rsquo;ve checked &mdash; let me send</span>.</p>
-                <p>When something does fail it is usually a permission change, or an issue that was moved or deleted while the batch was running &mdash; and the row carries the reason Jira returned.</p>
-        <p>If a retry keeps failing, <a href="/resources/documentation/bulkcomments/installation#support">tell us</a> &mdash; send the issue keys and the reason shown against each failed row.</p>
+        <p>Atlassian gives each send a fixed time. When it is nearly up, the app stops starting new issues and marks the rest <span class="ui">Not sent, out of time</span>. Nothing was posted to them, so press <span class="ui">Send the remaining</span>.</p>
+
+        <h3 id="not-confirmed" style="scroll-margin-top:100px;">Not confirmed</h3>
+        <p>Sometimes Jira saves a comment but its answer gets lost. The app then looks on the issue. If the comment is there, it is reported as posted. If the app cannot tell, the row reads <span class="ui">Not confirmed</span>, and anything else for that issue waits: the second comment and the status change.</p>
+        <p>Press <span class="ui">Check and retry</span>. The app looks in Jira again before it posts anything, so the customer does not get the same reply twice.</p>
+
+        <h3 id="left-early" style="scroll-margin-top:100px;">You left, or lost the connection, while it was posting</h3>
+        <p>Open the app again. It checks in Jira by itself, which can take up to a minute, and tells you what it found. Comments that were posted are cleared. Ones that were not are kept, ready to post. Status changes are not saved when the page closes, so check those in Jira.</p>
+        <p>If it cannot be sure, it asks you to look in Jira and holds the Post button until you press <span class="ui">I&rsquo;ve checked, let me post</span>. If a comment is already there, clear its text in the app first, or it will post twice.</p>
+
+        <h3 id="two-tabs" style="scroll-margin-top:100px;">The app is open in two tabs</h3>
+        <p>While one tab is posting on an issue, the other waits. If you already posted the same comment from another tab, the app says so and offers <span class="ui">Remove from here</span> or <span class="ui">Let me post again</span>. A different comment on the same issue goes out as normal.</p>
+
+        <p>If a retry keeps failing, <a href="/resources/documentation/bulkcomments/installation#support">tell us</a>, with the issue keys and the reasons shown on the results screen.</p>
       </section>
     <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkcomments/guide/comment-editor"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">The comment editor</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/guide/service-management"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Jira Service Management and Customer Service Management</span></a></nav>
     </div>
