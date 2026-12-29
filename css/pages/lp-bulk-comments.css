@@ -8,12 +8,12 @@
     body.lp main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
     /* Flex children with margin:auto shrink to their content; keep them full width. */
     body.lp > header, body.lp main > * { width: 100%; box-sizing: border-box; }
-    .lp-top { max-width: 1120px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; }
+    .lp-top { max-width: 1220px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; }
     .lp-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.05rem; }
     .lp-brand img { width: 30px; height: 30px; }
     .lp-roa { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: #579DFF; }
     .lp-roa svg { fill: currentColor; }
-    .lp-hero { position: relative; max-width: 1120px; margin: 0 auto; padding: 12px 32px 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 52px; align-items: center; }
+    .lp-hero { position: relative; max-width: 1220px; margin: 0 auto; padding: 12px 32px 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 52px; align-items: center; }
     .lp-hero::before { content: ''; position: absolute; inset: -120px 0 auto; height: 620px; pointer-events: none; z-index: -1;
       background: radial-gradient(ellipse 50% 60% at 30% 30%, rgba(79,82,230,0.26), transparent 70%); }
     .lp-app { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 0.9rem; font-weight: 600; color: #D8B4FE; }
@@ -47,7 +47,7 @@
        tabs, the yellow internal note, the confirmation and the results. The
        colours are the app's own dark theme, so blue here is Jira's, not ours.
        Opens on a finished frame, then replays. */
-    .hv-fit { width: 100%; max-width: 620px; margin-left: auto; position: relative; user-select: none; }
+    .hv-fit { container: bcdemo / inline-size; width: 100%; max-width: 620px; margin-left: auto; position: relative; user-select: none; }
     .cd { position: relative; background: #1B1C1F; border: 1px solid var(--pp-line, rgba(192,132,252,0.5)); overflow: hidden;
       border-radius: 16px; box-shadow: 0 26px 60px rgba(0,0,0,0.5); color: #CECFD2; text-align: left; }
     .cd em { font-style: normal; }
@@ -171,23 +171,30 @@
       .cd-cursor { display: none; }
       .cd *, .cd { transition: none !important; animation: none !important; }
     }
-    @media (max-width: 520px) {
-      /* The app drops to one column too: no dot rail, and the header wraps. */
-      .cd-strip, .cd-head .opt, .cd-card .cd-sla, .cd-chip, .cd-lab { display: none; }
-      .cd-menu { left: 14px; }
-      .cd-card .cd-lz { font-size: 0.56rem; }
-      /* Status drops to its own line, as it does in the app, so titles stay whole. */
+    /* Sized by the demo's own width, not the window's: beside the headline it
+       can be narrower on a laptop than on a phone. */
+    @container bcdemo (max-width: 600px) {
+      .cd-head { flex-wrap: wrap; }
+      /* SLA and status drop to their own line, as in the app, so titles stay whole. */
       .cd-top { flex-wrap: wrap; row-gap: 5px; position: relative; padding-right: 14px; }
       .cd-gap { flex: 0 0 100%; height: 0; margin-top: -5px; }
-      .cd-gap + .cd-lz, .cd-sla + .cd-lz { margin-left: 20px; }
+      .cd-gap + .cd-lz, .cd-gap + .cd-sla { margin-left: 20px; }
       .cd-title { max-width: calc(100% - 118px); white-space: normal; line-height: 1.3; }
       .cd-top .cd-x { position: absolute; right: 0; top: 2px; }
-      .cd-f.note .cd-lab { display: inline-flex; font-size: 0; gap: 0; }
       .cd-said { white-space: normal; }
-      .cd-rows .cd-view { display: none; }
       .cd-rows li { flex-wrap: wrap; row-gap: 5px; }
-      .cd-rows .tt { flex: 1 1 60%; }
-      .cd-rows .u { flex: 0 0 100%; padding-left: 21px; }
+      .cd-rows .tt { flex: 1 1 calc(100% - 90px); white-space: normal; }
+      .cd-rows .u { padding-left: 21px; }
+      .cd-rows .cd-view { margin-left: auto; }
+    }
+    @container bcdemo (max-width: 470px) {
+      /* The app drops to one column too: no dot rail. */
+      .cd-strip, .cd-head .opt, .cd-card .cd-sla, .cd-chip, .cd-lab, .cd-rows .cd-view { display: none; }
+      .cd-menu { left: 14px; }
+      .cd-card .cd-lz { font-size: 0.56rem; }
+      .cd-sla + .cd-lz { margin-left: 20px; }
+      .cd-f.note .cd-lab { display: inline-flex; font-size: 0; gap: 0; }
+      .cd-rows .u { flex: 0 0 100%; }
       .cd-stat { font-size: 0.62rem; }
       .cd-post::after { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; transform: translateY(-50%); height: 44px; }
     }
