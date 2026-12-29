@@ -187,7 +187,7 @@
       <h1 style="text-align:center;">Jira Service Management and Customer Service Management</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">On requests you choose who reads each comment: the customer, your team, or both with two comments. Everywhere else the app posts one ordinary comment.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v4.10.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v4.11.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -215,7 +215,7 @@
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-10-0">v4.10.0 — December 28, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-9-0">v4.9.0 — December 28, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-8-0">v4.8.0 — September 22, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 14 versions →</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/release-notes/v4-11-0">v4.11.0 — December 28, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-10-0">v4.10.0 — December 28, 2026</a><a href="/resources/documentation/bulkcomments/release-notes/v4-9-0">v4.9.0 — December 28, 2026</a><a class="doc-tree-more" href="/resources/documentation/bulkcomments/release-notes">All 15 versions →</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
@@ -227,7 +227,7 @@
         <h2>Choose who reads it &mdash; internal note or customer reply</h2>
         <p>On a Jira Service Management or Customer Service Management request, a comment is one of two things. An <span class="ui">Internal note</span> is seen by agents only. A <span class="ui">Reply to customer</span> reaches the customer and emails them.</p>
         <p>Every request card has three tabs above its box: <span class="ui">Internal note</span>, <span class="ui">Reply to customer</span> and <span class="ui">Both</span>. You choose per request, so one send can answer three customers and leave two notes for the team. Issues in Jira and ideas in Jira Product Discovery have no tabs, because their comments are simply comments.</p>
-        <p><strong>Every request starts on <span class="ui">Reply to customer</span>.</strong> Most comments on requests are answers to customers. Switch a request to <span class="ui">Internal note</span> and it stays there, including when you come back to a draft later. <span class="ui">Clear comments</span> puts every request in the batch back on <span class="ui">Reply to customer</span>. Switching between the two tabs brings your text along.</p>
+        <p><strong>Every request starts on <span class="ui">Reply to customer</span>.</strong> Most comments on requests are answers to customers. Switch a request to <span class="ui">Internal note</span> and it stays there, including when you come back to a draft later. <span class="ui">Clear comments</span> leaves it there too. Switching between the two tabs brings your text along.</p>
         <p><strong>Yellow means internal, everywhere:</strong> the box you write in, the labels in comment history and the labels on the results. A reply to the customer has no color. These are Jira&rsquo;s own colors. A blue outline only shows which request you are on.</p>
         <p>To help you answer, each card shows the customer&rsquo;s name, who spoke last and the SLA. The customer&rsquo;s latest message is on the card when the details panel is closed, and in the panel when it is open.</p>
         <div class="doc-warning">
@@ -258,7 +258,7 @@
           <li>It is now on each card, where you can still change any one of them. Nothing is sent until you post.</li>
         </ol>
         <p><strong>Your own writing is safe.</strong> If some requests already have a reply or note, the app tells you how many and adds nothing until you choose to replace those or skip them. A request that has only the other kind of comment keeps it and gets both.</p>
-        <p>Changed your mind? The <span class="ui">&times;</span> on the box deletes the message and leaves the cards as they were. If you closed it by mistake, press <span class="ui">Undo delete</span> above the cards. To empty the cards, press <span class="ui">Clear comments</span> twice. It clears every comment, note and file in the batch, and keeps your selection and your status changes. Requests that were on <span class="ui">Internal note</span> go back to <span class="ui">Reply to customer</span>, so pick <span class="ui">Internal note</span> again where you need it.</p>
+        <p>Changed your mind? The <span class="ui">&times;</span> on the box deletes the message and leaves the cards as they were. If you closed it by mistake, press <span class="ui">Undo delete</span> above the cards. To empty the cards, press <span class="ui">Clear comments</span> twice. It clears every comment, note and file in the batch, and keeps your selection, your status changes, and which requests are on <span class="ui">Internal note</span>.</p>
 
         <h3 id="batch-copy" style="scroll-margin-top:100px;">Copying one box to the others</h3>
         <p>Once a box has text in it, it shows <span class="ui">Copy to all</span>. A reply is copied as a reply and a note as a note, so copying never turns an internal note into an email to a customer. It asks before it replaces anything, the same way.</p>

@@ -53,6 +53,7 @@
           path: 'release-notes', title: 'Release notes',
           blurb: 'Every version, newest first.',
           children: [
+            { path: 'release-notes/v4-11-0', title: 'v4.11.0 \u2014 December 28, 2026', blurb: 'Clear comments keeps your internal notes internal. Requests set to Internal note stay that way when you clear a batch and write it again.' },
             { path: 'release-notes/v4-10-0', title: 'v4.10.0 \u2014 December 28, 2026', blurb: 'Bulk Comments now appears under Queues in Customer Service Management spaces, as it already does in Jira Service Management.' },
             { path: 'release-notes/v4-9-0', title: 'v4.9.0 \u2014 December 28, 2026', blurb: 'A new design that looks and works like Jira, built around service requests: reply to many at once, with each customer\u2019s details beside you.' },
             { path: 'release-notes/v4-8-0', title: 'v4.8.0 \u2014 September 22, 2026', blurb: 'Yellow now means internal everywhere in the app, matching Jira Service Management\u2019s own convention, and the comment history colours are fixed.' },
