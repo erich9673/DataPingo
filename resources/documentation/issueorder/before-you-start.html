@@ -246,7 +246,7 @@
 <p>If the site&rsquo;s subscription isn&rsquo;t active, the app says so as soon as it opens, from either way in: <span class="ui">Issue Order needs an active subscription on this site. Ask your Jira admin to subscribe to Issue Order for Jira on the Atlassian Marketplace.</span> Nothing loads until the subscription is active again. Issues you have already ordered stay exactly where they are, because the order is Jira&rsquo;s own Rank.</p>
 
 <h3 id="uninstalling" style="scroll-margin-top:100px;">Uninstalling</h3>
-<p>Uninstall from <strong>Manage apps</strong> in Jira&rsquo;s app settings. There is nothing to clean up in Jira or anywhere else, because the app stores nothing of its own.</p>
+<p>Uninstall from <strong>Manage apps</strong> in Jira&rsquo;s app settings. There is nothing to clean up in Jira, because the app stores nothing on a server.</p>
 <ul>
 <li><strong>What you saved stays.</strong> Every order you saved is Jira&rsquo;s own Rank, so the epic&rsquo;s child list, boards and backlogs keep it. Parent and priority changes you saved stay too.</li>
 <li><strong>Each person&rsquo;s browser may keep a few small entries</strong>: the last space they opened, their Show, Hide done and Numbers choices, the priority lanes&rsquo; record of new issues, and, if they left changes unsaved, a draft of them (issue keys, priority names and sort names, never summaries). None of it ever leaves that browser. While the app is installed, an unsaved draft is dropped after 14 days; after uninstalling, these entries stay until the browser&rsquo;s site data is cleared.</li>
@@ -255,7 +255,7 @@
 <p>For technical support, feature requests, or general questions about Issue Order for Jira:</p>
 <ul>
 <li><strong>Email:</strong> <a href="mailto:support@datapingo.com">support@datapingo.com</a></li>
-<li><strong>Response Time:</strong> Within one business day</li>
+<li><strong>Response Time:</strong> Within 4 business hours if the app or a core feature stops working, otherwise within 1 business day (<a href="/sla">SLA</a>)</li>
 <li><strong>Support Scope:</strong> App functionality and technical issues</li>
 </ul>
 
@@ -480,7 +480,7 @@
 <ul>
 <li><strong>Your switches:</strong> <span class="ui">Hide done</span> and <span class="ui">Numbers</span>.</li>
 <li><strong>Your Show level and the last space you opened</strong> on the Apps page, for each Jira site.</li>
-<li><strong>For priority lanes,</strong> when you last looked at each list and which new issues you have placed (issue keys only).</li>
+<li><strong>For priority lanes,</strong> a time for each list (when lanes first opened it, or when you last chose Keep where they are) and the keys of issues you have placed or dragged into it since then.</li>
 <li><strong>The unsaved-changes safety net.</strong> While you have unsaved changes, the app keeps them (issue keys, priority names and sort names, never summaries) for each site, Jira account and starting point: a space on the Apps page, or the issue the pop-up opened on.</li>
 </ul>
 <p>The safety net is what lets a closed tab, a reload or a crash cost you nothing. Come back and a banner reads <span class="ui">You left unsaved changes here <em>n</em> minutes ago.</span>, with <span class="ui">Restore unsaved changes</span> and <span class="ui">Discard them</span>. Restoring puts your changes back where they still fit; where a list changed in Jira since, only your own moves go back. The kept copy is cleared when you save, discard or leave without saving, and dropped after 14 days.</p>

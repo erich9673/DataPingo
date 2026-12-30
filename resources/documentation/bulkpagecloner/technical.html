@@ -271,7 +271,7 @@
             <tr><td><strong>Runs on Atlassian</strong></td><td>Yes — verified by Atlassian. The app runs entirely on Atlassian infrastructure with no external data egress, and is data residency compliant.</td></tr>
             <tr><td><strong>Data Storage</strong></td><td>Forge storage — no external servers, data stays in Atlassian cloud</td></tr>
             <tr><td><strong>Themes</strong></td><td>Light &amp; dark, matched to your Confluence theme</td></tr>
-            <tr><td><strong>Personal data</strong></td><td>The app keeps no user records. Forge storage holds a short-lived page list cache and a temporary snapshot of the page you are cloning, deleted when the run finishes (and after 7 days at most) &mdash; page titles, space keys and page content. If a source page carries an <span class="ui">@mention</span>, that markup travels with the copy exactly as it would in any Confluence copy. No external egress is declared, so nothing reaches a DataPingo server, and uninstalling removes everything the app stored.</td></tr>
+            <tr><td><strong>Personal data</strong></td><td>The app keeps no user records. Forge storage holds a short-lived page list cache and a temporary snapshot of the page you are cloning, deleted when the run finishes (or set to expire after 7 days if you leave before then) &mdash; page titles, labels, space names and keys, IDs, dates and page content, including the account IDs of anyone @mentioned on the page. The page list is saved under your Atlassian account ID. If a source page carries an <span class="ui">@mention</span>, that markup travels with the copy exactly as it would in any Confluence copy. No external egress is declared, so nothing reaches a DataPingo server. If you uninstall the app, Atlassian deletes anything it still has stored 28 days later.</td></tr>
             <tr><td><strong>Current Version</strong></td><td>10.3.0</td></tr>
             <tr><td><strong>Last Updated</strong></td><td>November 2026</td></tr>
           </tbody>
@@ -293,7 +293,7 @@
           <li><code>write:page:confluence</code> — create the new pages.</li>
           <li><code>read:label:confluence</code> — read the source page's labels so they carry across to every copy.</li>
           <li><code>write:confluence-content</code> — used by Confluence's own copy API, which copies attachments, macros and page properties server-side.</li>
-          <li><code>storage:app</code> — the app's own storage on Atlassian's platform. Holds a temporary snapshot of the page you are cloning (deleted when the run finishes, 7 days at most) and a short-lived cache of your page list (reused for 5 minutes, set to expire after an hour). It stays inside Atlassian — nothing is sent to DataPingo.</li>
+          <li><code>storage:app</code> — the app's own storage on Atlassian's platform. Holds a temporary snapshot of the page you are cloning (deleted when the run finishes, or set to expire after 7 days if you leave before then) and a short-lived cache of your page list (reused for 5 minutes, set to expire after an hour). It stays inside Atlassian — nothing is sent to DataPingo.</li>
         </ul>
         <div class="doc-tip">
           <p><strong>No admin rights needed.</strong> The app acts as you and can only ever see and create pages you already have access to. It does not request space administration or site administration permissions.</p>
@@ -309,7 +309,7 @@
           <li><strong>Reporting a security issue:</strong> <a href="mailto:security@datapingo.com">security@datapingo.com</a></li>
           <li><strong>Data Storage:</strong> All app data is stored in Atlassian Forge Storage — no data is sent to or stored on external DataPingo servers</li>
           <li><strong>Media Handling:</strong> Pages are cloned through Confluence's own server-side copy, so attachments, labels and page properties move inside Atlassian's infrastructure — never through an external server DataPingo operates</li>
-          <li><strong>Customer information:</strong> We receive customer details only through the Atlassian Marketplace. We do not sell, distribute or share that information.</li>
+          <li><strong>Customer information:</strong> We get licensing contacts from the Atlassian Marketplace, and we keep what you send us yourself, such as a support request. We do not sell it. Our <a href="/privacy">Privacy Policy</a> lists the providers that help us handle it.</li>
           <li><strong>GDPR status:</strong> Atlassian has approved our declaration that DataPingo is <strong>neither a data controller nor a data processor</strong> under the GDPR with reference to this app. The listing also declares that DataPingo is <strong>neither a business nor a service provider</strong> under the CCPA for it, and that a data processing agreement is not applicable. Verify it yourself on the <a href="https://marketplace.atlassian.com/apps/2754913942/bulk-page-cloner-for-confluence?tab=privacy-and-security" target="_blank" rel="noopener">Privacy &amp; Security tab</a> of the Marketplace listing.</li>
           <li><strong>Compliance:</strong> Follows Atlassian security standards and the Forge platform security framework</li>
         </ul>

@@ -1329,6 +1329,19 @@ body.page-404 .nav-actions { display: block; margin-left: auto; }
 }
 .scope-list > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 @media (min-width: 641px) { .stack-table td:has(> .scope-list) { min-width: 300px; } }
+/* /security#apps on wider screens: app name and scopes on top, then the text
+   at full width, so long entries stay readable. */
+@media (min-width: 641px) {
+  .app-table thead { display: none; }
+  .app-table, .app-table tbody, .app-table tr, .app-table td { display: block; }
+  .app-table tr { padding: 14px 4px; }
+  .app-table td { padding: 6px 16px !important; }
+  .app-table td[data-label]::before {
+    content: attr(data-label); display: block; margin-bottom: 6px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate);
+  }
+  .app-table .scope-list { flex-flow: row wrap; }
+}
 
 /* Legal-page date line: on phones put "Last Updated" and "Company" on their
    own lines instead of wrapping with a stray separator dot at a line end. */
@@ -1408,3 +1421,18 @@ form input, form select, form textarea { scroll-margin-top: 120px; }
 /* The round cookie button steps aside while a full-screen menu is open */
 body:has(.mobile-menu.open) .iubenda-tp-btn,
 body:has(.doc-sheet:not([hidden])) .iubenda-tp-btn { display: none !important; }
+
+/* Cookie banner on phones: category switches side by side and the buttons on
+   one row, so it covers less of the first screen. Every choice and all of
+   iubenda's wording stay; only the spacing changes. The buttons may wrap,
+   because turning a switch on swaps in a longer "Save and continue". */
+@media (max-width: 640px), (max-width: 1023px) and (max-height: 500px) {
+  #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-rationale .iubenda-banner-content { padding: 12px 48px 4px 16px !important; }
+  #iubenda-cs-banner#iubenda-cs-banner .iubenda-granular-controls-container { display: flex !important; flex-flow: row nowrap !important; gap: 8px; margin: 0 16px !important; padding: 12px 0 !important; background: none !important; }
+  #iubenda-cs-banner#iubenda-cs-banner .iubenda-granular-controls-container .iub-toggle-checkbox.granular-control-checkbox { flex: 1 1 0 !important; flex-direction: column !important; align-items: center !important; gap: 5px; width: auto !important; min-width: 0; padding: 0 !important; border: 0 !important; background: none !important; }
+  #iubenda-cs-banner#iubenda-cs-banner .iubenda-granular-controls-container .iub-toggle-checkbox label { margin: 0 !important; text-align: center; }
+  #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group { flex-flow: row wrap !important; margin: 0 13px 10px !important; }
+  #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group-custom,
+  #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group-consent { display: contents !important; }
+  #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group button { flex: 1 1 26% !important; width: auto !important; min-width: max-content !important; margin: 6px 3px !important; padding: 8px 6px !important; white-space: nowrap; }
+}
