@@ -768,6 +768,14 @@
       "destination": "/resources/documentation/issueorder/release-notes.html"
     },
     {
+      "source": "/resources/documentation/issueorder/release-notes/v2-2-0",
+      "destination": "/resources/documentation/issueorder/release-notes/v2-2-0.html"
+    },
+    {
+      "source": "/resources/documentation/issueorder/release-notes/v2-2-0/",
+      "destination": "/resources/documentation/issueorder/release-notes/v2-2-0.html"
+    },
+    {
       "source": "/resources/documentation/issueorder/release-notes/v2-1-0",
       "destination": "/resources/documentation/issueorder/release-notes/v2-1-0.html"
     },

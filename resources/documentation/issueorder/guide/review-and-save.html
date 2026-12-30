@@ -192,7 +192,7 @@
       <h1 style="text-align:center;">Review and save</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">See every change before it reaches Jira, take back what you don't want, and save it all in one go.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v2.1.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v2.2.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -219,14 +219,14 @@
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-2-0">v2.2.0 — December 30, 2026</a><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
     </aside>
 
     <div class="doc-content">
-<figure class="doc-figure"><img src="/assets/img/Issue Order Assets/review.webp" alt="Review shows only the changes. The header reads Draft &middot; 2 changes with Show everything, Sort&hellip; and Move to&hellip; are greyed, and the line above the outline reads 2 changes, not saved yet. &times; undoes one. Under Checkout redesign, Ship to beta is 1.1, the old 1.6 struck through, with Moved up from 1.6, and a faint line reads SHOP-13 Review with support, moved to 4.4 in SHOP-4. Under Gift cards, Review with support is 4.4, the old 1.5 struck through, with From SHOP-1 Checkout redesign." width="1568" height="427" loading="lazy" decoding="async"><figcaption>Review shows only what you changed, and where each issue was.</figcaption></figure>
+<figure class="doc-figure"><img src="/assets/img/Issue Order Assets/2.2/review.webp" alt="Review shows only the changes. The header reads Draft &middot; 2 changes with Show everything, Move to&hellip; is greyed out, and the line above the outline reads 2 changes, not saved yet. Undo takes one back. Under Checkout redesign, Ship to beta is 1.1, the old 1.6 struck through, with Moved up from 1.6 and Undo, and a faint line reads SHOP-13 Review with support, moved to 4.4 in SHOP-4. Under Gift cards, Review with support is 4.4, with Moved here from SHOP-1 Checkout redesign and Undo." width="2000" height="903" loading="lazy" decoding="async"><figcaption>Review shows only what you changed, and where each issue was.</figcaption></figure>
 
 <p><strong>Nothing changes in Jira until you press <span class="ui">Save changes</span>.</strong> Every drag, <span class="ui">Move to&hellip;</span>, sort and priority-lane change in Issue Order for Jira is a draft. Each one is marked in the outline where it happens, Review shows just your changes, and one save writes them all.</p>
 
@@ -234,23 +234,23 @@
 
 <section id="the-draft" style="scroll-margin-top:100px;">
 <h2>The draft</h2>
-<p>With your first change, the draft shows <span class="ui">Draft &middot; <em>n</em> changes</span> beside <span class="ui">Discard</span> and <span class="ui">Save changes</span>: at the top of the Apps page, or in the footer of the <span class="ui">Reorder child issues</span> pop-up. With nothing staged it reads <span class="ui">No changes</span>, and both buttons are off.</p>
+<p>With your first change, the draft shows <span class="ui">Draft &middot; <em>n</em> changes</span> beside <span class="ui">Discard</span> and <span class="ui">Save changes</span>: at the top of the Apps page, or in the footer of the pop-up on an issue. With nothing staged it reads <span class="ui">No changes</span>, and both buttons are off.</p>
 <p>The count is the issues you moved, plus one for each priority change. Issues that only shift because another one moved get a new number but aren&rsquo;t counted, so dragging one issue to the top counts one, and a sort counts each issue it really moves.</p>
 <p>The draft is yours alone: nobody else sees it until you save. In the pop-up it holds everything you change there, also after the breadcrumb takes you out to the whole space. On the Apps page it belongs to one space, and switching space asks first (see <a href="#leaving">Leaving with unsaved changes</a>).</p>
 </section>
 
 <section id="marks" style="scroll-margin-top:100px;">
 <h2>How changes are marked</h2>
-<p>A change reads like a correction on a printed page: the new number in blue, the old one struck through, and a short note on the row.</p>
+<p>A change reads like a correction on a printed page: the new number in blue, the old one struck through, and a short note on the row with <span class="ui">Undo</span> beside it. The notes go on the issues you moved, not on the ones that shifted to make room.</p>
 <table class="spec-table">
 <thead><tr><th>The row shows</th><th>What it means</th></tr></thead>
 <tbody>
-<tr><td>A new number in blue, the old one struck through</td><td>The issue&rsquo;s new place, and its place in Jira&rsquo;s order now. Numbers show while <span class="ui">Numbers</span> is ticked.</td></tr>
+<tr><td>A new number in blue, the old one struck through</td><td>The issue&rsquo;s new place, and its place in Jira&rsquo;s order now. Numbers show while <span class="ui">Numbers</span> is ticked in the <span class="ui">View</span> menu.</td></tr>
 <tr><td><span class="ui">Moved up from 1.6</span> &nbsp;/&nbsp; <span class="ui">Moved down from 1.1</span></td><td>You moved it within its own list. With <span class="ui">Numbers</span> unticked, the note is just <span class="ui">Moved up</span> or <span class="ui">Moved down</span>.</td></tr>
-<tr><td><span class="ui">From SHOP-1 Checkout redesign</span></td><td>It&rsquo;s moving in from another epic or parent.</td></tr>
-<tr><td><span class="ui">Was without an epic</span> &nbsp;/&nbsp; <span class="ui">Moved out of SHOP-1</span> &nbsp;/&nbsp; <span class="ui">Was under <em>key</em></span></td><td>It&rsquo;s getting an epic; it&rsquo;s losing its epic (it now shows under <span class="ui">Without an epic</span>); or it&rsquo;s leaving an epic in another space.</td></tr>
+<tr><td><span class="ui">Moved here from SHOP-1 Checkout redesign</span></td><td>It&rsquo;s moving in from another epic or parent.</td></tr>
+<tr><td><span class="ui">Moved here, had no epic before</span> &nbsp;/&nbsp; <span class="ui">Moved out of SHOP-1 Checkout redesign</span></td><td>It&rsquo;s getting an epic; or it&rsquo;s losing its epic, and now shows under <span class="ui">Without an epic</span>.</td></tr>
 <tr><td>A faint line, such as <span class="ui">SHOP-13 Review with support, moved to 4.4 in SHOP-4</span></td><td>Where an issue left. Several leaving for the same place share one line: <span class="ui">2 issues moved to SHOP-4 Gift cards</span>.</td></tr>
-<tr><td><span class="ui">Its child issues sorted by priority, 3 moved</span>, on an epic&rsquo;s row</td><td>You sorted that epic&rsquo;s list. The issues the sort moved get blue numbers, but no note and no struck-through number of their own. A sort of the epics shows in the header instead, such as <span class="ui">Epics sorted by priority</span>, and a sort of <span class="ui">Without an epic</span> on its heading. A sort of an issue&rsquo;s sub-tasks puts the same note, <span class="ui">Its child issues sorted by &hellip;</span>, on that issue&rsquo;s row. In the pop-up, a sort of the issue&rsquo;s own list shows above the outline: <span class="ui">Child issues of SHOP-1 sorted by priority</span>.</td></tr>
+<tr><td><span class="ui">Its child issues sorted by priority, 3 moved</span>, on an epic&rsquo;s row</td><td>You sorted that epic&rsquo;s list. The issues the sort moved get blue numbers, but no note and no struck-through number of their own. In the epic&rsquo;s own pop-up, which has no row for the epic, the note shows above the outline: <span class="ui">Child issues of SHOP-1 sorted by priority</span>.</td></tr>
 <tr><td><span class="ui">Priority Low &rarr; High</span></td><td>You dragged it into another priority lane, so its priority changes too. Its priority icon already shows the new one. See <a href="/resources/documentation/issueorder/guide/priority-lanes">Priority lanes</a>.</td></tr>
 <tr><td>A note in red</td><td>Jira refused this change at the last save, and it&rsquo;s still in your draft. See <a href="#partial">When some changes can&rsquo;t be saved</a>.</td></tr>
 </tbody>
@@ -261,27 +261,27 @@
 <section id="undo" style="scroll-margin-top:100px;">
 <h2>Take back a change</h2>
 <ul>
-<li><strong>The <span class="ui">&times;</span> at the end of a note</strong> (<span class="ui">Undo this change</span>) takes back that issue&rsquo;s change. It goes back to its old place and parent, and keeps its old priority.</li>
-<li><strong>The <span class="ui">&times;</span> on a faint line</strong> brings back the issues that left from there.</li>
-<li><strong>The <span class="ui">&times;</span> on a sort&rsquo;s note</strong> puts that list back in Jira&rsquo;s order. Issues you moved into it stay in it.</li>
+<li><strong><span class="ui">Undo</span> beside a note</strong> takes back that issue&rsquo;s change. It goes back to its old place and parent, and keeps its old priority.</li>
+<li><strong><span class="ui">Undo</span> on a faint line</strong> brings back the issues that left from there, with their old priorities.</li>
+<li><strong><span class="ui">Undo</span> beside a sort&rsquo;s note</strong> puts that list back in Jira&rsquo;s order. Issues you moved into it stay in it. (Right after a sort, <span class="ui">Undo</span> in the status line does something else: it puts back the order you had just before.)</li>
 <li><strong>From the keyboard</strong>, a row&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu (<kbd>Shift</kbd>+<kbd>F10</kbd>) has <span class="ui">Undo this change</span> or <span class="ui">Undo the sort</span> on rows that have one.</li>
 <li><strong><kbd>&#8984;</kbd>+<kbd>Z</kbd></strong> (<kbd>Ctrl</kbd>+<kbd>Z</kbd> on Windows) undoes your last change, up to 100 steps back. <kbd>&#8984;</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>&#8984;</kbd>+<kbd>Y</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd>) redoes it. They leave the draft alone while you type in Find or a pop-up.</li>
 </ul>
-<p>Undo only reaches the draft. Its history starts afresh after each save and each refresh, and nothing undoes a save.</p>
+<p>All of these reach only the draft, and the history starts afresh after each save and each refresh. To take back changes that are already in Jira, see <a href="#undo-a-save">Undo and Redo after a save</a>.</p>
 </section>
 
 <section id="review" style="scroll-margin-top:100px;">
 <h2>Review your changes</h2>
-<p>Click <span class="ui">Draft &middot; <em>n</em> changes</span>; its hint reads <span class="ui">Review</span>. The outline then shows only the rows you changed, the faint lines where issues left, and the epics they sit under. A line above it says <span class="ui"><em>n</em> changes, not saved yet. &times; undoes one.</span> The hint turns to <span class="ui">Show everything</span>: click it to see the whole outline again.</p>
+<p>Click <span class="ui">Draft &middot; <em>n</em> changes</span>; its hint reads <span class="ui">Review</span>. The outline then shows only the rows you changed, the faint lines where issues left, and the epics they sit under. A line above it says <span class="ui"><em>n</em> changes, not saved yet. Undo takes one back.</span> The hint turns to <span class="ui">Show everything</span>: click it to see the whole outline again.</p>
 <p>In Review you can undo, save or discard, but not make new changes:</p>
 <ul>
 <li>A drag doesn&rsquo;t start, and the status line says <span class="ui">Show everything to drag issues again. In Review you can undo changes or save.</span></li>
-<li><span class="ui">Sort&hellip;</span> and <span class="ui">Move to&hellip;</span> are off.</li>
+<li><span class="ui">Move to&hellip;</span> is off, and the <span class="ui">&uarr;</span> <span class="ui">&darr;</span> buttons are gone.</li>
 <li>A row&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu offers only <span class="ui">Open in a new tab</span> and its undo items.</li>
-<li>Find and <span class="ui">Show</span> have no effect until you click <span class="ui">Show everything</span>.</li>
+<li>Find, the <span class="ui">Status</span> and <span class="ui">Assignee</span> filters, and the <span class="ui">Expand</span> and <span class="ui">Collapse</span> buttons have no effect until you click <span class="ui">Show everything</span>.</li>
 </ul>
 <p>Review ends by itself when you undo the last change. In the pop-up it shows what&rsquo;s under the issue on screen. If you also changed things elsewhere in the space, it adds <span class="ui">Some are outside SHOP-1.</span> with <span class="ui">See them in the whole space</span>.</p>
-<div class="doc-tip"><p>With <span class="ui">Hide done</span> ticked, a change to a done issue doesn&rsquo;t show in Review. Untick it to see every change.</p></div>
+<div class="doc-tip"><p>With <span class="ui">Hide done</span> ticked in the <span class="ui">View</span> menu, a change to a done issue doesn&rsquo;t show in Review. Untick it to see every change.</p></div>
 </section>
 
 <section id="discard" style="scroll-margin-top:100px;">
@@ -304,12 +304,42 @@
 <p>While it saves, you can&rsquo;t edit, discard, refresh, switch space or close the pop-up.</p>
 
 <h3 id="saved" style="scroll-margin-top:100px;">When it&rsquo;s done</h3>
-<p>The status line says <span class="ui">Saved <em>n</em> changes. Boards and backlogs show this order too.</span> The marks clear and the draft reads <span class="ui">No changes</span>. In the pop-up, <span class="ui">Close</span> then refreshes the issue, so Jira&rsquo;s own child list shows the new order straight away where Jira allows it, or the next time it loads.</p>
-<p>There is no undo after a save. To go back, move the issues back and save again.</p>
+<p>The status line says <span class="ui">Saved <em>n</em> changes. Boards and backlogs show this order too.</span>, with <span class="ui">Undo</span> beside it. The marks clear and the draft reads <span class="ui">No changes</span>. In the pop-up, <span class="ui">Close</span> then refreshes the issue, so Jira&rsquo;s own child list shows the new order straight away where Jira allows it, or the next time it loads.</p>
+<p>Changed your mind? See <a href="#undo-a-save">Undo and Redo after a save</a>.</p>
 
 <h3 id="keep-the-tab-open" style="scroll-margin-top:100px;">Keep the tab open</h3>
 <p>Issue Order has no server of its own: your browser makes every call to Jira, so a save runs only while the tab, or the pop-up, stays open. Close it part way and the save stops there. Changes already written stay in Jira; the rest aren&rsquo;t made. Your browser may warn you before you leave while a save runs, but browsers can skip that warning for an app shown inside Jira.</p>
 <p>The copy of your draft in this browser is still there, so opening the app in the same place offers it back (see <a href="#safety-net">below</a>). Restoring puts back what still applies to the order Jira has now. Save again to finish.</p>
+</section>
+
+<section id="undo-a-save" style="scroll-margin-top:100px;">
+<h2>Undo and Redo after a save</h2>
+<p><strong>Click <span class="ui">Undo</span> beside <span class="ui">Saved <em>n</em> changes.</span> to take that save back in Jira.</strong> It starts at once. It&rsquo;s a save of its own: it runs as you, needs the same permissions, makes the same checks first, and shows in each issue&rsquo;s History. Keep the tab open until it&rsquo;s done.</p>
+<p>The status line then says <span class="ui">Undone. <em>n</em> changes taken back in Jira.</span>, with <span class="ui">Redo</span> beside it. <span class="ui">Redo</span> saves the same changes again (<span class="ui">Saved <em>n</em> changes again.</span>), and <span class="ui">Undo</span> comes back.</p>
+
+<h3 id="undo-a-save-restores" style="scroll-margin-top:100px;">What it puts back</h3>
+<ul>
+<li><strong>Put back:</strong> the order inside each list you changed, the epic or parent of each issue you moved, and any priority the save changed.</li>
+<li><strong>Not exactly put back:</strong> an issue&rsquo;s place among other epics&rsquo; issues on a board or backlog. The list it belongs to is back in its old order, but the issues around it there can differ.</li>
+</ul>
+
+<h3 id="undo-a-save-limits" style="scroll-margin-top:100px;">How long it&rsquo;s there</h3>
+<p>Undo covers the last save only, one step back. It stays until something else takes its place in the status line:</p>
+<ul>
+<li>It goes when you make a new change, even one you then undo or discard.</li>
+<li>It goes when you press <span class="ui">Refresh from Jira</span>, or when the app has another message to show there.</li>
+<li>It goes when you close the pop-up, switch space, or reload or leave the page.</li>
+<li>Going to look at the board in another tab and coming back doesn&rsquo;t remove it.</li>
+</ul>
+<p>It isn&rsquo;t offered when part of the save failed, when the new order couldn&rsquo;t be read back from Jira, or when something can&rsquo;t be put back exactly, such as an issue that had no priority before the save. Then move the issues back yourself and save again.</p>
+
+<h3 id="undo-a-save-changed" style="scroll-margin-top:100px;">If Jira has changed since</h3>
+<p>Undo and Redo don&rsquo;t write over someone else&rsquo;s work. If the order, the issues in one of those lists, or a priority the save set has changed in Jira since, nothing is written:</p>
+<ul>
+<li>What still fits goes in your draft, to check and save yourself: <span class="ui">Jira has changed since, so nothing was undone yet. What still fits is in your draft: review it, then Save changes.</span> A priority someone has changed since is left out.</li>
+<li>If nothing fits any more, you see <span class="ui">Jira has changed since, so that can&rsquo;t be undone any more. Nothing was changed.</span></li>
+</ul>
+<p>If Jira refuses part of an undo, the status line says <span class="ui">Only part of that was undone.</span> and what couldn&rsquo;t be put back stays in your draft, as with <a href="#partial">any other save</a>.</p>
 </section>
 
 <section id="partial" style="scroll-margin-top:100px;">
@@ -329,10 +359,10 @@
 <tr><td><span class="ui">Order only partly saved.</span> &hellip; <span class="ui">The rest is still in your draft.</span></td><td>Some of the list&rsquo;s rank calls went through before one failed, or Jira didn&rsquo;t keep the order they set.</td></tr>
 <tr><td><span class="ui">Order not saved: it changed in Jira during the save, so it was left as it is. Your order is still in the draft; save again to use it.</span></td><td>Someone re-ranked that list in the moments between the check and the write. The app leaves their change in place; saving again puts your order on top of it.</td></tr>
 <tr><td><span class="ui">Order didn&rsquo;t fully stick: another list in this save shares issues with it. It&rsquo;s still in your draft; save again.</span></td><td>Two lists in one save share issues, such as an epic in its space&rsquo;s epics and under an initiative, and the later one moved them.</td></tr>
-<tr><td><span class="ui">Priority not changed:</span> and the reason</td><td>Jira refused the new priority, which needs the Edit issues permission in the issue&rsquo;s space. The reason is worded as for an order: <span class="ui">Jira didn&rsquo;t let you reorder these issues&hellip;</span> means Jira didn&rsquo;t let you edit the issue (the Schedule issues part doesn&rsquo;t apply), and after <span class="ui">Jira refused the new order. Jira said:</span> Jira&rsquo;s own words are about the priority.</td></tr>
+<tr><td><span class="ui">Priority not changed:</span> and the reason</td><td>Jira refused the new priority, which needs the Edit issues permission in the issue&rsquo;s space. The reason is usually Jira&rsquo;s own words, after <span class="ui">Jira said:</span>.</td></tr>
 </tbody>
 </table>
-<p>Deal with the reason, then press <span class="ui">Save changes</span> again; Review lists what&rsquo;s left. If Jira took the changes but the app couldn&rsquo;t read them back, it says <span class="ui">Saved, but the new order couldn&rsquo;t be read back from Jira, so every list was reloaded.</span>, and only what failed stays in the draft. Every message, with what to do: <a href="/resources/documentation/issueorder/troubleshooting">Help and support</a>.</p>
+<p>Deal with the reason, then press <span class="ui">Save changes</span> again; Review lists what&rsquo;s left. If Jira took the changes but the app couldn&rsquo;t read them back, it says <span class="ui">Saved, but the new order couldn&rsquo;t be read back from Jira, so every list was loaded again.</span> If some changes failed too, it starts <span class="ui">Saved what Jira accepted, but&hellip;</span> and says how many stay in your draft, and why. If the connection dropped before anything was written, it says <span class="ui">Nothing was saved.</span>, the reason, and <span class="ui">Your changes are still in your draft.</span> Every message, with what to do: <a href="/resources/documentation/issueorder/troubleshooting">Help and support</a>.</p>
 </section>
 
 <section id="changed-in-jira" style="scroll-margin-top:100px;">
@@ -350,7 +380,7 @@
 
 <section id="safety-net" style="scroll-margin-top:100px;">
 <h2>Unsaved changes are kept in your browser</h2>
-<p>While you have unsaved changes, the app keeps a copy in this browser: the staged changes and the lists they were made on, as issue keys, priority names and sort names, never summaries. The copy is kept per Jira site, per person, and per place you opened the app: a space on the Apps page, or an issue&rsquo;s pop-up. A closed tab, a reload or a crash doesn&rsquo;t lose your work.</p>
+<p>While you have unsaved changes, the app keeps a copy in this browser: the staged changes and the lists they were made on, as issue keys, priority names and sort names. The copy is kept per Jira site, per person, and per place you opened the app: a space on the Apps page, or an issue&rsquo;s pop-up. A closed tab, a reload or a crash doesn&rsquo;t lose your work.</p>
 <p>Open the app in the same place again and a banner says <span class="ui">You left unsaved changes here <em>5 minutes ago</em>.</span> Choose:</p>
 <ul>
 <li><span class="ui">Restore unsaved changes</span>. The status line says <span class="ui">Restored. <em>n</em> changes, still not saved: Review shows them.</span> If a list changed in Jira since, only your own moves go back on it, and the line adds <span class="ui"><em>n</em> lists had changed in Jira since, so only your own moves went back there.</span> If none of it fits any more, you see <span class="ui">Those changes no longer fit: Jira has changed since. Nothing was restored.</span></li>

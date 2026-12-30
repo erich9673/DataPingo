@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
+  <title>Issue Order for Jira — Release notes v2.2.0</title>
+  <meta name="description" content="Issue Order for Jira 2.2.0: status and assignee filters, an entry on the epic, up and down buttons, Undo after a save, and a simpler Sort.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://datapingo.com/resources/documentation/issueorder/release-notes/v2-2-0">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://datapingo.com/resources/documentation/issueorder/release-notes/v2-2-0">
+  <meta property="og:title" content="Issue Order for Jira — Release notes v2.2.0">
+  <meta property="og:description" content="Issue Order for Jira 2.2.0: status and assignee filters, an entry on the epic, up and down buttons, Undo after a save, and a simpler Sort.">
+  <meta property="og:site_name" content="DataPingo">
+  <meta property="og:image" content="https://datapingo.com/assets/img/og-issue-order.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Issue Order for Jira — documentation.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Issue Order for Jira — Release notes v2.2.0">
+  <meta name="twitter:description" content="Issue Order for Jira 2.2.0: status and assignee filters, an entry on the epic, up and down buttons, Undo after a save, and a simpler Sort.">
+  <meta name="twitter:image" content="https://datapingo.com/assets/img/og-issue-order.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/aurora.min.css">
+  <link rel="stylesheet" href="/css/docs.min.css">
+  <script type="text/javascript" src="https://embeds.iubenda.com/widgets/2c5853ca-02d6-4d0f-abc9-99800b8bbcb6.js"></script>
+  <script src="/js/analytics.min.js"></script>
+  <style>
+    
+    .btn-secondary--purple {
+      border-color: rgba(167,139,250,0.45) !important;
+      color: #A78BFA !important;
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://datapingo.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://datapingo.com/resources/documentation"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Issue Order for Jira",
+      "item": "https://datapingo.com/resources/documentation/issueorder"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Release notes",
+      "item": "https://datapingo.com/resources/documentation/issueorder/release-notes"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "v2.2.0",
+      "item": "https://datapingo.com/resources/documentation/issueorder/release-notes/v2-2-0"
+    }
+  ]
+}
+  </script>
+</head>
+<body data-doc-product="issueorder">
+<a class="skip-link" href="#main">Skip to main content</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-THVHPGSR" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+<!-- NAVBAR -->
+<header>
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="/" class="logo-link" aria-label="DataPingo home">
+        <img src="/assets/Company Logo/DataPingo logo_LOGO A3.png" alt="DataPingo logo" class="nav-logo" width="128" height="128">
+        <span class="logo-wordmark">DataPingo</span>
+      </a>
+      <div class="nav-links" role="menubar">
+        <div class="dropdown" role="none">
+          <span class="nav-link" role="menuitem" aria-haspopup="true" tabindex="0">Products &#x25BE;</span>
+          <div class="dropdown-content" role="menu" aria-label="Products">
+            <span class="dropdown-group dropdown-group--jira" aria-hidden="true">Jira</span>
+            <a href="/products/bulk-comments" role="menuitem" aria-label="Bulk Comments for Jira">Bulk Comments</a>
+            <a href="/products/issue-order" role="menuitem" aria-label="Issue Order for Jira">Issue Order</a>
+            <span class="dropdown-group dropdown-group--confluence" aria-hidden="true">Confluence</span>
+            <a href="/products/bulk-page-cloner" role="menuitem" aria-label="Bulk Page Cloner for Confluence">Bulk Page Cloner</a>
+            <a href="/products/page-order" role="menuitem" aria-label="Page Order for Confluence">Page Order</a>
+          </div>
+        </div>
+        <div class="dropdown" role="none">
+          <span class="nav-link" role="menuitem" aria-haspopup="true" tabindex="0">Company &#x25BE;</span>
+          <div class="dropdown-content" role="menu">
+            <a href="/company/about-us" role="menuitem">About Us</a>
+            <a href="/company/careers" role="menuitem">Careers</a>
+            <a href="/company/contact" role="menuitem">Contact</a>
+          </div>
+        </div>
+        <div class="dropdown" role="none">
+          <span class="nav-link" role="menuitem" aria-haspopup="true" tabindex="0">Partners &#x25BE;</span>
+          <div class="dropdown-content" role="menu">
+            <a href="/partners/become-a-solution-partner" role="menuitem">Become a Solution Partner</a>
+            <a href="/partners/become-a-marketing-partner" role="menuitem">Become a Marketing Partner</a>
+          </div>
+        </div>
+        <div class="dropdown" role="none">
+          <span class="nav-link" role="menuitem" aria-haspopup="true" tabindex="0">Resources &#x25BE;</span>
+          <div class="dropdown-content" role="menu">
+            <a href="/resources/blog" role="menuitem">Updates &amp; Blogs</a>
+            <a href="/resources/use-cases" role="menuitem">Use Cases</a>
+            <a href="/resources/documentation" role="menuitem">Documentation</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="https://marketplace.atlassian.com/apps/101065922/issue-order-for-jira" target="_blank" rel="noopener" class="btn-nav-primary">View on Marketplace</a>
+      </div>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true"><rect y="0" width="18" height="2" rx="1" fill="currentColor"/><rect y="6" width="14" height="2" rx="1" fill="currentColor"/><rect y="12" width="18" height="2" rx="1" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation" aria-modal="true">
+    <nav>
+      <div class="mobile-menu-header">
+        <span class="mobile-menu-wordmark">DataPingo</span>
+        <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">&#x2715;</button>
+      </div>
+      <div class="mobile-menu-body">
+    <div class="mobile-nav-section">
+      <div class="mobile-nav-label">Products</div>
+      <div class="mobile-nav-sublabel mobile-nav-sublabel--jira">Jira</div>
+      <a href="/products/bulk-comments" class="mobile-nav-link" aria-label="Bulk Comments for Jira">Bulk Comments</a>
+      <a href="/products/issue-order" class="mobile-nav-link" aria-label="Issue Order for Jira">Issue Order</a>
+      <div class="mobile-nav-sublabel mobile-nav-sublabel--confluence">Confluence</div>
+      <a href="/products/bulk-page-cloner" class="mobile-nav-link" aria-label="Bulk Page Cloner for Confluence">Bulk Page Cloner</a>
+      <a href="/products/page-order" class="mobile-nav-link" aria-label="Page Order for Confluence">Page Order</a>
+    </div>
+    <div class="mobile-nav-section">
+      <div class="mobile-nav-label">Company</div>
+      <a href="/company/about-us" class="mobile-nav-link">About Us</a>
+      <a href="/company/careers" class="mobile-nav-link">Careers</a>
+      <a href="/company/contact" class="mobile-nav-link">Contact</a>
+    </div>
+    <div class="mobile-nav-section">
+      <div class="mobile-nav-label">Partners</div>
+      <a href="/partners/become-a-solution-partner" class="mobile-nav-link">Become a Solution Partner</a>
+      <a href="/partners/become-a-marketing-partner" class="mobile-nav-link">Become a Marketing Partner</a>
+    </div>
+    <div class="mobile-nav-section">
+      <div class="mobile-nav-label">Resources</div>
+      <a href="/resources/blog" class="mobile-nav-link">Updates &amp; Blogs</a>
+      <a href="/resources/use-cases" class="mobile-nav-link">Use Cases</a>
+      <a href="/resources/documentation" class="mobile-nav-link">Documentation</a>
+    </div>
+    </div>
+    <div class="mobile-menu-footer">
+    <a href="https://marketplace.atlassian.com/apps/101065922/issue-order-for-jira" target="_blank" rel="noopener" class="mobile-cta">
+      View on Marketplace
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+    </div>
+  </nav>
+</div>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="page-hero">
+    <div class="section-wrap">
+      <p class="section-tag page-hero-eyebrow"><a href="/resources/documentation/issueorder" style="color:inherit;text-decoration:none">ISSUE ORDER FOR JIRA</a></p>
+      <div style="display:flex;align-items:center;gap:16px;justify-content:center;margin-bottom:20px;">
+        <img src="/assets/img/Issue Order Assets/Issue Order for Jira icon.png" alt="Issue Order for Jira" style="width:64px;height:64px;border-radius:14px;box-shadow:0 0 32px rgba(124,92,230,0.25);" width="160" height="160">
+      </div>
+      <h1 style="text-align:center;">Release notes v2.2.0</h1>
+      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Filter by status or assignee, start from the epic itself, and undo a save.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
+        <span class="doc-hero-badge">v2.2.0 &mdash; Latest</span>
+        <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
+          <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
+          Runs on Atlassian
+        </span>
+        <span class="doc-hero-badge">Atlassian Forge</span>
+        <span class="doc-hero-badge">Jira Cloud</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two-column doc layout -->
+  <div class="doc-layout">
+
+    <aside class="doc-sidebar">
+      <p class="doc-toc-heading">Documentation</p>
+      <nav class="doc-toc doc-toc--pages">
+        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/before-you-start">Before you start</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/before-you-start#installation">Installation</a><a href="/resources/documentation/issueorder/before-you-start#where-to-open">Where to open it</a><a href="/resources/documentation/issueorder/before-you-start#about-the-app">About the app</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/guide">Get started</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/guide/select-and-drag">Select and drag issues</a><a href="/resources/documentation/issueorder/guide/move-to">Move to another epic</a><a href="/resources/documentation/issueorder/guide/sort">Sort issues</a><a href="/resources/documentation/issueorder/guide/priority-lanes">Priority lanes</a><a href="/resources/documentation/issueorder/guide/review-and-save">Review and save</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/admin">Admin guide</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/technical">App technical information</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/technical#how-it-works">How it works</a><a href="/resources/documentation/issueorder/technical#limits">Limits</a><a href="/resources/documentation/issueorder/technical#specs">Specs &amp; security</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/faq">FAQ</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/troubleshooting">Help and support</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/release-notes">Release notes</a></div>
+        <div class="doc-tree-children"><a href="/resources/documentation/issueorder/release-notes/v2-2-0" class="is-current" aria-current="page">v2.2.0 — December 30, 2026</a><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
+      </nav>
+      <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
+      <nav class="doc-toc doc-toc--auto"></nav>
+    </aside>
+
+    <div class="doc-content">
+<p class="rn-facts"><strong>Release date:</strong> December 30, 2026 &nbsp;&middot;&nbsp; <strong>Version:</strong> 2.2.0</p>
+<p>This release makes it quicker to find the issues you want and put them in place: filters, an entry on the epic itself, one-place moves, and an Undo after you save. <a href="#sort">Sort is smaller</a>: two choices on each epic, by priority or by due date. Sorting by other fields is gone.</p>
+<div class="doc-tip">
+<p><strong>No new permissions.</strong> The app asks for the same three scopes as 2.1.0, so your site gets the update without anyone having to accept it. It does read one thing it didn&rsquo;t before, each issue&rsquo;s assignee &mdash; see <a href="#permissions-and-data">Permissions and data</a>.</p>
+</div>
+<section id="new" style="scroll-margin-top:100px;">
+<h2>New</h2>
+<h3 id="on-the-epic" style="scroll-margin-top:100px;">Start from the epic</h3>
+<ul>
+<li><strong>Issue Order &middot; Reorganize</strong> &mdash; in the right-hand column of an epic, in software and business spaces. Open it to see how much is left, such as <span class="ui">10 open of 12</span>, and press <span class="ui">Reorganize</span> to put the child issues in order.</li>
+<li><strong>Reorder child issues</strong> is still in the <strong>&bull;&bull;&bull;</strong> menu, and Issue Order for Jira is still under <strong>Apps</strong>.</li>
+</ul>
+<h3 id="filters" style="scroll-margin-top:100px;">Status and Assignee filters</h3>
+<ul>
+<li><strong>Status</strong> &mdash; show only the issues in the statuses you tick.</li>
+<li><strong>Assignee</strong> &mdash; show only the issues assigned to you, to other people you tick, or to nobody (<span class="ui">Unassigned</span>).</li>
+<li><strong>Use both together</strong>, and an issue has to match both. The epics and issues that matches sit under stay on screen, so you can see where they belong.</li>
+<li><strong>Filters change only what you see.</strong> They aren&rsquo;t remembered: they&rsquo;re off again the next time you open the app.</li>
+</ul>
+<h3 id="on-each-row" style="scroll-margin-top:100px;">More on each row</h3>
+<ul>
+<li><strong>Assignee</strong> &mdash; initials and name, or just the initials when there&rsquo;s less room.</li>
+<li><strong>Due date</strong> &mdash; in red once it&rsquo;s overdue.</li>
+<li><strong>What&rsquo;s left in each epic</strong> &mdash; <span class="ui">5 open of 12</span>, or <span class="ui">All 12 done</span>. In a space with more than 50 epics, an epic shows its count once you open it.</li>
+</ul>
+<h3 id="up-and-down" style="scroll-margin-top:100px;">&uarr; &darr; on a row</h3>
+<ul>
+<li><strong>Move an issue one place</strong> &mdash; rest the pointer on a row and press &uarr; or &darr;. Keep the pointer there and press again, and the same issue keeps moving.</li>
+<li><strong>Ticked issues in one list move together.</strong></li>
+</ul>
+<h3 id="undo-a-save" style="scroll-margin-top:100px;">Undo after a save</h3>
+<ul>
+<li><strong>Undo, then Redo</strong> &mdash; next to <span class="ui">Saved 3 changes</span>, <span class="ui">Undo</span> writes the earlier epics, priorities and order back to Jira. <span class="ui">Redo</span> then saves your changes again.</li>
+<li><strong>It checks Jira first.</strong> If something it would put back has changed in Jira since, nothing is written, and whatever still fits goes into your draft for you to look over.</li>
+<li><strong>It has limits</strong> &mdash; it goes once you make another change, refresh or close the app, and it isn&rsquo;t offered when part of a save failed. It restores the order inside each list; an issue&rsquo;s place among other epics&rsquo; issues on a board or backlog can differ. See <a href="/resources/documentation/issueorder/guide/review-and-save">Review and save</a>.</li>
+</ul>
+</section>
+<section id="changed" style="scroll-margin-top:100px;">
+<h2>Changed</h2>
+<h3 id="sort" style="scroll-margin-top:100px;">Sort is two choices on each epic</h3>
+<ul>
+<li><strong>Where it is now</strong> &mdash; an epic&rsquo;s <strong>&bull;&bull;&bull;</strong> menu has <span class="ui">Sort child issues by priority</span> (most important first) and <span class="ui">Sort child issues by due date</span> (soonest first). When you open one epic on its own, they&rsquo;re in the <strong>&bull;&bull;&bull;</strong> beside <span class="ui">Close</span>.</li>
+<li><strong>What is gone</strong> &mdash; the <span class="ui">Sort&hellip;</span> button and its bar, with every other sort field (story points, fix version, status, dates other than the due date, and the rest), the second and third levels, and the preview.</li>
+<li><strong>One epic at a time</strong> &mdash; you can no longer sort several epics at once, the epics themselves, only the issues you ticked, sub-tasks, or issues without an epic. <a href="/resources/documentation/issueorder/guide/priority-lanes">Priority lanes</a> can still put epics, sub-tasks and issues without an epic in priority order.</li>
+<li><strong>How it sorts</strong> &mdash; issues with no priority or no due date go last, ties keep the order they had, and hidden done issues keep their places. An epic with more child issues than the 1,000 a list can show can&rsquo;t be sorted.</li>
+<li><strong>Still a draft</strong> &mdash; the new order shows straight away with an <span class="ui">Undo</span>, and nothing changes in Jira until you save. See <a href="/resources/documentation/issueorder/guide/sort">Sort issues</a>.</li>
+</ul>
+<h3 id="opening-epics" style="scroll-margin-top:100px;">Opening and closing</h3>
+<ul>
+<li><strong>Click an epic to open or close it.</strong> To tick an epic, use its checkbox. A click still ticks any other issue.</li>
+<li><strong>Expand and Expand all replace Show</strong> &mdash; right above the outline. <span class="ui">Expand</span> opens the epics to their child issues; <span class="ui">Expand all</span> opens sub-tasks and the sections at the bottom too. Once things are open, they read <span class="ui">Collapse</span> and <span class="ui">Collapse all</span>.</li>
+<li><strong>A space with one epic to show</strong> opens with that epic already open.</li>
+</ul>
+<h3 id="toolbar" style="scroll-margin-top:100px;">A shorter toolbar</h3>
+<ul>
+<li><strong>View</strong> &mdash; a new menu that holds <span class="ui">Hide done</span>, <span class="ui">Numbers</span> and <span class="ui">Priority lanes</span>.</li>
+<li><strong>Refresh and ?</strong> &mdash; now in the top line, or beside <span class="ui">Close</span> in the pop-up.</li>
+</ul>
+<h3 id="notes" style="scroll-margin-top:100px;">Clearer notes on your changes</h3>
+<ul>
+<li><strong>Notes sit on the issues you moved</strong>, not on the ones that shifted to make room.</li>
+<li><strong>They name where an issue came from</strong>, such as <span class="ui">Moved here from SHOP-1 Checkout redesign</span>, and <span class="ui">Undo</span> takes the place of &times;.</li>
+</ul>
+</section>
+<section id="improved" style="scroll-margin-top:100px;">
+<h2>Improved</h2>
+<ul>
+<li><strong>Long lists are faster</strong> &mdash; with thousands of rows open, ticking, dragging and scrolling respond much sooner, and opening everything took about half as long in our tests. A list still shows up to 1,000 issues.</li>
+<li><strong>Move to top and Move to bottom go all the way</strong> &mdash; to the top or bottom of the whole list, past any hidden issues. Before, they went only as far as the first or last issue you could see.</li>
+</ul>
+</section>
+<section id="permissions-and-data" style="scroll-margin-top:100px;">
+<h2>Permissions and data</h2>
+<ul>
+<li><strong>The app now reads each issue&rsquo;s assignee</strong> &mdash; the name and Atlassian account ID, read from Jira as you, to show it and let you filter by it. It&rsquo;s held only while the app is open, and never stored or sent anywhere.</li>
+<li><strong>Everything else is as before</strong> &mdash; the app acts only as you, has no database or server of its own, and sends nothing outside Atlassian. See <a href="/security#apps">what each app keeps</a>.</li>
+</ul>
+</section>
+<div class="doc-tip">
+<p><strong>Free for teams of 10 or fewer.</strong> Install it from the Atlassian Marketplace &mdash; see <a href="/resources/documentation/issueorder/before-you-start#installation">Installation</a>.</p>
+</div>
+      <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/issueorder/release-notes"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Release notes</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/issueorder/release-notes/v2-1-0"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">v2.1.0 — November 11, 2026</span></a></nav>
+    </div>
+  </div>
+  </main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="section-wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo-row" aria-label="DataPingo home">
+          <img src="/assets/Company Logo/DataPingo logo_LOGO A3.png" alt="DataPingo" class="footer-logo" loading="lazy" width="128" height="128">
+          <span class="footer-wordmark">DataPingo</span>
+        </a>
+        <p class="footer-address">100 Matawan Road, Suite 325 #1104<br>Matawan, New Jersey, 07747</p>
+        <h2 class="footer-newsletter-heading">Stay in the Loop</h2>
+        <p class="footer-newsletter-desc">Product updates and news — no spam.</p>
+        <form action="https://dpmt-dpmt.vercel.app/api/forms/cmrig6z570002kioxy2jsomdn/submit" method="POST" id="footer-email-form" novalidate>
+          <div class="newsletter-row">
+            <label for="footer-email" class="sr-only">Email address</label>
+            <input type="email" id="footer-email" name="email" placeholder="your@email.com" required autocomplete="email" class="newsletter-input">
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </div>
+          <p class="newsletter-consent">By subscribing you agree to our <a href="/privacy">Privacy Policy</a>. Unsubscribe any time.</p>
+          <div id="form-message" class="newsletter-msg" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="footer-col">
+        <h2>Products</h2>
+        <a href="/products/bulk-comments">Bulk Comments for Jira</a>
+        <a href="/products/issue-order">Issue Order for Jira</a>
+        <a href="/products/bulk-page-cloner">Bulk Page Cloner for Confluence</a>
+        <a href="/products/page-order">Page Order for Confluence</a>
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <a href="/company/about-us">About Us</a>
+        <a href="/company/careers">Careers</a>
+        <a href="/company/contact">Contact</a>
+        <a href="/partners/become-a-solution-partner">Become a Solution Partner</a>
+        <a href="/partners/become-a-marketing-partner">Become a Marketing Partner</a>
+      </div>
+      <div class="footer-col">
+        <h2>Resources</h2>
+        <a href="/resources/blog">Updates &amp; Blogs</a>
+        <a href="/resources/use-cases">Use Cases</a>
+        <a href="/resources/documentation">Documentation</a>
+        <a href="/support">Support</a>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        <p>&copy; 2026 DataPingo. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/datapingo/" target="_blank" rel="noopener" aria-label="DataPingo on LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav class="footer-bottom-links" aria-label="Legal">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/security">Security</a>
+        <a href="/sla">SLA</a>
+        <a href="https://www.iubenda.com/privacy-policy/47551801/cookie-policy" target="_blank" rel="noopener">Cookie Policy</a>
+        <a href="#" class="iubenda-cs-preferences-link" onclick="event.preventDefault();if(window._iub&amp;&amp;_iub.cs&amp;&amp;_iub.cs.api&amp;&amp;_iub.cs.api.openPreferences)_iub.cs.api.openPreferences();">Cookie Preferences</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="dp-lb" id="dpLightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="dp-lb-close" id="dpLbClose" type="button" aria-label="Close image viewer">&#x2715;</button>
+  <div class="dp-lb-stage" id="dpLbStage"><img id="dpLbImg" alt=""></div>
+  <p class="dp-lb-hint">Tap the image to view it at full size</p>
+</div>
+<script src="/js/site.min.js"></script>
+
+  <script src="/js/docs-lightbox.min.js" defer></script>
+  <script src="/js/docs-tree.min.js" defer></script>
+  <script src="/js/docs-toc.min.js" defer></script>
+</body>
+</html>

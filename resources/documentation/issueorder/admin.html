@@ -186,7 +186,7 @@
       <h1 style="text-align:center;">Admin guide</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">The Jira permissions that decide who can reorder, where the app appears, and licensing.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v2.1.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v2.2.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -213,7 +213,7 @@
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-2-0">v2.2.0 — December 30, 2026</a><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
@@ -223,6 +223,7 @@
 <section id="acts-as-you" style="scroll-margin-top:100px;">
 <h2>The app acts as you</h2>
 <p>Issue Order for Jira makes every read and every change with the signed-in person&rsquo;s own Jira account, from their browser. It has no service account and no elevated identity: if Jira would refuse you, it refuses the app. So there is nothing to configure. Your Jira permissions already decide what each person can do, and two people opening the same epic can see different issues and be allowed different things.</p>
+<p>On each issue&rsquo;s row the app shows who it&rsquo;s assigned to, read live from Jira as the person looking, and lets them filter by it. It&rsquo;s held only while the app is open and never stored. <a href="/resources/documentation/issueorder/technical#privacy-security">Privacy &amp; security</a> has the detail.</p>
 </section>
 
 <section id="permissions" style="scroll-margin-top:100px;">
@@ -232,7 +233,7 @@
 <thead><tr><th>To</th><th>What you need</th><th>Without it</th></tr></thead>
 <tbody>
 <tr><td>See a space and its issues</td><td>Permission to browse the space. Issue security applies as anywhere in Jira.</td><td>The space isn&rsquo;t listed on the Apps page, and issues you can&rsquo;t see never load, not even in <span class="ui">Move to&hellip;</span>.</td></tr>
-<tr><td>Reorder issues: drag, <span class="ui">Sort&hellip;</span>, <span class="ui">Put in lanes</span>, <span class="ui">Move up</span> and the rest</td><td><strong>Schedule issues</strong> and <strong>Edit issues</strong> in the issue&rsquo;s space, the pair Jira&rsquo;s own ranking needs</td><td>Read-only, with a banner. A drag says <span class="ui">You can&rsquo;t reorder issues in Shop. It needs the Schedule issues and Edit issues permissions.</span> and nothing moves.</td></tr>
+<tr><td>Reorder issues: drag, the &uarr; &darr; buttons, an epic&rsquo;s sorts, <span class="ui">Put in lanes</span>, <span class="ui">Move up</span> and the rest</td><td><strong>Schedule issues</strong> and <strong>Edit issues</strong> in the issue&rsquo;s space, the pair Jira&rsquo;s own ranking needs</td><td>Read-only, with a banner. A drag says <span class="ui">You can&rsquo;t reorder issues in Shop. It needs the Schedule issues and Edit issues permissions.</span> and nothing moves.</td></tr>
 <tr><td>Give an issue another epic or parent</td><td><strong>Edit issues</strong>, plus <strong>Schedule issues</strong> to place it in its new list</td><td>The issue stays put, with the reason, such as <span class="ui">You can&rsquo;t change SHOP-12&rsquo;s parent: it needs the Edit issues permission in Shop.</span></td></tr>
 <tr><td>Change a priority by dragging into another lane</td><td>The same as reordering, since the drag reorders too</td><td>Nothing moves.</td></tr>
 </tbody>
@@ -247,7 +248,7 @@
 
 <section id="nothing-to-configure" style="scroll-margin-top:100px;">
 <h2>Nothing to configure</h2>
-<p>There is no settings screen, no admin page and no app data to manage. A Jira site admin installs the app once for the whole site, because Forge apps can&rsquo;t be installed per space (see <a href="/resources/documentation/issueorder/before-you-start#installation">Installation</a>). After that, everyone can open it. The view choices (<span class="ui">Show</span>, <span class="ui">Hide done</span> and <span class="ui">Numbers</span>) and the last space opened are kept in the browser, not in Jira, so they never change anyone else&rsquo;s view. <span class="ui">Priority lanes</span> starts off each time the app opens.</p>
+<p>There is no settings screen, no admin page and no app data to manage. A Jira site admin installs the app once for the whole site, because Forge apps can&rsquo;t be installed per space (see <a href="/resources/documentation/issueorder/before-you-start#installation">Installation</a>). After that, everyone can open it. The view choices (how far the outline is expanded, <span class="ui">Hide done</span> and <span class="ui">Numbers</span>) and the last space opened are kept in the browser, not in Jira, so they never change anyone else&rsquo;s view. <span class="ui">Priority lanes</span> and the <span class="ui">Status</span> and <span class="ui">Assignee</span> filters start off each time the app opens.</p>
 </section>
 
 <section id="where-it-appears" style="scroll-margin-top:100px;">
@@ -255,8 +256,9 @@
 <ul>
 <li><span class="ui">Issue Order for Jira</span> under <strong>Apps</strong> in Jira&rsquo;s sidebar. It lists the software and business spaces you can browse, each marked with its kind, such as <span class="ui">Software &middot; Company-managed</span>.</li>
 <li><span class="ui">Reorder child issues</span> in the <span class="ui">&bull;&bull;&bull;</span> menu of any issue in a software or business space. It opens the same organizer in a pop-up, on that issue.</li>
+<li><span class="ui">Issue Order &middot; Reorganize</span> in the right-hand column of every epic in a software or business space. It goes by Jira&rsquo;s epic level, so epics your site has renamed count too. Open it for one line: how many of the epic&rsquo;s child issues are open, and a <span class="ui">Reorganize</span> button that opens the same pop-up.</li>
 </ul>
-<p>It isn&rsquo;t offered in Jira Service Management, Customer Service Management or Jira Product Discovery spaces: there the <span class="ui">&bull;&bull;&bull;</span> action isn&rsquo;t shown, and the Apps page doesn&rsquo;t list them. <a href="/resources/documentation/issueorder/before-you-start#where-to-open">Where to open it</a> shows both ways in.</p>
+<p>It isn&rsquo;t offered in Jira Service Management, Customer Service Management or Jira Product Discovery spaces: there the <span class="ui">&bull;&bull;&bull;</span> action and the epic&rsquo;s entry aren&rsquo;t shown, and the Apps page doesn&rsquo;t list them. <a href="/resources/documentation/issueorder/before-you-start#where-to-open">Where to open it</a> shows every way in.</p>
 </section>
 
 <section id="space-types" style="scroll-margin-top:100px;">
@@ -286,13 +288,13 @@
 <section id="licensing" style="scroll-margin-top:100px;">
 <h2>Licensing</h2>
 <p>Issue Order is <strong>free for teams of 10 or fewer users</strong>. Above that it&rsquo;s billed per user, on graduated tiers, through the Atlassian Marketplace on your existing Atlassian invoice; from 11 users, every user is billed. Prices are on the <a href="https://marketplace.atlassian.com/apps/101065922/issue-order-for-jira?tab=pricing" target="_blank" rel="noopener">Marketplace listing</a>. A site admin starts a trial or subscribes from the app&rsquo;s page on the Marketplace.</p>
-<p>The license is checked every time the app opens. If the site&rsquo;s subscription isn&rsquo;t active, both ways in show only <span class="ui">Issue Order needs an active subscription on this site. Ask your Jira admin to subscribe to Issue Order for Jira on the Atlassian Marketplace.</span> In the pop-up, <span class="ui">Close</span> closes it. Orders already saved are unaffected: they are Jira&rsquo;s own Rank.</p>
+<p>The license is checked every time the app opens. If the site&rsquo;s subscription isn&rsquo;t active, the Apps page and the pop-up show only <span class="ui">Issue Order needs an active subscription on this site. Ask your Jira admin to subscribe to Issue Order for Jira on the Atlassian Marketplace.</span> In the pop-up, <span class="ui">Close</span> closes it. The entry on an epic reads <span class="ui">Issue Order needs an active subscription. Ask your Jira admin.</span> Orders already saved are unaffected: they are Jira&rsquo;s own Rank.</p>
 </section>
 
 <section id="uninstall" style="scroll-margin-top:100px;">
 <h2>Uninstalling</h2>
 <p>A site admin uninstalls the app from <strong>Manage apps</strong>, under <strong>Settings &rarr; Apps</strong> in Jira. There is nothing to export or clean up. Everything the app saved is Jira&rsquo;s own (Rank, parents and priorities), so every issue stays where the last save put it.</p>
-<p>The only traces are in each person&rsquo;s browser: their view switches and last space, the priority lanes&rsquo; notes, and any unsaved changes the safety net kept (issue keys, priority names and sort names, never summaries). None of it is ever sent anywhere. <a href="/resources/documentation/issueorder/technical#what-it-stores">What it stores</a> lists each item.</p>
+<p>The only traces are in each person&rsquo;s browser: their view switches and last space, the priority lanes&rsquo; notes, and any unsaved changes the safety net kept (issue keys, priority names and sort names, never issue summaries). Who issues are assigned to is never kept. None of it is ever sent anywhere. <a href="/resources/documentation/issueorder/technical#what-it-stores">What it stores</a> lists each item.</p>
 </section>
       <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/issueorder/guide/review-and-save"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Review and save</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/issueorder/technical"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">App technical information</span></a></nav>
     </div>

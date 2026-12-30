@@ -195,7 +195,7 @@
           blurb: 'Installing it, where to open it, and what the app does.',
           sections: [
             { hash: 'installation', title: "Installation", blurb: "Installing from the Marketplace, the free tier, and uninstalling." },
-            { hash: 'where-to-open', title: "Where to open it", blurb: "Reorder child issues on an issue, or the Apps page for a whole space." },
+            { hash: 'where-to-open', title: "Where to open it", blurb: "On an epic, from an issue\u2019s menu, or the Apps page for a whole space." },
             { hash: 'about-the-app', title: "About the app", blurb: "What it does, the layout, numbering, the toolbar, the keyboard, and what stays in your browser." }
           ]
         },
@@ -204,7 +204,7 @@
           children: [
             { path: "guide/select-and-drag", title: "Select and drag issues", blurb: "Tick issues, drag them into place or onto another epic, and use the row menu or the keyboard." },
             { path: "guide/move-to", title: "Move to another epic", blurb: "Give ticked issues a new epic, in this space or another, or a new parent for sub-tasks." },
-            { path: "guide/sort", title: "Sort issues", blurb: "Sort what\u2019s ticked by up to three levels, with a live preview, kept as a draft until you save." },
+            { path: "guide/sort", title: "Sort issues", blurb: "Put an epic\u2019s child issues in priority or due date order, as a draft to drag from." },
             { path: "guide/priority-lanes", title: "Priority lanes", blurb: "Group child issues by priority, fix what\u2019s out of order, and place new issues, all as a draft." },
             { path: "guide/review-and-save", title: "Review and save", blurb: "The draft, Review, Discard and Save: what a save writes to Jira, in what order, and what if it can't." }
           ]
@@ -223,6 +223,7 @@
         {
           path: "release-notes", title: "Release notes", blurb: "Every version, newest first.",
           children: [
+            { path: "release-notes/v2-2-0", title: "v2.2.0 \u2014 December 30, 2026", blurb: "Filters by status and assignee, due dates, an entry on the epic, \u2191 \u2193 buttons, and undo after a save." },
             { path: "release-notes/v2-1-0", title: "v2.1.0 \u2014 November 11, 2026", blurb: "First release: order an epic\u2019s child issues, move and sort them, and save in one go." }
           ]
         }

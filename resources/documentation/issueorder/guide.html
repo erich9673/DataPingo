@@ -186,7 +186,7 @@
       <h1 style="text-align:center;">Get started</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Arrange the outline, review your draft, then save it to Jira in one go.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v2.1.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v2.2.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -213,7 +213,7 @@
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-2-0">v2.2.0 — December 30, 2026</a><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
@@ -224,10 +224,10 @@
 <h2><svg style="display:inline;vertical-align:-3px;margin-right:8px;color:#C4B5FD" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="15" y2="12"/><line x1="4" y1="18" x2="10" y2="18"/></svg>Your first reorder in a minute</h2>
 <p>Say the epic <strong>Checkout redesign</strong> (SHOP-1) has six child issues, and Jira has them in this order: Plan the new checkout, Build payment form, Write checkout tests, Fix rounding bug, Review with support, Ship to beta. Ship to beta should come first.</p>
 <ol>
-<li>Open Checkout redesign in Jira, open its <strong>&bull;&bull;&bull;</strong> menu and choose <span class="ui">Reorder child issues</span>. A pop-up lists the six child issues, numbered 1 to 6, in the same order as Jira&rsquo;s Child work items.</li>
+<li>Open Checkout redesign in Jira, open its <strong>&bull;&bull;&bull;</strong> menu and choose <span class="ui">Reorder child issues</span>. (Or open <span class="ui">Issue Order</span> in the epic&rsquo;s right-hand column and click <span class="ui">Reorganize</span>.) A pop-up lists the six child issues, numbered 1 to 6, in the same order as Jira&rsquo;s Child work items.</li>
 <li>Point at <strong>Ship to beta</strong> (6). Press the grip that appears at its left edge and drag it up until a line shows above Plan the new checkout. The label beside the pointer ends <span class="ui">&rarr; 1</span>. Let go.</li>
-<li>Ship to beta is now 1, with its number in blue, the old 6 struck through and the note <span class="ui">Moved up from 6</span>. The footer reads <span class="ui">Draft &middot; 1 change</span>. Nothing has changed in Jira yet.</li>
-<li>Click <span class="ui">Save changes</span>. The footer shows <span class="ui">Checking Jira&hellip;</span>, then <span class="ui">Saving changes&hellip;</span>, and the status line says <span class="ui">Saved 1 change. Boards and backlogs show this order too.</span></li>
+<li>Ship to beta is now 1, with its number in blue, the old 6 struck through and the note <span class="ui">Moved up from 6</span>, with <span class="ui">Undo</span> beside it. The footer reads <span class="ui">Draft &middot; 1 change</span>. Nothing has changed in Jira yet.</li>
+<li>Click <span class="ui">Save changes</span>. The footer shows <span class="ui">Checking Jira&hellip;</span>, then <span class="ui">Saving changes&hellip;</span>, and the status line says <span class="ui">Saved 1 change. Boards and backlogs show this order too.</span> <span class="ui">Undo</span> beside it takes the save back in Jira.</li>
 <li>Click <span class="ui">Close</span>. Jira refreshes the epic, and its Child work items list now starts with Ship to beta. In the space&rsquo;s backlog, Ship to beta now sits directly above Plan the new checkout too.</li>
 </ol>
 <div class="doc-tip">
@@ -237,18 +237,18 @@
 
 <section id="user-guide" style="scroll-margin-top:100px;">
         <h2>Arrange, review, save</h2>
-<p>Issue Order for Jira shows a space, or one issue, as <strong>one numbered outline in Rank order</strong>: epics 1, 2, 3, their child issues 1.1, 1.2, and sub-tasks 1.1.1. Each number is an issue&rsquo;s place in Jira&rsquo;s own Rank under its parent, so the outline matches the epic&rsquo;s child list, boards and backlogs. If you haven&rsquo;t opened the app yet, <a href="/resources/documentation/issueorder/before-you-start#where-to-open">here are the two ways in</a>.</p>
+<p>Issue Order for Jira shows a space, or one issue, as <strong>one numbered outline in Rank order</strong>: epics 1, 2, 3, their child issues 1.1, 1.2, and sub-tasks 1.1.1. Each number is an issue&rsquo;s place in Jira&rsquo;s own Rank under its parent, so the outline matches the epic&rsquo;s child list, boards and backlogs. If you haven&rsquo;t opened the app yet, <a href="/resources/documentation/issueorder/before-you-start#where-to-open">here are the ways in</a>.</p>
 <p>Every job runs in the same three steps:</p>
 <ol>
-<li><strong>Arrange.</strong> Tick issues and drag them to a new place or onto another epic, or use <span class="ui">Move to&hellip;</span> to send them to another epic, even one in another company-managed space. <span class="ui">Sort&hellip;</span> orders a list by up to three fields, with a preview. Turn on <span class="ui">Priority lanes</span> to put each epic&rsquo;s child issues, and their sub-tasks, in priority order, grouped into lanes.</li>
-<li><strong>Review.</strong> Every change is a draft, marked in place: the new number in blue, the old one struck through, a note with &times; to undo it, and a faint line where an issue left. Click <span class="ui">Draft &middot; <em>n</em> changes</span> to <span class="ui">Review</span> them: the outline then shows only what you changed.</li>
-<li><strong>Save.</strong> Nothing changes in Jira until you press <span class="ui">Save changes</span>. The save checks that nobody changed the order meanwhile, then writes Jira&rsquo;s Rank, plus any new parents and priorities, as you.</li>
+<li><strong>Arrange.</strong> Tick issues and drag them to a new place or onto another epic, or use <span class="ui">Move to&hellip;</span> to send them to another epic, even one in another company-managed space. The <span class="ui">&uarr;</span> <span class="ui">&darr;</span> buttons on a row move it one place. To see fewer issues, filter by <span class="ui">Status</span> or <span class="ui">Assignee</span>. For a head start on a long epic, its <span class="ui">&bull;&bull;&bull;</span> menu can sort its child issues by priority or by due date. Tick <span class="ui">Priority lanes</span> in the <span class="ui">View</span> menu to put each epic&rsquo;s child issues, and their sub-tasks, in priority order, grouped into lanes.</li>
+<li><strong>Review.</strong> Every change is a draft, marked in place: the new number in blue, the old one struck through, a note with <span class="ui">Undo</span> beside it, and a faint line where an issue left. Click <span class="ui">Draft &middot; <em>n</em> changes</span> to <span class="ui">Review</span> them: the outline then shows only what you changed.</li>
+<li><strong>Save.</strong> Nothing changes in Jira until you press <span class="ui">Save changes</span>. The save checks that nobody changed the order meanwhile, then writes Jira&rsquo;s Rank, plus any new parents and priorities, as you. <span class="ui">Undo</span> beside the <span class="ui">Saved</span> message can <a href="/resources/documentation/issueorder/guide/review-and-save#undo-a-save">take the save back</a>.</li>
 </ol>
 <div data-doc-children>
           <div class="doc-hub">
             <a class="doc-hub-card" href="/resources/documentation/issueorder/guide/select-and-drag"><span class="doc-hub-card-title">Select and drag issues</span><span class="doc-hub-card-sub">Tick issues, drag them into place or onto another epic, and use the row menu or the keyboard.</span></a>
             <a class="doc-hub-card" href="/resources/documentation/issueorder/guide/move-to"><span class="doc-hub-card-title">Move to another epic</span><span class="doc-hub-card-sub">Give ticked issues a new epic, in this space or another, or a new parent for sub-tasks.</span></a>
-            <a class="doc-hub-card" href="/resources/documentation/issueorder/guide/sort"><span class="doc-hub-card-title">Sort issues</span><span class="doc-hub-card-sub">Sort what’s ticked by up to three levels, with a live preview, kept as a draft until you save.</span></a>
+            <a class="doc-hub-card" href="/resources/documentation/issueorder/guide/sort"><span class="doc-hub-card-title">Sort issues</span><span class="doc-hub-card-sub">Put an epic’s child issues in priority or due date order, as a draft to drag from.</span></a>
             <a class="doc-hub-card" href="/resources/documentation/issueorder/guide/priority-lanes"><span class="doc-hub-card-title">Priority lanes</span><span class="doc-hub-card-sub">Group child issues by priority, fix what’s out of order, and place new issues, all as a draft.</span></a>
             <a class="doc-hub-card" href="/resources/documentation/issueorder/guide/review-and-save"><span class="doc-hub-card-title">Review and save</span><span class="doc-hub-card-sub">The draft, Review, Discard and Save: what a save writes to Jira, in what order, and what if it can't.</span></a>
           </div>

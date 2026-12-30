@@ -192,7 +192,7 @@
       <h1 style="text-align:center;">Select and drag issues</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Tick issues, then drag them to a new place or onto another epic. Each drop is checked before you let go.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v2.1.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v2.2.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -219,37 +219,37 @@
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-2-0">v2.2.0 — December 30, 2026</a><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
     </aside>
 
     <div class="doc-content">
-<figure class="doc-figure"><img src="/assets/img/Issue Order Assets/drag.webp" alt="Checkout redesign after a drag: SHOP-10 Ship to beta now sits first as 1.1, its number in blue and the old 1.6 struck through, with the note Moved up from 1.6 and an &times;. The header reads Draft &middot; 1 change with Review, then Discard and Save changes. Plan the new checkout to Review with support follow as 1.2 to 1.6." width="1568" height="465" loading="lazy" decoding="async"><figcaption>A drop waits in the draft: Ship to beta moved up to 1.1.</figcaption></figure>
+<figure class="doc-figure"><img src="/assets/img/Issue Order Assets/2.2/drag.webp" alt="Checkout redesign after a drag: SHOP-10 Ship to beta now sits first as 1.1, its number in blue and the old 1.6 struck through, with the note Moved up from 1.6 and Undo. The header reads Draft &middot; 1 change with Review, then Discard and Save changes. Plan the new checkout to Review with support follow as 1.2 to 1.6." width="2000" height="968" loading="lazy" decoding="async"><figcaption>A drop waits in the draft: Ship to beta moved up to 1.1.</figcaption></figure>
 <p><strong>In Issue Order for Jira, tick the issues, then drag them where they belong.</strong> Drop between two issues to put them in that place, or onto an epic to move them under it. Several ticked issues move as one. Every drop is checked against what Jira allows before you let go, and nothing changes in Jira until you press <span class="ui">Save changes</span>.</p>
 
 <section id="select" style="scroll-margin-top:100px;">
 <h2>Tick issues</h2>
 <p>Four ways. All but <kbd>Shift</kbd> with the arrow keys add to the ticks you already have:</p>
 <ul>
-<li><strong>Click a row</strong> to tick it; click a ticked row to untick it. Anywhere on the row works except the fold arrow, the key (which opens the issue in a new tab) and the <span class="ui">&bull;&bull;&bull;</span> button.</li>
+<li><strong>Click a child issue or sub-task</strong> to tick it; click it again to untick it. Anywhere on the row works except the fold arrow, the key (which opens the issue in a new tab), <span class="ui">Undo</span> on a note, a <span class="ui">Put in lanes</span> link, and the <span class="ui">&uarr;</span>, <span class="ui">&darr;</span> and <span class="ui">&bull;&bull;&bull;</span> buttons. <strong>An epic is different:</strong> a click opens or closes it, and its checkbox ticks it.</li>
 <li><strong>Sweep</strong> &mdash; press an unticked row, or any checkbox, and drag up or down. Every row you pass on the same level is ticked. Press a ticked row&rsquo;s checkbox and sweep to untick instead. Near the top or bottom of the outline, it scrolls for you.</li>
-<li><strong>Shift-click</strong> a row to tick every row between the last one you clicked and this one.</li>
+<li><strong>Shift-click</strong> a row to tick every row on its level between the last one you ticked and this one.</li>
 <li><strong>From the keyboard</strong>, <kbd>Space</kbd> ticks the row under the cursor, and <kbd>Shift</kbd> with <kbd>&uarr;</kbd> or <kbd>&darr;</kbd> ticks the run from where you started to the cursor, replacing other ticks.</li>
 </ul>
-<p>The toolbar then counts them, <span class="ui">3 selected</span>, with an <span class="ui">Unselect</span> link, and the move button reads <span class="ui">Move 3 to&hellip;</span>. <kbd>Esc</kbd>, or a click on the empty space below the last row, clears the ticks too. Ticking never changes the draft.</p>
+<p>The header then counts them, <span class="ui">3 selected</span>, with an <span class="ui">Unselect</span> link, and the move button in the toolbar reads <span class="ui">Move 3 to&hellip;</span>. <kbd>Esc</kbd>, or a click on the empty space below the last row, clears the ticks too. Ticking never changes the draft.</p>
 <ul>
 <li><strong>Ticks hold one level at a time</strong>: epics, child issues or sub-tasks. Tick a row on another level and the earlier ticks are cleared.</li>
-<li><strong>A ticked epic lights up its child issues</strong> with a light tint, and a single ticked issue its sub-tasks. They are what <a href="/resources/documentation/issueorder/guide/sort">Sort</a> sorts.</li>
-<li><strong>What you see is what moves.</strong> Ticked issues that you fold away, or that Find hides, drop out of the ticks.</li>
-<li><strong>On a touch screen</strong>, a tap ticks or unticks a row, and you drag by the grip. A swipe on a row scrolls the outline and never ticks anything.</li>
+<li><strong>A ticked epic lights up its child issues</strong> with a light tint, and a single ticked issue its sub-tasks. They aren&rsquo;t ticked themselves; they stay under it when you move it.</li>
+<li><strong>What you see is what moves.</strong> Ticked issues that you fold away, or that Find, a filter or Hide done hides, drop out of the ticks.</li>
+<li><strong>On a touch screen</strong>, a tap ticks or unticks a row (on an epic, tap its checkbox; a tap on the rest of its row opens or closes it), and you drag by the grip. A swipe on a row scrolls the outline and never ticks anything.</li>
 </ul>
 </section>
 
 <section id="drag" style="scroll-margin-top:100px;">
 <h2>Drag</h2>
-<p><strong>Press anywhere on a ticked row except its checkbox, or on any row&rsquo;s grip, and move.</strong> The grip is the dotted handle at the left of a row; it shows when you point at the row or tick it. The drag starts once the pointer has moved a few pixels, so a plain click on a ticked row still unticks it.</p>
+<p><strong>Press anywhere on a ticked row except its checkbox, or on any row&rsquo;s grip, and move.</strong> The grip is the dotted handle at the left of a row; it shows when you point at the row or tick it. The drag starts once the pointer has moved a few pixels, so a plain click still unticks a ticked row, or opens or closes an epic.</p>
 <ul>
 <li>The grip of an <strong>unticked</strong> row drags just that issue, without ticking it.</li>
 <li>A <strong>ticked</strong> row, or its grip, carries every ticked issue.</li>
@@ -280,6 +280,7 @@
 </tbody>
 </table>
 <p>So an epic dragged over another epic goes above or below it, never inside it. With <a href="/resources/documentation/issueorder/guide/priority-lanes">priority lanes</a> on, a drop into another lane also changes the issues&rsquo; priority, and the card says so: <span class="ui">&middot; becomes High</span>.</p>
+<p>With Find or a filter on, the issues go directly above or below the one you drop beside. Issues that aren&rsquo;t showing stay in the list, in their order.</p>
 </section>
 
 <section id="what-jira-allows" style="scroll-margin-top:100px;">
@@ -307,42 +308,54 @@
 <li><strong>You see it before you let go.</strong> The card&rsquo;s title fades, the reason shows on it in red, and no line appears. Let go anyway and the same reason appears in the status line. Nothing changes.</li>
 <li><strong>Some can go, some can&rsquo;t.</strong> The card adds <span class="ui">1 issue can&rsquo;t go there</span>. Let go and the others move, while the status line names the ones that stayed: <span class="ui"><em>key</em> stayed where it was:</span> followed by the reason.</li>
 <li><strong>The end of a very long list.</strong> A list with more than 1,000 issues shows only its first 1,000, so its end isn&rsquo;t on screen, and a drop onto its parent, which would put the issues at the end, is refused: <span class="ui">This list has more than 1,000 issues and only the first 1,000 are shown, so its end isn&rsquo;t here. Drop them next to one you can see instead.</span> See <a href="/resources/documentation/issueorder/technical#issues-per-list">Limits</a>.</li>
-<li><strong>Dragging is off for a moment</strong> while Review is showing (<span class="ui">Show everything to drag issues again. In Review you can undo changes or save.</span>), while the Sort bar is open (<span class="ui">Sort or cancel the sort first.</span>), and during a save or a refresh. It&rsquo;s also off while the banner <span class="ui">The order changed in Jira while you were editing&hellip;</span> is showing (press <span class="ui">Refresh</span> first), and on a site where Jira&rsquo;s ranking isn&rsquo;t available to you. In those cases a drag just doesn&rsquo;t start, and the <span class="ui">&bull;&bull;&bull;</span> menu offers only <span class="ui">Open in a new tab</span> and any undo items.</li>
+<li><strong>Dragging is off for a moment</strong> while Review is showing (<span class="ui">Show everything to drag issues again. In Review you can undo changes or save.</span>), and during a save or a refresh. It&rsquo;s also off while the banner <span class="ui">The order changed in Jira while you were editing&hellip;</span> is showing (press <span class="ui">Refresh</span> first), and on a site where Jira&rsquo;s ranking isn&rsquo;t available to you. In those cases a drag just doesn&rsquo;t start. Whenever dragging is off, the <span class="ui">&uarr;</span> <span class="ui">&darr;</span> buttons are gone too, and the <span class="ui">&bull;&bull;&bull;</span> menu offers only <span class="ui">Open in a new tab</span> and any undo items.</li>
 </ul>
 </section>
 
 <section id="after-a-drop" style="scroll-margin-top:100px;">
 <h2>What a drop looks like</h2>
-<p>The issues you moved flash briefly, and the header counts the change: <span class="ui">Draft &middot; 1 change</span>. Each moved issue shows its new number in blue, its old number struck through, and a note:</p>
+<p>The issues you moved flash briefly, and the header counts the change: <span class="ui">Draft &middot; 1 change</span>. Each moved issue shows its new number in blue, its old number struck through, and a note with <span class="ui">Undo</span> beside it. Where the window is too narrow for a column of notes, the note sits under the issue&rsquo;s title.</p>
 <table class="spec-table">
 <thead><tr><th>You moved it</th><th>Its note</th></tr></thead>
 <tbody>
 <tr><td>Up or down in its own list</td><td><span class="ui">Moved up from 1.6</span>, <span class="ui">Moved down from 1.1</span></td></tr>
-<tr><td>To another epic</td><td><span class="ui">From SHOP-1 Checkout redesign</span></td></tr>
-<tr><td>Out of <span class="ui">Without an epic</span></td><td><span class="ui">Was without an epic</span></td></tr>
-<tr><td>Into <span class="ui">Without an epic</span></td><td><span class="ui">Moved out of SHOP-1</span></td></tr>
-<tr><td>Out of <span class="ui">Under epics in other spaces</span></td><td><span class="ui">Was under APP-170</span></td></tr>
+<tr><td>To another epic</td><td><span class="ui">Moved here from SHOP-1 Checkout redesign</span></td></tr>
+<tr><td>Out of <span class="ui">Without an epic</span></td><td><span class="ui">Moved here, had no epic before</span></td></tr>
+<tr><td>Into <span class="ui">Without an epic</span></td><td><span class="ui">Moved out of SHOP-1 Checkout redesign</span></td></tr>
+<tr><td>Out of <span class="ui">Under epics in other spaces</span></td><td><span class="ui">Moved here from APP-170 Mobile payments</span></td></tr>
 </tbody>
 </table>
-<p>Where an issue left its old list, a dashed <strong>ghost line</strong> keeps its place: <span class="ui">SHOP-13 Review with support, moved to 4.4 in SHOP-4</span>, <span class="ui">2 issues moved to SHOP-4 Gift cards</span>, or <span class="ui">SHOP-13 Review with support, moved out of its epic</span>. Issues that only shifted to make room renumber quietly, without a note, so the marks show what you did and nothing else.</p>
+<p>Where an issue left its old list, a dashed <strong>ghost line</strong> keeps its place, with its own <span class="ui">Undo</span>: <span class="ui">SHOP-13 Review with support, moved to 4.4 in SHOP-4</span>, <span class="ui">2 issues moved to SHOP-4 Gift cards</span>, or <span class="ui">SHOP-13 Review with support, moved out of its epic</span>. The notes go on the issues you moved. The ones that only shifted to make room renumber quietly, without a note.</p>
+</section>
+
+<section id="up-down" style="scroll-margin-top:100px;">
+<h2>The &uarr; &darr; buttons</h2>
+<p>Point at a row and <span class="ui">&uarr;</span> <span class="ui">&darr;</span> appear at its right end, beside <span class="ui">&bull;&bull;&bull;</span>. Each click moves the issue one place in its own list, past the next issue you can see.</p>
+<ul>
+<li><strong>Keep clicking to go further.</strong> As long as the pointer stays on the buttons, each click moves the same issue, even though another row is under the pointer by then. Move the pointer away, scroll or press a key, and the buttons belong to the row you point at again.</li>
+<li><strong>Ticked issues go together.</strong> On a row ticked with others, the buttons move all the ticked issues, as long as they share a parent.</li>
+<li><strong>A dimmed button</strong> means the issue is already first or last among the issues showing in its list.</li>
+<li><strong>On a touch screen</strong>, they show on the row you last tapped. In a window 720 pixels wide or less they&rsquo;re left out; use <span class="ui">Move up</span> and <span class="ui">Move down</span> in the &bull;&bull;&bull; menu.</li>
+</ul>
 </section>
 
 <section id="row-menu" style="scroll-margin-top:100px;">
 <h2>The row &bull;&bull;&bull; menu</h2>
 <p>Point at a row and click <span class="ui">&bull;&bull;&bull;</span> at its right end:</p>
 <ul>
-<li><span class="ui">Move up</span> and <span class="ui">Move down</span> &mdash; one place, past the next issue you can see. Done issues that Hide done hides, and rows Find hides, are stepped over.</li>
-<li><span class="ui">Move to top</span> and <span class="ui">Move to bottom</span> &mdash; of its own list.</li>
+<li><span class="ui">Move up</span> and <span class="ui">Move down</span> &mdash; one place, past the next issue you can see. Issues that Hide done, Find or a filter hides are stepped over, and so are new issues waiting in <a href="/resources/documentation/issueorder/guide/priority-lanes#not-placed-yet">Not placed yet</a>.</li>
+<li><span class="ui">Move to top</span> and <span class="ui">Move to bottom</span> &mdash; of its own list, the whole of it: past any issues that are hidden too.</li>
 <li><span class="ui">Move to&hellip;</span> &mdash; another epic or parent; see <a href="/resources/documentation/issueorder/guide/move-to">Move to another epic</a>.</li>
+<li><span class="ui">Sort child issues by priority</span> and <span class="ui">Sort child issues by due date</span> &mdash; only on an epic with child issues; see <a href="/resources/documentation/issueorder/guide/sort">Sort issues</a>.</li>
 <li><span class="ui">Open in a new tab</span> &mdash; the issue in Jira.</li>
 </ul>
-<p>On a row ticked with others, the moves act on all the ticked issues. To move them together they must share a parent; otherwise the status line says <span class="ui">Select issues under one parent to move them together.</span></p>
-<p>The menu adapts to the row. An epic in the space&rsquo;s list has no <span class="ui">Move to&hellip;</span>, because epics can only be reordered there. A row with an unsaved change adds <span class="ui">Undo this change</span>, a parent whose list you sorted adds <span class="ui">Undo the sort</span>, and with priority lanes on, an issue out of priority order adds <span class="ui">Move into its priority lane</span>. The moves are left out whenever dragging is off: while Review is showing or the Sort bar is open, during a save or a refresh, while the &ldquo;order changed in Jira&rdquo; banner is showing, and on a site where Jira&rsquo;s ranking isn&rsquo;t available to you (see <a href="#refusals">Refused drops</a>).</p>
+<p>On a row ticked with others, the moves act on all the ticked issues; the two sorts act only on that epic. To move them together they must share a parent; otherwise the status line says <span class="ui">Select issues under one parent to move them together.</span></p>
+<p>The menu adapts to the row. An epic in the space&rsquo;s list has no <span class="ui">Move to&hellip;</span>, because epics can only be reordered there. A row with an unsaved change adds <span class="ui">Undo this change</span>, a parent whose list you sorted adds <span class="ui">Undo the sort</span>, and with priority lanes on, an issue out of priority order adds <span class="ui">Move into its priority lane</span>. The moves and sorts are left out whenever dragging is off: while Review is showing, during a save or a refresh, while the &ldquo;order changed in Jira&rdquo; banner is showing, and on a site where Jira&rsquo;s ranking isn&rsquo;t available to you (see <a href="#refusals">Refused drops</a>).</p>
 </section>
 
 <section id="keyboard" style="scroll-margin-top:100px;">
 <h2>Moves from the keyboard</h2>
-<p>Dragging needs a pointer. Every move it makes is also in the &bull;&bull;&bull; menu:</p>
+<p>Dragging needs a pointer. From the keyboard, the &bull;&bull;&bull; menu reorders issues and moves them to another parent. Only changing an issue&rsquo;s priority by <a href="/resources/documentation/issueorder/guide/priority-lanes#change-priority">dropping it in another lane</a> needs a drag.</p>
 <ol>
 <li>Press <kbd>Tab</kbd> to reach the outline, then <kbd>&uarr;</kbd> and <kbd>&darr;</kbd> to reach the issue.</li>
 <li>To move several, tick them with <kbd>Space</kbd>, or <kbd>Shift</kbd> with the arrow keys.</li>
@@ -355,11 +368,11 @@
 <section id="change-your-mind" style="scroll-margin-top:100px;">
 <h2>Changing your mind</h2>
 <ul>
-<li><strong>Press the <span class="ui">&times;</span></strong> at the end of an issue&rsquo;s note, or on a ghost line, to put it back where it was.</li>
+<li><strong>Click <span class="ui">Undo</span></strong> beside an issue&rsquo;s note, or on a ghost line, to put it back where it was.</li>
 <li><strong>Drag it again.</strong> A second move replaces the first, and moving an issue back to its old parent cancels the move.</li>
 <li><strong>Press <kbd>&#8984;</kbd>/<kbd>Ctrl</kbd> + <kbd>Z</kbd></strong> to undo your last change.</li>
 </ul>
-<p><a href="/resources/documentation/issueorder/guide/review-and-save">Review and save</a> covers Review, Discard and what a save writes.</p>
+<p><a href="/resources/documentation/issueorder/guide/review-and-save">Review and save</a> covers Review, Discard, what a save writes, and how to undo a save.</p>
 </section>
       <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/issueorder/guide"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Get started</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/issueorder/guide/move-to"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Move to another epic</span></a></nav>
     </div>

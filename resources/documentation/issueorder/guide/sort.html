@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
   <title>Issue Order for Jira — Sort issues</title>
-  <meta name="description" content="Sort child issues in Issue Order for Jira by priority, due date, status, story points or your space’s own fields, up to three levels, previewed before you save.">
+  <meta name="description" content="Put an epic’s child issues in priority or due date order from its ••• menu in Issue Order for Jira. A head start to drag from: nothing changes until you save.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/documentation/issueorder/guide/sort">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/resources/documentation/issueorder/guide/sort">
   <meta property="og:title" content="Issue Order for Jira — Sort issues">
-  <meta property="og:description" content="Sort child issues in Issue Order for Jira by priority, due date, status, story points or your space’s own fields, up to three levels, previewed before you save.">
+  <meta property="og:description" content="Put an epic’s child issues in priority or due date order from its ••• menu in Issue Order for Jira. A head start to drag from: nothing changes until you save.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-issue-order.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Issue Order for Jira — documentation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Issue Order for Jira — Sort issues">
-  <meta name="twitter:description" content="Sort child issues in Issue Order for Jira by priority, due date, status, story points or your space’s own fields, up to three levels, previewed before you save.">
+  <meta name="twitter:description" content="Put an epic’s child issues in priority or due date order from its ••• menu in Issue Order for Jira. A head start to drag from: nothing changes until you save.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-issue-order.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -190,9 +190,9 @@
         <img src="/assets/img/Issue Order Assets/Issue Order for Jira icon.png" alt="Issue Order for Jira" style="width:64px;height:64px;border-radius:14px;box-shadow:0 0 32px rgba(124,92,230,0.25);" width="160" height="160">
       </div>
       <h1 style="text-align:center;">Sort issues</h1>
-      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Sort an epic’s child issues, or just the issues you tick, by up to three fields, with a live preview.</p>
+      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Put an epic’s child issues in priority or due date order, then drag the few that need a different place.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v2.1.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v2.2.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -219,151 +219,94 @@
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-2-0">v2.2.0 — December 30, 2026</a><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
     </aside>
 
     <div class="doc-content">
-<figure class="doc-figure"><img src="/assets/img/Issue Order Assets/sort.webp" alt="Checkout redesign is ticked and the Sort bar reads Sort the child issues of SHOP-1 Checkout redesign by Priority, Highest first, then by Due date, Soonest first, with the note 1 issue changes place. Sort keeps it in your draft. The header still reads No changes. Below it, the preview runs Build payment form (Highest), Write checkout tests, Fix rounding bug, Review with support and Ship to beta as 1.1 to 1.5, with Plan the new checkout (Low) moved to 1.6." width="1568" height="522" loading="lazy" decoding="async"><figcaption>Sort an epic&rsquo;s child issues by Priority, then by Due date. The outline previews the result before you sort.</figcaption></figure>
+<figure class="doc-figure"><img src="/assets/img/Issue Order Assets/2.2/sort.webp" alt="The &bull;&bull;&bull; menu of the epic Checkout redesign, open at the end of its row: Move up, Move down, Move to top, Move to bottom, Sort child issues by priority (highlighted), Sort child issues by due date and Open in a new tab. Its six child issues sit below it, each with its status, due date, assignee and priority." width="2000" height="1032" loading="lazy" decoding="async"><figcaption>The two sorts are in the epic&rsquo;s own &bull;&bull;&bull; menu.</figcaption></figure>
 
-<p><strong>Sort puts a list in order by the fields you pick, up to three levels deep.</strong> Tick what you want sorted, click <span class="ui">Sort&hellip;</span>, and choose. Issue Order for Jira shows the result in the outline while you choose. Click <span class="ui">Sort</span> and the new order joins your draft; nothing changes in Jira until you click <span class="ui">Save changes</span>.</p>
+<p><strong>An epic&rsquo;s &bull;&bull;&bull; menu can put its child issues in priority or due date order.</strong> It&rsquo;s a head start on a long epic: sort once, then drag the few issues that need a different place. In Issue Order for Jira the new order is part of your draft, so nothing changes in Jira until you click <span class="ui">Save changes</span>.</p>
+
+<section id="how-to-sort" style="scroll-margin-top:100px;">
+<h2><span id="sort-bar" style="scroll-margin-top:100px;"></span><span id="preview" style="scroll-margin-top:100px;"></span>Sort an epic&rsquo;s child issues</h2>
+<ol>
+<li>Point at the epic&rsquo;s row and click <span class="ui">&bull;&bull;&bull;</span> at its right end. From the keyboard, put the cursor on the epic and press <kbd>Shift</kbd> + <kbd>F10</kbd>.</li>
+<li>Choose <span class="ui">Sort child issues by priority</span> or <span class="ui">Sort child issues by due date</span>.</li>
+<li>The epic opens to show its new order, and the status line says <span class="ui">Sorted SHOP-1&rsquo;s child issues by priority. Not saved yet.</span>, with <span class="ui">Undo</span> beside it.</li>
+<li>Drag any issue that belongs somewhere else, then click <span class="ui">Save changes</span>.</li>
+</ol>
+<p><strong>In the pop-up on an epic</strong>, the epic has no row of its own, so the same two choices are in the <span class="ui">&bull;&bull;&bull;</span> menu beside <span class="ui">Close</span>.</p>
+</section>
 
 <section id="what-sort-sorts" style="scroll-margin-top:100px;">
-<h2>What Sort sorts</h2>
-<p>Sort works on what you have ticked. The bar&rsquo;s first words always say what that is.</p>
-<table class="spec-table">
-<thead><tr><th>Ticked</th><th>What is sorted</th></tr></thead>
-<tbody>
-<tr><td>One epic</td><td>Its child issues: <span class="ui">Sort the child issues of SHOP-1 Checkout redesign</span>. Ticking an epic lights up its child issues, so you can see what Sort will act on.</td></tr>
-<tr><td>Several epics</td><td>Each epic&rsquo;s child issues, each list on its own: <span class="ui">the child issues of <em>n</em> epics</span>. The epics themselves don&rsquo;t move.</td></tr>
-<tr><td>One issue with sub-tasks</td><td>Its sub-tasks: <span class="ui">the sub-tasks of SHOP-44 Tracking page</span>.</td></tr>
-<tr><td>Two or more issues</td><td>Only those issues: <span class="ui">the <em>n</em> selected issues, in their own places</span>. They trade places among the spots they already hold, and every issue you didn&rsquo;t tick stays put. Ticked issues under different epics are sorted within each epic; none changes epic.</td></tr>
-<tr><td>Nothing</td><td>Every epic&rsquo;s child issues, each list on its own: the first words read <span class="ui">the child issues in each of the <em>n</em> epics</span>, ending <span class="ui">that have them</span> when some epics have none, or <span class="ui">the child issues of the epic</span> when the space shows only one. They&rsquo;re a choice: pick <span class="ui">the epics</span> there to sort the epics themselves. With <span class="ui">Hide done</span> on, done epics are left out, with their child issues.</td></tr>
-</tbody>
-</table>
-<p><strong>Without an epic.</strong> With nothing ticked, put the cursor on the <span class="ui">Without an epic</span> heading (click it, or reach it with the arrow keys) and Sort sorts that list: <span class="ui">the issues without an epic</span>. The <span class="ui">Under epics in other spaces</span> heading works the same way. Move the cursor to any other row and Sort goes back to the child issues in each epic.</p>
-<p><strong>In the <span class="ui">Reorder child issues</span> pop-up</strong>, nothing ticked means the issue&rsquo;s own list, such as <span class="ui">the child issues of SHOP-1 Checkout redesign</span>. When some of those child issues have sub-tasks, the first words become a choice, so you can pick <span class="ui">the sub-tasks in each of the <em>n</em> child issues</span> instead (<span class="ui">&hellip;that have them</span> when only some do). In an initiative&rsquo;s pop-up, Sort opens on <span class="ui">the child issues in each of the <em>n</em> epics</span>, like the Apps page, and the initiative&rsquo;s own list of epics is the other choice.</p>
-<p><strong>In a space with no epics</strong>, nothing ticked sorts the issues themselves: <span class="ui">the issues</span>. Pick <span class="ui">the sub-tasks in each of the <em>n</em> issues</span> in the first words to sort those instead.</p>
-<p>One ticked issue with no sub-tasks gives Sort nothing to do. On the Apps page the bar then says <span class="ui">Tick an epic to sort its child issues, or tick 2 or more issues to sort just those.</span> In a space with no epics it says <span class="ui">Tick an issue with sub-tasks to sort them, or tick 2 or more issues to sort just those.</span> In the pop-up it says <span class="ui">Untick it to sort all of <em>SHOP-1</em>&rsquo;s child issues, or tick 2 or more to sort just those.</span>, or <span class="ui">&hellip;all of <em>SHOP-44</em>&rsquo;s sub-tasks&hellip;</span> when the pop-up is open on a story. You can tick and untick rows while the bar is open; the bar and the preview follow.</p>
-</section>
-
-<section id="sort-bar" style="scroll-margin-top:100px;">
-<h2>The Sort bar</h2>
-<p><span class="ui">Sort&hellip;</span> opens a slim bar between the toolbar and the outline. It reads as a sentence: <span class="ui">Sort</span> <strong>the child issues of SHOP-1 Checkout redesign</strong> <span class="ui">by</span> <strong>Priority</strong> <strong>Highest first</strong> <span class="ui">then by</span> <strong>Due date</strong> <strong>Soonest first</strong>.</p>
+<h2>What it sorts</h2>
 <ul>
-<li><strong>It opens on Rank every time</strong>, Jira&rsquo;s default order, with no <span class="ui">then by</span> levels left from the last sort. Nothing is previewed and <span class="ui">Sort</span> is off until you pick a field: the note says <span class="ui">Pick a field to sort by.</span> So opening Sort never undoes your draft, priority lanes included.</li>
-<li><strong>Pick a field after <span class="ui">by</span></strong>, then which way in the list beside it. A field starts on its first direction. A field with only one direction shows it as plain text.</li>
-<li><strong><span class="ui">+ Then by</span></strong> adds a level, up to three. Each field can be used once. The <span class="ui">&times;</span> on a <span class="ui">then by</span> level removes it.</li>
-<li><strong><kbd>Enter</kbd> only picks.</strong> Pressing it in a list chooses the option and leaves the bar open, so you can check the preview. The <span class="ui">Sort</span> button applies the sort, by click or by <kbd>Enter</kbd> on the button.</li>
-<li><strong>To close without sorting</strong>, press <kbd>Esc</kbd>, click <span class="ui">Cancel</span>, or click <span class="ui">Sort&hellip;</span> again. The preview goes and the outline is as it was.</li>
+<li><strong>One epic at a time.</strong> The menu sorts the child issues of the epic it belongs to, whatever else is ticked. Sub-tasks stay under their issue, in their own order.</li>
+<li><strong>The whole list, as it is in your draft</strong>, including issues you moved in and issues that Find or a filter leaves out.</li>
+<li><strong>Hidden done issues keep their places.</strong> While <span class="ui">Hide done</span> is on, the other issues are sorted around them. Untick it first to sort the done issues too.</li>
+<li><strong>Once, not from then on.</strong> Issues added later, or given a new priority or due date later, aren&rsquo;t moved for you. Sort again when you want to.</li>
 </ul>
-</section>
-
-<section id="preview" style="scroll-margin-top:100px;">
-<h2>The preview</h2>
-<p>While the bar is open, the outline shows the sorted order. A list being sorted opens to show it, even if it was folded. The note in the bar says where things stand:</p>
-<table class="spec-table">
-<tbody>
-<tr><td><span class="ui">Pick a field to sort by.</span></td><td>The bar has just opened. Nothing is previewed until you choose a field after <span class="ui">by</span>.</td></tr>
-<tr><td><span class="ui">Preview in the outline below.</span></td><td>Shown before there is anything to count, for example while a list is still loading.</td></tr>
-<tr><td><span class="ui">Working out the preview&hellip;</span></td><td>The app is reading what the sort needs from Jira: your site&rsquo;s priority order, or a field&rsquo;s values. <span class="ui">Sort</span> waits until it&rsquo;s done.</td></tr>
-<tr><td><span class="ui"><em>n</em> issues change place. Sort keeps it in your draft.</span></td><td>How many issues the sort moves. It says sub-tasks when you sort sub-tasks, and epics when you sort the epics.</td></tr>
-<tr><td><span class="ui"><em>n</em> issues go back to Jira&rsquo;s order.</span></td><td>With <a href="#rank">Rank</a> picked, on a list you changed in this draft: how many issues it puts back.</td></tr>
-<tr><td><span class="ui">Already in this order.</span> or <span class="ui">Already in Jira&rsquo;s order.</span></td><td>Nothing would move, so <span class="ui">Sort</span> is off.</td></tr>
-<tr><td><span class="ui">Hidden done issues keep their places.</span></td><td>Added when something moves, <span class="ui">Hide done</span> is on and a list being sorted has done issues. Only the issues you can see are sorted, around the hidden ones.</td></tr>
-</tbody>
-</table>
-<p>The count is the fewest issues that have to move. The longest run of issues already in the right order stays where it is, and only the rest change place. Moving the last issue to the top counts as one.</p>
+<p>There is no sort for the epics themselves, for sub-tasks, or for <span class="ui">Without an epic</span>. <a href="/resources/documentation/issueorder/guide/priority-lanes">Priority lanes</a> can put those lists in priority order, and several epics&rsquo; child issues at once.</p>
+<p>On a site with a level above epics, such as an initiative, the <span class="ui">&bull;&bull;&bull;</span> menu beside <span class="ui">Close</span> in an initiative&rsquo;s pop-up sorts its epics in the same way.</p>
 </section>
 
 <section id="sort-by" style="scroll-margin-top:100px;">
-<h2>What you can sort by</h2>
-<p>Every space offers these. Each names its directions in its own words.</p>
+<h2><span id="space-fields" style="scroll-margin-top:100px;"></span>The order you get</h2>
 <table class="spec-table">
-<thead><tr><th>Sort by</th><th>Directions</th></tr></thead>
+<thead><tr><th>Sort by</th><th>First</th><th>Last</th></tr></thead>
 <tbody>
-<tr><td><strong>Rank</strong></td><td><span class="ui">Jira&rsquo;s default order</span>, the only direction. It stands alone; see <a href="#rank">Rank</a>.</td></tr>
-<tr><td><strong>Priority</strong></td><td><span class="ui">Highest first</span> or <span class="ui">Lowest first</span>, in the order your Jira site lists its priorities.</td></tr>
-<tr><td><strong>Due date</strong></td><td><span class="ui">Soonest first</span> or <span class="ui">Latest first</span>.</td></tr>
-<tr><td><strong>Overdue</strong></td><td><span class="ui">Overdue first</span> or <span class="ui">Overdue last</span>. Overdue means past its due date and not done; due today isn&rsquo;t overdue yet. The overdue issues move as one group, so add a <span class="ui">then by</span> level to order them within it.</td></tr>
-<tr><td><strong>Status</strong></td><td><span class="ui">In progress, then to do, then done</span> or <span class="ui">Done, then to do, then in progress</span>. It goes by status category, so two statuses in the same category tie.</td></tr>
-<tr><td><strong>Created</strong></td><td><span class="ui">Oldest first</span> or <span class="ui">Newest first</span>.</td></tr>
-<tr><td><strong>Updated</strong></td><td><span class="ui">Least recent first</span> or <span class="ui">Most recent first</span>.</td></tr>
-<tr><td><strong>Resolved</strong></td><td><span class="ui">Earliest first</span> or <span class="ui">Latest first</span>. Unresolved issues have no value.</td></tr>
-<tr><td><strong>Summary</strong></td><td><span class="ui">A to Z, Step 2 before Step 10</span> or <span class="ui">Z to A</span>. Numbers compare as numbers, and capitals and accents don&rsquo;t count.</td></tr>
-<tr><td><strong>Key</strong></td><td><span class="ui">Lowest number first</span> or <span class="ui">Highest number first</span>. Keys from different spaces group by space key first.</td></tr>
+<tr><td><strong>Priority</strong></td><td>The most important priority, in the order your Jira site lists its priorities. If that order can&rsquo;t be read, the app uses Jira&rsquo;s default order, Highest to Lowest, but only when the issues have no other priorities; otherwise <a href="#sort-off">nothing is sorted</a>.</td><td>Issues with no priority.</td></tr>
+<tr><td><strong>Due date</strong></td><td>The earliest date, so overdue issues come first.</td><td>Issues with no due date.</td></tr>
 </tbody>
 </table>
-
-<h3 id="space-fields" style="scroll-margin-top:100px;">This space&rsquo;s fields</h3>
-<p>Below those, the list has a group headed <span class="ui">This space&rsquo;s fields</span>. The app reads them from Jira&rsquo;s edit screens, for one issue of each work type in the lists you are sorting, so it offers the fields you can set there. Start dates, end dates and story points come first when the space has them, then the rest A to Z.</p>
-<table class="spec-table">
-<thead><tr><th>Field type</th><th>Directions</th></tr></thead>
-<tbody>
-<tr><td>Numbers, such as Story Points</td><td><span class="ui">Lowest first</span> or <span class="ui">Highest first</span>.</td></tr>
-<tr><td>Dates and date-times, such as Start date</td><td><span class="ui">Earliest first</span> or <span class="ui">Latest first</span>.</td></tr>
-<tr><td>Versions, such as Fix versions</td><td><span class="ui">Earliest release first</span> or <span class="ui">Latest release first</span>, in the order Jira lists the versions.</td></tr>
-<tr><td>Choice fields, one choice or several</td><td><span class="ui">In the field&rsquo;s order</span> or <span class="ui">Reverse order</span>, following the order of the field&rsquo;s options in Jira.</td></tr>
-<tr><td>Components and labels</td><td><span class="ui">A to Z</span> or <span class="ui">Z to A</span>.</td></tr>
-</tbody>
-</table>
-<ul>
-<li><strong>A choice field with one option sorts one way.</strong> Flagged, for example, offers only <span class="ui">Flagged first</span>. Reversed it would do the same, because issues with no value always go last.</li>
-<li><strong>A field with several values</strong>, such as two fix versions, counts by its first value in the field&rsquo;s own order (A to Z for components and labels), whichever way you sort.</li>
-<li><strong>A value the field no longer offers</strong>, such as an archived version, counts as no value.</li>
-<li><strong>Never offered:</strong> fields that hold people, such as Assignee and Reporter, and free-text fields.</li>
-</ul>
-<p>The list follows what you are sorting: sub-tasks can have other fields than stories, and each space has its own. If a level&rsquo;s field isn&rsquo;t offered for what you are sorting now, that level is dropped; with none left, the bar goes back to Rank.</p>
-<p>Values for these fields, and for Updated and Resolved, are read from Jira the first time a level needs them and kept until you refresh. If a field can&rsquo;t be read, the app says <span class="ui"><em>Story Points</em> couldn&rsquo;t be read from Jira, so it leaves the issues in their order.</span></p>
-</section>
-
-<section id="then-by" style="scroll-margin-top:100px;">
-<h2>Then by: up to three levels</h2>
-<p>Levels are compared in turn, and the first one that tells two issues apart decides. <strong>Status</strong>, then <strong>Priority</strong>, then <strong>Due date</strong> puts work in progress first, orders each status by priority, and orders equal priorities by due date.</p>
-<ul>
-<li><strong>No value always goes last</strong>, whichever direction you pick. Issues with no due date stay at the bottom with <span class="ui">Soonest first</span> and with <span class="ui">Latest first</span>.</li>
-<li><strong>Ties keep the order they are in now</strong>, in either direction. Order a list by hand, then sort it by Priority, and your order survives within each priority.</li>
-</ul>
-</section>
-
-<section id="rank" style="scroll-margin-top:100px;">
-<h2>Rank: back to Jira&rsquo;s order</h2>
-<p><strong>Rank</strong> is the order the list had in Jira when the app read it. Choosing it removes the <span class="ui">then by</span> levels and hides <span class="ui">+ Then by</span>, because Rank has no ties to break.</p>
-<p>Use it to take back the order you gave a list in this draft, by sorting, by dragging or by priority lanes: the note says <span class="ui"><em>n</em> issues go back to Jira&rsquo;s order.</span> Issues you moved in from another epic stay in the list, because a move is a change of its own. With <span class="ui">Hide done</span> on, hidden done issues keep their places, and the list keeps a note, such as <span class="ui">Its child issues back in Jira&rsquo;s order, <em>n</em> moved</span>.</p>
+<span id="then-by" style="display:block;scroll-margin-top:100px;"></span>
+<p><strong>Ties keep the order they are in now.</strong> Issues with the same priority, or the same due date, stay in the order they had. So you can sort twice: by due date, then by priority, and each priority is in due date order.</p>
 </section>
 
 <section id="after-sorting" style="scroll-margin-top:100px;">
 <h2>After you sort</h2>
-<p>The bar closes, and each sorted epic stays open so you can see its new order. A sorted list gets one note rather than a note on every row:</p>
+<p>The issues the sort moved get blue numbers, and the epic&rsquo;s row gets one note for all of them: <span class="ui">Its child issues sorted by priority, 3 moved</span>. In the epic&rsquo;s own pop-up, the note is above the outline: <span class="ui">Child issues of SHOP-1 sorted by priority</span>. The number is the fewest issues that had to move; the longest run already in the right order counts as staying put.</p>
+<p>Drag an issue in the list afterwards and the sort&rsquo;s note gives way to a note on each issue that is out of its old place.</p>
+<span id="rank" style="display:block;scroll-margin-top:100px;"></span>
+<h3 id="undo-a-sort" style="scroll-margin-top:100px;">Take a sort back</h3>
 <ul>
-<li>on an epic&rsquo;s row: <span class="ui">Its child issues sorted by priority, then due date, <em>n</em> moved</span></li>
-<li>on an issue&rsquo;s row, for its sub-tasks: the same words, <span class="ui">Its child issues sorted by priority, <em>n</em> moved</span></li>
-<li>for the epics, in the header: <span class="ui">Epics sorted by priority</span></li>
-<li>on the <span class="ui">Without an epic</span> heading: <span class="ui">Sorted by priority</span></li>
+<li><strong>To the order you had just before:</strong> click <span class="ui">Undo</span> in the status line, right after the sort, or press <kbd>&#8984;</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd> on Windows).</li>
+<li><strong>To Jira&rsquo;s order:</strong> click <span class="ui">Undo</span> beside the sort&rsquo;s note, or choose <span class="ui">Undo the sort</span> from the epic&rsquo;s &bull;&bull;&bull; menu. This also drops the order you gave that list by hand before the sort. Issues you moved in from another epic stay in the list.</li>
 </ul>
-<p>A second direction is named in brackets, as in <span class="ui">sorted by priority (lowest first)</span>. Sorting ticked issues adds no list note; each moved row gets its own instead, such as <span class="ui">Moved up from <em>n</em></span>. Drag an issue in a sorted list afterwards and the list&rsquo;s note gives way to notes on the rows that moved.</p>
-<p>To take a sort back, click the <span class="ui">&times;</span> on its note, choose <span class="ui">Undo the sort</span> from the epic&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu, or press <kbd>&#8984;</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd> on Windows). <a href="/resources/documentation/issueorder/guide/review-and-save">Review and save</a> covers the rest of the draft.</p>
+<p><a href="/resources/documentation/issueorder/guide/review-and-save">Review and save</a> covers the rest of the draft.</p>
 </section>
 
 <section id="with-other-changes" style="scroll-margin-top:100px;">
 <h2>Sort and your other changes</h2>
-<p>Sort starts from each list as it is in your draft, including issues you dragged or moved in. The sort replaces that list&rsquo;s order; your moves between epics stay. One save writes everything.</p>
-<p>While the bar is open, the outline shows the preview, so other edits wait. A drag, <span class="ui">Discard</span> or <span class="ui">Save changes</span> gets <span class="ui">Sort or cancel the sort first.</span>, and Review can&rsquo;t be turned on. The other way round, <span class="ui">Sort&hellip;</span> doesn&rsquo;t open while Review is on.</p>
+<p>A sort replaces the order of that one list. Your moves between epics stay, and so do your changes to other lists. One save writes everything.</p>
+<p>With <a href="/resources/documentation/issueorder/guide/priority-lanes">priority lanes</a> on, a list you sort keeps your sort. Sort it by due date and its issues are usually out of priority order, so its lane headings give way to a count with <span class="ui">Put in lanes</span> beside it. If you turn lanes on after sorting, the list goes in lanes, and your order stays within each lane.</p>
 </section>
 
 <section id="sort-off" style="scroll-margin-top:100px;">
-<h2>When Sort is off</h2>
+<h2>When nothing is sorted</h2>
+<p>The status line says why, and your draft stays as it was:</p>
+<table class="spec-table">
+<thead><tr><th>It says</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">SHOP-1&rsquo;s child issues are already in priority order.</span> or <span class="ui">&hellip;in due date order.</span></td><td>Nothing would move.</td></tr>
+<tr><td><span class="ui">None of SHOP-1&rsquo;s child issues has a due date.</span></td><td>There are no dates to sort by among the issues that aren&rsquo;t hidden by Hide done.</td></tr>
+<tr><td><span class="ui">SHOP-1 has nothing to sort.</span></td><td>It has no child issues, or they are all done and hidden by Hide done.</td></tr>
+<tr><td><span class="ui">SHOP-1&rsquo;s child issues couldn&rsquo;t be loaded, so nothing was sorted. Try again.</span></td><td>Jira didn&rsquo;t return the list.</td></tr>
+<tr><td><span class="ui">Your site&rsquo;s priority order couldn&rsquo;t be read from Jira, so nothing was sorted.</span></td><td>The issues use priorities other than Jira&rsquo;s defaults, so the app can&rsquo;t tell which come first. Each time you sort, it tries to read the order again.</td></tr>
+</tbody>
+</table>
 
-<h3 id="over-1000" style="scroll-margin-top:100px;">Lists with more than 1,000 issues</h3>
-<p>The app shows the first 1,000 issues of a longer list and says so: <span class="ui">Some lists have more than 1,000 issues. The first 1,000 are shown, and Sort is off for those lists.</span> Sorting only such lists gets <span class="ui">This list has more than 1,000 issues, so Sort is off for it.</span> Sorting them together with other lists sorts the others and says <span class="ui">Lists with more than 1,000 issues were left as they are.</span> See <a href="/resources/documentation/issueorder/technical#issues-per-list">Limits</a>.</p>
+<h3 id="over-1000" style="scroll-margin-top:100px;">Epics with more than 1,000 child issues</h3>
+<p>The app shows the first 1,000 issues of a longer list, so it can&rsquo;t sort the whole of it: <span class="ui">SHOP-1 has more than 1,000 child issues, so it can&rsquo;t be sorted here.</span> See <a href="/resources/documentation/issueorder/technical#issues-per-list">Limits</a>.</p>
 
 <h3 id="permissions" style="scroll-margin-top:100px;">Permissions</h3>
-<p>Sorting changes Rank, which needs the Schedule issues and Edit issues permissions in the issues&rsquo; space. Without them, Sort stops with <span class="ui">You can&rsquo;t reorder issues in <em>space</em>. It needs the Schedule issues and Edit issues permissions.</span> The <a href="/resources/documentation/issueorder/admin#permissions">admin guide</a> has the details.</p>
+<p>Sorting changes Rank, which needs the Schedule issues and Edit issues permissions in the issues&rsquo; space. Without them, the app says <span class="ui">You can&rsquo;t reorder issues in <em>space</em>. It needs the Schedule issues and Edit issues permissions.</span> The <a href="/resources/documentation/issueorder/admin#permissions">admin guide</a> has the details.</p>
 
-<h3 id="busy" style="scroll-margin-top:100px;">While the app is busy</h3>
-<p><span class="ui">Sort&hellip;</span> is off while a save or a refresh runs, while Review is on, after the order changed in Jira, until you refresh, and on a site where Jira&rsquo;s ranking isn&rsquo;t available to you (see the <a href="/resources/documentation/issueorder/admin#rank-field">Admin guide</a>). If sorting doesn&rsquo;t do what you expect, see <a href="/resources/documentation/issueorder/troubleshooting#sorting">Help and support</a>.</p>
+<h3 id="busy" style="scroll-margin-top:100px;">When the menu has no sorts</h3>
+<p>The two sorts are left out of an epic&rsquo;s menu when it has no child issues, while Review is on, during a save or a refresh, and after the order changed in Jira, until you refresh. They&rsquo;re also left out on a site where Jira&rsquo;s ranking isn&rsquo;t available to you (see the <a href="/resources/documentation/issueorder/admin#rank-field">Admin guide</a>). In the pop-up on an epic, the <span class="ui">&bull;&bull;&bull;</span> button beside Close is greyed out instead, or isn&rsquo;t there when the epic has no child issues. If sorting doesn&rsquo;t do what you expect, see <a href="/resources/documentation/issueorder/troubleshooting#sorting">Help and support</a>.</p>
 </section>
       <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/issueorder/guide/move-to"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Move to another epic</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/issueorder/guide/priority-lanes"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Priority lanes</span></a></nav>
     </div>

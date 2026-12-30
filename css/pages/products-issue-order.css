@@ -68,8 +68,8 @@
        recording: in space Shop, press a child issue and sweep down, ticking
        issues across two epics (Checkout redesign and Store admin) → "3
        selected" → drag them together into Product catalog ("3 issues →
-       3.2") → each lands with its old number struck through and "From
-       SHOP-1 Checkout redesign", and the epics they left say "2 issues
+       3.2") → each lands with its old number struck through and "Moved
+       here from SHOP-1 Checkout redesign", and the epics they left say "2 issues
        moved to SHOP-5 Product catalog" → "Draft · 3 changes" → Save changes
        → "Saved 3 changes." Wording matches the app (Organizer.jsx notesFor,
        outline.js). */
@@ -186,9 +186,13 @@
     /* Sized by the demo's own width, not the window's: beside the headline it
        can be narrower on a laptop than on a phone. Titles get the room first;
        the notes shorten to whole words, never to a cut-off one. */
-    .iod-row .en .out { display: none; }
-    @container iodemo (max-width: 560px) {
-      .iod-row .mk .nm { display: none; }                 /* From SHOP-1 */
+    .iod-row .en .out, .iod-row .mk .fr { display: none; }
+    @container iodemo (max-width: 610px) {
+      .iod-row .mk .nm { display: none; }                 /* Moved here from SHOP-1 */
+    }
+    @container iodemo (max-width: 520px) {
+      .iod-row .mk .mv { display: none; }
+      .iod-row .mk .fr { display: inline; }               /* From SHOP-1 */
     }
     @container iodemo (max-width: 510px) {
       .iod { padding: 12px 12px 14px; }
@@ -269,14 +273,14 @@
       width: 0%; transition: width 0.3s ease;
     }
     .hiw-tab-btn.active .hiw-tab-progress { width: 100%; }
-    /* 1568:633 — the docs' captures of the app, the tallest of them. `.zoomable` (further down)
+    /* 2000:1226 — the docs' captures of the app, the tallest of them. `.zoomable` (further down)
        sets position:relative at the same specificity and would win on source
        order, turning top:100px into a 100px shove down; hence the doubled class. */
     .hiw-preview, .hiw-preview.zoomable {
       position: sticky; top: 100px;
       border-radius: 14px; overflow: hidden;
       border: 1px solid var(--border); background: #FFFFFF;
-      aspect-ratio: 1568 / 633;
+      aspect-ratio: 2000 / 1226;
     }
     .hiw-panel-wrap { position: relative; width: 100%; height: 100%; }
     .hiw-panel {
@@ -534,7 +538,7 @@
 
     @media (max-width: 960px) {
       .hiw-interactive { grid-template-columns: 1fr; }
-      .hiw-preview.zoomable { position: relative; top: 0; aspect-ratio: 1568 / 633; }
+      .hiw-preview.zoomable { position: relative; top: 0; aspect-ratio: 2000 / 1226; }
     }
     @media (max-width: 768px) {
       .product-hero-inner { padding: 0 24px; }

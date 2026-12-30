@@ -61,7 +61,7 @@
       if (instant) { void rowsBox.offsetHeight; rowsBox.classList.remove('instant'); }
     }
     // The app's marks: each moved issue gets its new number, the old one
-    // struck through and "From SHOP-1 Checkout redesign"; each epic it left
+    // struck through and "Moved here from SHOP-1 Checkout redesign"; each epic it left
     // says "2 issues moved to SHOP-5 Product catalog". Both are written in
     // parts so the CSS can shorten them to whole words in a narrow demo.
     function marks(on) {
@@ -69,7 +69,7 @@
         const r = byKey[k], from = BEFORE.parent[k];
         r.classList.toggle('moved', on);
         r.querySelector('.o').textContent = on ? BEFORE.num[k] : '';
-        r.querySelector('.mk').innerHTML = on ? 'From ' + from + '<span class="nm"> ' + EPIC_NAME[from] + '</span>' : '';
+        r.querySelector('.mk').innerHTML = on ? '<span class="mv">Moved here from</span><span class="fr">From</span> ' + from + '<span class="nm"> ' + EPIC_NAME[from] + '</span>' : '';
       });
       Object.keys(EPIC_NAME).forEach(ep => {
         const n = PICK.filter(k => BEFORE.parent[k] === ep).length;

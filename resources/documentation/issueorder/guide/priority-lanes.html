@@ -192,7 +192,7 @@
       <h1 style="text-align:center;">Priority lanes</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Keep an epic’s child issues grouped by priority while you set the order within each priority by hand.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v2.1.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v2.2.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -219,33 +219,33 @@
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-2-0">v2.2.0 — December 30, 2026</a><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
     </aside>
 
     <div class="doc-content">
-<figure class="doc-figure"><img src="/assets/img/Issue Order Assets/lanes.webp" alt="Priority lanes ticked, covering Child issues: Checkout redesign&rsquo;s child issues are grouped under Highest &middot; 1, High &middot; 2, Medium &middot; 2 and Low &middot; 1, with Plan the new checkout now 1.6, the old 1.1 struck through and the note Moved down from 1.1, and the header reads Draft &middot; 2 changes. Store admin below starts its own lanes with Highest &middot; 2." width="1568" height="633" loading="lazy" decoding="async"><figcaption>Ticking Priority lanes groups each epic&rsquo;s child issues by priority, as a draft. You still set the order within each lane.</figcaption></figure>
+<figure class="doc-figure"><img src="/assets/img/Issue Order Assets/2.2/lanes.webp" alt="Priority lanes switched on, so the View button reads View: priority lanes. Checkout redesign&rsquo;s child issues are grouped under Highest &middot; 1, High &middot; 2, Medium &middot; 2 and Low &middot; 1. The header reads Draft &middot; 3 changes, and a line at the foot says 3 issues were put in their priority lanes and nothing is saved yet." width="2000" height="1065" loading="lazy" decoding="async"><figcaption>Switching on Priority lanes groups each epic&rsquo;s child issues by priority, as a draft. You still set the order within each lane.</figcaption></figure>
 
 <p><strong>Priority lanes put a list in priority order, grouped into lanes, and keep it that way while you order it by hand.</strong> You want an epic&rsquo;s child issues most important first, but in your own order within each priority. Turn lanes on and the lists inside epics are put in lanes at once, as part of your draft.</p>
 <p>The lane headings are shown in Issue Order for Jira only; Jira never sees them. When you save, Jira gets the new order (Rank) and any priority you changed, so boards and backlogs follow. Turn lanes off before you save and the lists go back to the order you had.</p>
 
 <section id="turn-on" style="scroll-margin-top:100px;">
 <h2>Turn lanes on</h2>
-<p>Lanes are off each time you open the app. Tick <span class="ui">Priority lanes</span> in the toolbar, after <span class="ui">Hide done</span> and <span class="ui">Numbers</span>. The same switch is in the <span class="ui">Reorder child issues</span> pop-up.</p>
+<p>Lanes are off each time you open the app. Open the <span class="ui">View</span> menu in the toolbar and tick <span class="ui">Priority lanes</span>, below <span class="ui">Hide done</span> and <span class="ui">Numbers</span>. While lanes are on, the button reads <span class="ui">View: priority lanes</span>. The pop-up on an issue has the same menu.</p>
 <ul>
-<li><strong>Ticking it puts lists in lanes</strong>, as one change in your draft. On the Apps page, in a space with epics, a choice appears beside the switch:
+<li><strong>Ticking it puts lists in lanes</strong>, as one change in your draft. On the Apps page, in a space with epics, a choice appears under the tick box:
 <ul>
 <li><span class="ui">Child issues</span> (the default): the lists inside epics, so each epic&rsquo;s child issues and each issue&rsquo;s sub-tasks. The order of the epics themselves is left alone.</li>
 <li><span class="ui">Child issues and epics</span>: every list, so the epics, <span class="ui">Without an epic</span> and <span class="ui">Under epics in other spaces</span> too. Going back to Child issues takes the epics back out: <span class="ui">Epics taken out of lanes: back to the order you had.</span></li>
 </ul>
-In the <span class="ui">Reorder child issues</span> pop-up there&rsquo;s no choice: the lists there are all inside the issue you opened. In a space without epics there&rsquo;s no choice either, and every list goes in lanes. </li>
-<li>Each list is sorted by priority, most important first, keeping your order within each priority. The status line says how many issues moved: <span class="ui"><em>n</em> issues put in their priority lanes. Not saved yet: Save changes writes it to Jira, and turning lanes off takes it back.</span> Lists you open later, by unfolding an epic or changing <span class="ui">Show</span>, are put in lanes as they appear, quietly: they don&rsquo;t take your next undo. A list loaded only for <span class="ui">Find</span> or a Sort preview isn&rsquo;t touched until you open it.</li>
-<li><strong>Each list once per time you turn lanes on.</strong> If you <span class="ui">Discard</span>, undo or <span class="ui">&times;</span> a list&rsquo;s lane moves, they aren&rsquo;t redone; that list shows its count and <a href="#put-in-lanes">Put in lanes</a> instead.</li>
+In the pop-up on an issue there&rsquo;s no choice, because the lists there are all inside that issue; it appears if the breadcrumb takes you out to the whole space. In a space without epics there&rsquo;s no choice either, and every list goes in lanes. </li>
+<li>Each list is sorted by priority, most important first, keeping your order within each priority. The status line says how many issues moved: <span class="ui"><em>n</em> issues put in their priority lanes. Not saved yet: Save changes writes it to Jira, and turning lanes off takes it back.</span> Lists you open later, by opening an epic or with <span class="ui">Expand</span> or <span class="ui">Expand all</span>, are put in lanes as they appear, quietly: they don&rsquo;t take your next undo. A list the app has only read for Find, a filter or an epic&rsquo;s count isn&rsquo;t touched until you open it.</li>
+<li><strong>Each list once per time you turn lanes on.</strong> If you <span class="ui">Discard</span> or undo a list&rsquo;s lane moves, they aren&rsquo;t redone; that list shows its count and <a href="#put-in-lanes">Put in lanes</a> instead.</li>
 <li><strong>Unticking it takes the lane moves back</strong> for every list you haven&rsquo;t changed since: <span class="ui">Taken out of lanes: back to the order you had.</span> Anything you changed after turning lanes on stays in your draft.</li>
-<li><strong>Some lists aren&rsquo;t put in lanes:</strong> lists in a space where you can&rsquo;t reorder, lists past 1,000 issues, a list you&rsquo;ve just sorted or restored (your choice stands), and child lists of a done epic hidden by <span class="ui">Hide done</span>. They show their count instead. An issue you moved into a list keeps the place you gave it.</li>
-<li><strong>It waits</strong> while unsaved changes from before are on offer, while a save or refresh runs (the switch is greyed out then), and if Jira&rsquo;s priority order couldn&rsquo;t be read (turning lanes off and on tries again). In that case lanes show Jira&rsquo;s default priorities (Highest to Lowest) but no list is rearranged.</li>
+<li><strong>Some lists aren&rsquo;t put in lanes:</strong> lists in a space where you can&rsquo;t reorder, lists past 1,000 issues, a list you sort or restore while lanes are on (your choice stands), and child lists of a done epic hidden by <span class="ui">Hide done</span>. The ones you can see show their count instead. An issue you moved into a list keeps the place you gave it.</li>
+<li><strong>It waits</strong> while unsaved changes from before are on offer, while a save or refresh runs (the tick box is greyed out then), and if Jira&rsquo;s priority order couldn&rsquo;t be read (turning lanes off and on tries again). In that case lanes show Jira&rsquo;s default priorities (Highest to Lowest) but no list is rearranged.</li>
 <li>With lanes on, <span class="ui">How it works</span> (the <span class="ui">?</span> button) adds a short note about them.</li>
 </ul>
 </section>
@@ -259,17 +259,18 @@ In the <span class="ui">Reorder child issues</span> pop-up there&rsquo;s no choi
 <li><strong>It shows at least 5 issues.</strong> In a shorter list the headings would be as tall as the issues. The priority icons still show.</li>
 </ul>
 <p>Issues hidden by <span class="ui">Hide done</span>, and new issues waiting in <a href="#not-placed-yet">Not placed yet</a>, don&rsquo;t count. Issues with no priority go in a last lane, <span class="ui">No priority</span>.</p>
+<p><strong>With a <span class="ui">Status</span> or <span class="ui">Assignee</span> filter on</strong>, the headings aren&rsquo;t shown: the outline lists only the issues that match and what they sit under. The lists are still in their lanes, so a drop can still <a href="#change-priority">change a priority</a>. Clear the filters to see the headings again. Find hides them too, unless it finds the epic itself.</p>
 </section>
 
 <section id="out-of-order" style="scroll-margin-top:100px;">
 <h2>A list out of priority order</h2>
-<p>Turning lanes on puts lists in priority order, so you&rsquo;ll mostly see this on a list you can&rsquo;t reorder, a list past 1,000 issues, or one whose lane moves you discarded or undid. A list that mixes priorities but isn&rsquo;t in priority order gets no headings, because a Medium heading over High and Low issues would say nothing true. It gets a count instead, with a <span class="ui">Put in lanes</span> link beside it:</p>
+<p>Turning lanes on puts lists in priority order, so you&rsquo;ll mostly see this on a list you can&rsquo;t reorder, a list past 1,000 issues, one whose lane moves you discarded or undid, or one you put in another order since. A list that mixes priorities but isn&rsquo;t in priority order gets no headings, because a Medium heading over High and Low issues would say nothing true. It gets a count instead, with a <span class="ui">Put in lanes</span> link beside it:</p>
 <ul>
 <li>on an epic&rsquo;s row, for its child issues: <span class="ui"><em>n</em> of <em>m</em> issues out of priority order</span></li>
 <li>on an issue&rsquo;s row, for its sub-tasks: <span class="ui"><em>n</em> of <em>m</em> sub-tasks out of priority order</span></li>
-<li>on the <span class="ui">Without an epic</span> heading, and in the header for the top list (the epics with <span class="ui">Child issues and epics</span>, the issues in a space without epics, or in the pop-up the issue&rsquo;s own list): <span class="ui"><em>n</em> of <em>m</em> out of priority order</span></li>
+<li>on the <span class="ui">Without an epic</span> and <span class="ui">Under epics in other spaces</span> headings, and in the header for the top list (the epics with <span class="ui">Child issues and epics</span>, the issues in a space without epics, or in the pop-up the issue&rsquo;s own list): <span class="ui"><em>n</em> of <em>m</em> out of priority order</span></li>
 </ul>
-<p>The epics and <span class="ui">Without an epic</span> get lanes, and so a count, only with <span class="ui">Child issues and epics</span> picked.</p>
+<p>In a space with epics, the epics and those two sections get lanes, and so a count, only with <span class="ui">Child issues and epics</span> picked.</p>
 <p>A row shows its count while the row is open. Short lists get a count too: three sub-tasks can be out of order.</p>
 <p><strong>How issues are counted.</strong> The app finds the longest run of issues already in priority order and counts the rest: the fewest issues that would have to move. When it could go either way, the issue further down is the one counted, as in an important issue buried under less important ones.</p>
 <p>Out-of-order issues aren&rsquo;t highlighted. To fix one on its own, choose <span class="ui">Move into its priority lane</span> from its <span class="ui">&bull;&bull;&bull;</span> menu; only out-of-order issues have it. The issue moves the shortest way: up to the end of its own lane if it&rsquo;s more important than the lane it sits in, or down to the start of its own lane if it&rsquo;s less important.</p>
@@ -279,19 +280,21 @@ In the <span class="ui">Reorder child issues</span> pop-up there&rsquo;s no choi
 <h2>Put in lanes</h2>
 <p><span class="ui">Put in lanes</span> does for one list what turning lanes on does for all of them. It moves every issue in the list into its priority&rsquo;s lane, most important first, and keeps your order within each lane. On a row, its tooltip says so: <span class="ui">Move every issue in this list into its priority&rsquo;s lane, keeping your order within each lane. Nothing changes in Jira until you save.</span></p>
 <ul>
-<li><strong>It sorts only the issues you can see.</strong> Issues hidden by <span class="ui">Hide done</span> and issues in Not placed yet keep their places. Untick Hide done afterwards and the list may count as out of order again.</li>
-<li><strong>It&rsquo;s part of your draft.</strong> Each moved row is marked, with its own <span class="ui">&times;</span>, and <kbd>&#8984;</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) undoes the whole step.</li>
+<li><strong>Hidden done issues keep their places</strong> while <span class="ui">Hide done</span> is on, and so do issues in Not placed yet. Everything else in the list is sorted, including issues that Find or a filter leaves out. Untick Hide done afterwards and the list may count as out of order again.</li>
+<li><strong>It&rsquo;s part of your draft.</strong> Each moved row is marked, with its own <span class="ui">Undo</span>, and <kbd>&#8984;</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) undoes the whole step.</li>
 <li><strong>It doesn&rsquo;t work on lists past 1,000 issues.</strong> The app says <span class="ui">Lists with more than 1,000 issues can&rsquo;t be put in lanes here.</span></li>
 </ul>
-<p>Once the list is in priority order, its headings appear, as long as it shows at least 5 issues. It does much what <a href="/resources/documentation/issueorder/guide/sort#sort-by">Sort by Priority, Highest first</a> does, for one list, leaving new issues alone.</p>
+<p>Once the list is in priority order, its headings appear, as long as it shows at least 5 issues. It does much what <a href="/resources/documentation/issueorder/guide/sort">Sort child issues by priority</a> does for an epic, but works on any list that lanes cover and leaves new issues alone.</p>
 </section>
 
 <section id="change-priority" style="scroll-margin-top:100px;">
 <h2>Drag into another lane to change priority</h2>
 <p>In a list with lane headings, an issue you drop into another lane takes that lane&rsquo;s priority. The label beside the pointer says so before you let go: <span class="ui">&middot; becomes High</span>. Drop on a lane&rsquo;s heading to put the issue at the top of that lane.</p>
-<p>The row then shows its new priority icon and the note <span class="ui">Priority Low &rarr; High</span>, and the priority counts as a change in your draft. The <span class="ui">&times;</span> on the row undoes the move and the priority together. Issues you drag in from another epic take the lane&rsquo;s priority too.</p>
+<p>The row then shows its new priority icon and the note <span class="ui">Priority Low &rarr; High</span>, and the priority counts as a change in your draft. <span class="ui">Undo</span> on the row undoes the move and the priority together. Issues you drag in from another epic take the lane&rsquo;s priority too.</p>
 <ul>
-<li><strong>Only lanes with headings change priority.</strong> In a list without headings (too short, or out of order), a drop only changes the order. <span class="ui">Move to&hellip;</span> and the keyboard moves never change priority.</li>
+<li><strong>Only a list in lanes changes priority.</strong> In a list that is too short for headings, or out of priority order, a drop only changes the order.</li>
+<li><strong>Only a drag changes priority.</strong> <span class="ui">Move to&hellip;</span>, the <span class="ui">&uarr;</span> <span class="ui">&darr;</span> buttons and the moves in the &bull;&bull;&bull; menu never do. If one of them takes an issue past its own lane, the list is out of priority order, so its headings give way to the count.</li>
+<li><strong>With a filter on, there are no headings to go by.</strong> Check the label beside the pointer: it still says <span class="ui">becomes High</span> when a drop would change the priority.</li>
 <li><strong>The No priority lane</strong> doesn&rsquo;t clear a priority. An issue dropped there just moves.</li>
 <li><strong>Changing a priority needs the Edit issues permission</strong> in the issue&rsquo;s space. Reordering needs it too, so without it the app won&rsquo;t move the issue at all; see the <a href="/resources/documentation/issueorder/admin#permissions">admin guide</a>. If Jira turns down a priority when you save, the row says <span class="ui">Priority not changed:</span> with Jira&rsquo;s reason, and the change stays in your draft.</li>
 </ul>
@@ -311,6 +314,7 @@ In the <span class="ui">Reorder child issues</span> pop-up there&rsquo;s no choi
 <ul>
 <li><strong>What counts as new.</strong> The first time lanes show you a list, everything already in it counts as placed, so the row starts empty. After that, an issue created since then, or since you last chose <span class="ui">Keep where they are</span>, waits here.</li>
 <li><strong>Done issues never wait here</strong>, and nor do issues you moved into the list in your draft.</li>
+<li><strong>A <span class="ui">Status</span> or <span class="ui">Assignee</span> filter hides the row</strong> and its two buttons, and so can Find. Clear them to place new issues.</li>
 <li><strong>It&rsquo;s yours alone.</strong> The app keeps it per person, site and list in this browser&rsquo;s storage: a time and issue keys, nothing else. Teammates have their own. In another browser, or after you clear site data, each list starts again with nothing waiting.</li>
 <li><strong>Placing and keeping are remembered at once.</strong> If you then discard your draft, the issues go back to Jira&rsquo;s order but don&rsquo;t come back here.</li>
 </ul>
@@ -318,7 +322,7 @@ In the <span class="ui">Reorder child issues</span> pop-up there&rsquo;s no choi
 
 <section id="priority-order" style="scroll-margin-top:100px;">
 <h2>Which priority comes first</h2>
-<p>Lanes follow your site&rsquo;s own priorities, in the order your Jira site lists them, most important first. Priorities you added or renamed are used as they are. If the order can&rsquo;t be read, the app uses Jira&rsquo;s defaults, Highest, High, Medium, Low and Lowest, and issues with any other priority go under <span class="ui">No priority</span>. <a href="/resources/documentation/issueorder/guide/sort#sort-by">Sort by Priority</a> uses the same order.</p>
+<p>Lanes follow your site&rsquo;s own priorities, in the order your Jira site lists them, most important first. Priorities you added or renamed are used as they are. If the order can&rsquo;t be read, the app uses Jira&rsquo;s defaults, Highest, High, Medium, Low and Lowest, and issues with any other priority go under <span class="ui">No priority</span>. <a href="/resources/documentation/issueorder/guide/sort#sort-by">Sort child issues by priority</a> uses the same order, but when it can&rsquo;t be read and the issues have other priorities, it sorts nothing and says so.</p>
 </section>
       <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/issueorder/guide/sort"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Sort issues</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/issueorder/guide/review-and-save"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Review and save</span></a></nav>
     </div>

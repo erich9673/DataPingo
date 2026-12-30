@@ -186,7 +186,7 @@
       <h1 style="text-align:center;">Help and support</h1>
       <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Every message Issue Order for Jira can show, what it means and what to do, and how to reach us.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
-        <span class="doc-hero-badge">v2.1.0 &mdash; Latest</span>
+        <span class="doc-hero-badge">v2.2.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
           <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57471 0.781006L14.2041 4.94319L7.57471 9.10538L0.945292 4.94319L7.57471 0.781006Z"/><path d="M13.1 6.7104L7.5 10.2263L1.9 6.7104L0.500001 7.58937L7.5 11.9842L14.5 7.58937L13.1 6.7104Z"/><path d="M13.1 9.50715L7.5 13.023L1.9 9.50715L0.500001 10.3861L7.5 14.781L14.5 10.3861L13.1 9.50715Z"/></svg>
           Runs on Atlassian
@@ -213,7 +213,7 @@
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/troubleshooting" class="is-current" aria-current="page">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/release-notes">Release notes</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/release-notes/v2-2-0">v2.2.0 — December 30, 2026</a><a href="/resources/documentation/issueorder/release-notes/v2-1-0">v2.1.0 — November 11, 2026</a></div>
       </nav>
       <p class="doc-toc-heading doc-toc-heading--sub">On this page</p>
       <nav class="doc-toc doc-toc--auto"></nav>
@@ -229,9 +229,19 @@
 <p class="ts-fix">Reload the page in your browser, then open the app again. If it keeps happening, write to support.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">Reorder child issues isn&rsquo;t in an issue&rsquo;s &bull;&bull;&bull; menu</p>
-<p class="ts-cause">It&rsquo;s offered only on issues in Jira software and business spaces. Jira Service Management (JSM), Customer Service Management and Jira Product Discovery spaces don&rsquo;t have it.</p>
+<p class="ts-msg">Reorder child issues isn&rsquo;t in an issue&rsquo;s &bull;&bull;&bull; menu &nbsp;/&nbsp; Reorganize isn&rsquo;t on an issue</p>
+<p class="ts-cause">It&rsquo;s offered only on issues in Jira software and business spaces. Jira Service Management (JSM), Customer Service Management and Jira Product Discovery spaces don&rsquo;t have it. <span class="ui">Issue Order &middot; Reorganize</span>, in the right-hand column, shows only on epics in those same spaces.</p>
 <p class="ts-fix">Open it on an issue in a software or business space, or from <span class="ui">Apps</span> &rarr; <span class="ui">Issue Order for Jira</span>. If it&rsquo;s missing everywhere, ask a Jira admin whether the app is installed. See <a href="/resources/documentation/issueorder/before-you-start#where-to-open">Where to open it</a>.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">Couldn&rsquo;t open Issue Order. Reload the page, or use Reorder child issues in the &bull;&bull;&bull; menu.</p>
+<p class="ts-cause">You pressed <span class="ui">Reorganize</span> on an epic and Jira didn&rsquo;t open the pop-up.</p>
+<p class="ts-fix">Reload the page and try again, or open the epic&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu and choose <span class="ui">Reorder child issues</span>. It&rsquo;s the same organizer.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">The line on an epic reads Child issues, with no count</p>
+<p class="ts-cause">The app couldn&rsquo;t count the epic&rsquo;s child issues, for example because the connection dropped. While it counts, the line reads <span class="ui">Counting&hellip;</span>. The count covers only issues you can see, and can be a few seconds behind a change made in Jira.</p>
+<p class="ts-fix"><span class="ui">Reorganize</span> works without the count. To count again, point at the line, or come back to the tab a minute later.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Spaces couldn&rsquo;t be loaded.</p>
@@ -256,7 +266,7 @@
 <div class="ts-item">
 <p class="ts-msg">Issues couldn&rsquo;t be loaded. Jira said: &hellip;</p>
 <p class="ts-cause">Jira refused or failed to read a list, for the reason it gives after &ldquo;Jira said:&rdquo;. Without &ldquo;Jira said:&rdquo;, the reason is your browser&rsquo;s own, usually a dropped connection.</p>
-<p class="ts-fix">Press <span class="ui">Try again</span> on the list, or <span class="ui">Refresh from Jira</span> (&#8635;) in the toolbar.</p>
+<p class="ts-fix">Press <span class="ui">Try again</span> on the list, or <span class="ui">Refresh from Jira</span> (&#8635;) in the top line.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Jira didn&rsquo;t let Issue Order read these issues. Your Jira admin may need to update the app.</p>
@@ -266,12 +276,12 @@
 <div class="ts-item">
 <p class="ts-msg">Jira is limiting requests right now. Wait a few seconds, then try again.</p>
 <p class="ts-cause">Jira kept answering that too many requests were coming in, even after the app waited and tried again four times.</p>
-<p class="ts-fix">Wait a few seconds, then press <span class="ui">Try again</span>, or repeat what you were doing. Nothing was changed.</p>
+<p class="ts-fix">Wait a few seconds, then press <span class="ui">Try again</span>, or repeat what you were doing. If it came up during a save, the message says what was saved; the rest is still in your draft.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">Some lists have more than 1,000 issues. The first 1,000 are shown, and Sort is off for those lists.</p>
-<p class="ts-cause">A list shows at most 1,000 issues, in Rank order. Past that, it ends with <span class="ui">Only the first 1,000 issues by Rank are shown here.</span>, and the counts that include it end in a +, such as <span class="ui">1,000+</span>. With <span class="ui">Hide done</span> ticked, it shows its first 1,000 open issues instead. See <a href="/resources/documentation/issueorder/technical#limits">Limits</a>.</p>
-<p class="ts-fix">You can still drag and move the issues it shows. To sort the list, move some of its issues to another epic first.</p>
+<p class="ts-msg">Some lists have more than 1,000 issues. The first 1,000 are shown, and those lists can&rsquo;t be sorted.</p>
+<p class="ts-cause">A list shows at most 1,000 issues, in Rank order. Past that, it ends with <span class="ui">Only the first 1,000 issues by Rank are shown here.</span>, and the counts that include it end in a +, such as <span class="ui">1,000+</span>. With <span class="ui">Hide done</span> ticked under <span class="ui">View</span>, it shows its first 1,000 open issues instead. See <a href="/resources/documentation/issueorder/technical#limits">Limits</a>.</p>
+<p class="ts-fix">You can still drag and move the issues it shows. To sort an epic, move some of its issues to another epic first.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Lists with more than 1,000 issues will switch once your changes are saved or discarded.</p>
@@ -281,7 +291,7 @@
 <div class="ts-item">
 <p class="ts-msg">An issue created or moved in Jira doesn&rsquo;t show</p>
 <p class="ts-cause">Each list is read when it first opens. Changes made in Jira after that show when the lists are read again.</p>
-<p class="ts-fix">Press <span class="ui">Refresh from Jira</span> (&#8635;); your unsaved changes are put back on top. With nothing unsaved, nothing to undo, and no pop-up or Sort bar open, coming back to the tab also reloads the outline by itself, once the lists are more than a minute old.</p>
+<p class="ts-fix">Press <span class="ui">Refresh from Jira</span> (&#8635;); your unsaved changes are put back on top. With nothing unsaved, nothing to undo or redo in the draft, and none of the toolbar&rsquo;s menus open, coming back to the tab also reloads the outline by itself, once the lists are more than a minute old.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Loaded the latest from Jira. <em>n</em> lists couldn&rsquo;t be read, so they show what was loaded before.</p>
@@ -290,13 +300,38 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">No issues match &ldquo;&hellip;&rdquo;.</p>
-<p class="ts-cause">Find looks through what&rsquo;s loaded: the top list and the level under it, and sub-tasks only once their issue has been opened. With <span class="ui">Hide done</span> ticked, done issues aren&rsquo;t found. A whole key, like SHOP-9, finds that issue (or a summary that names it), not SHOP-90.</p>
-<p class="ts-fix">Untick <span class="ui">Hide done</span>, or choose <span class="ui">Sub-tasks</span> under <span class="ui">Show</span>, then search again.</p>
+<p class="ts-cause">Find looks through what&rsquo;s loaded: the top list and the level under it, and sub-tasks only once their issue has been opened. With <span class="ui">Hide done</span> ticked under <span class="ui">View</span>, done issues aren&rsquo;t found. A whole key, like SHOP-9, finds that issue (or a summary that names it), not SHOP-90.</p>
+<p class="ts-fix">Untick <span class="ui">Hide done</span>, or clear the box, press <span class="ui">Expand all</span> so sub-tasks load, and search again.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">No issues are in In Progress. &nbsp;/&nbsp; No issues are assigned to Sara Kim. &nbsp;/&nbsp; No issues are unassigned. &nbsp;/&nbsp; No issues match both filters. &nbsp;/&nbsp; No issues match &ldquo;&hellip;&rdquo; with the filters on.</p>
+<p class="ts-cause">The <span class="ui">Status</span> or <span class="ui">Assignee</span> filter is on, and nothing loaded matches it. With both on, an issue must match both. While lists are still loading it reads <span class="ui">Still reading issues&hellip;</span>. If done issues would match, the message adds <span class="ui">Untick Hide done to see what it hides.</span></p>
+<p class="ts-fix">Click <span class="ui">Status</span> or <span class="ui">Assignee</span>, then <span class="ui">Show every status</span> or <span class="ui">Show everyone</span>, or untick <span class="ui">Hide done</span> under <span class="ui">View</span>. A list past 1,000 issues is filtered only in the part that&rsquo;s loaded.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">Some issues couldn&rsquo;t be read, so the filters may leave some out. &nbsp;/&nbsp; No matches among the issues that could be read.</p>
+<p class="ts-cause">A filter looks at every list in the outline, and Jira didn&rsquo;t return some of them.</p>
+<p class="ts-fix">Press <span class="ui">Try again</span> in the banner.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">A status can&rsquo;t be ticked: Hidden by Hide done</p>
+<p class="ts-cause"><span class="ui">Hide done</span> is on, so done issues aren&rsquo;t in the outline to filter. Ticking <span class="ui">Hide done</span> also takes any done status out of the filter.</p>
+<p class="ts-fix">Untick <span class="ui">Hide done</span> under <span class="ui">View</span>, then tick the status.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">Assignees, due dates or an epic&rsquo;s open count don&rsquo;t show</p>
+<p class="ts-cause">The assignee and due date columns show only when an issue in view has one, and a narrow window shows initials only, then leaves the due date out. An epic says how many of its issues are open once its list has loaded: by itself in a space with up to 50 epics, or once you&rsquo;ve opened the epic in a bigger one. An epic with more than 1,000 child issues doesn&rsquo;t say.</p>
+<p class="ts-fix">Widen the window, or press <span class="ui">Expand</span>. To pick up a change just made in Jira, press <span class="ui">Refresh from Jira</span> (&#8635;).</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">Expand or Expand all is greyed out</p>
+<p class="ts-cause">Find, a filter or Review is on, and already opens what it finds. Or nothing in view has anything under it to open.</p>
+<p class="ts-fix">Clear the box and the filters, or click <span class="ui">Show everything</span> to leave Review.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">All <em>n</em> epics are done. Untick Hide done to see them. &nbsp;/&nbsp; SHOP-7 has no child issues yet. &nbsp;/&nbsp; This space has no issues yet.</p>
 <p class="ts-cause">Everything in the list is done and <span class="ui">Hide done</span> is ticked, or there is nothing in it yet. A space with no epics opens on its issues, and the message uses the space&rsquo;s own word for them, such as tasks. Inside the outline, an epic like that reads <span class="ui">All <em>n</em> are done. Untick Hide done to see them.</span> or <span class="ui">Nothing here yet. Drop issues here to move them in.</span></p>
-<p class="ts-fix">Untick <span class="ui">Hide done</span>, or drag issues onto the empty epic to move them in.</p>
+<p class="ts-fix">Untick <span class="ui">Hide done</span> under <span class="ui">View</span>, or drag issues onto the empty epic to move them in.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">This space has no issues of its own here. <em>n</em> issues sit under epics in other spaces, below.</p>
@@ -345,68 +380,48 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">Issues I know exist don&rsquo;t appear</p>
-<p class="ts-cause">Jira returns only issues you can see, so the app shows only those. <span class="ui">Hide done</span>, ticked to start with, hides done issues too.</p>
-<p class="ts-fix">Untick <span class="ui">Hide done</span>. For issues you can&rsquo;t see in Jira either, ask the space&rsquo;s admin for access.</p>
+<p class="ts-cause">Jira returns only issues you can see, so the app shows only those. <span class="ui">Hide done</span>, ticked to start with, hides done issues too, and a filter hides everything it doesn&rsquo;t match.</p>
+<p class="ts-fix">Untick <span class="ui">Hide done</span> under <span class="ui">View</span>, and clear the <span class="ui">Status</span> and <span class="ui">Assignee</span> filters. For issues you can&rsquo;t see in Jira either, ask the space&rsquo;s admin for access.</p>
 </div>
 </section>
 
 <section id="sorting" style="scroll-margin-top:100px;">
 <h2>Sorting</h2>
-<p>A sort only changes your draft; nothing reaches Jira until you save. See <a href="/resources/documentation/issueorder/guide/sort">Sort issues</a>.</p>
+<p>An epic&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu has <span class="ui">Sort child issues by priority</span> and <span class="ui">Sort child issues by due date</span>. In the pop-up on an epic they&rsquo;re in the <span class="ui">&bull;&bull;&bull;</span> beside <span class="ui">Close</span>. A sort only changes your draft; nothing reaches Jira until you save. See <a href="/resources/documentation/issueorder/guide/sort">Sort issues</a>.</p>
 <div class="ts-item">
-<p class="ts-msg">Sort&hellip; is greyed out</p>
-<p class="ts-cause">Sort waits while a save or a refresh runs, while the <a href="#saving">&ldquo;order changed in Jira&rdquo; banner</a> shows, and in Review. It&rsquo;s also off when Jira&rsquo;s ranking isn&rsquo;t available to you.</p>
-<p class="ts-fix">Let the save finish, press <span class="ui">Refresh</span> in the banner, or click <span class="ui">Show everything</span> to leave Review.</p>
+<p class="ts-msg">The sorts aren&rsquo;t in a row&rsquo;s &bull;&bull;&bull; menu</p>
+<p class="ts-cause">They&rsquo;re only on epics (and issues above them) that have something under them, not on stories, tasks or sub-tasks. While a save or a refresh runs, while the <a href="#saving">&ldquo;order changed in Jira&rdquo; banner</a> shows, in Review, and when Jira&rsquo;s ranking isn&rsquo;t available to you, a row&rsquo;s menu leaves out everything that moves or sorts.</p>
+<p class="ts-fix">Open the epic&rsquo;s own <span class="ui">&bull;&bull;&bull;</span> menu. If the sorts aren&rsquo;t in it, let the save finish, press <span class="ui">Refresh</span> in the banner, or click <span class="ui">Show everything</span> to leave Review.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">Sort or cancel the sort first.</p>
-<p class="ts-cause">The Sort bar is open, and the outline shows its preview, so dragging, the <span class="ui">&times;</span> undo buttons on rows, <span class="ui">Discard</span> and <span class="ui">Save changes</span> wait for it.</p>
-<p class="ts-fix">Press <span class="ui">Sort</span> to keep the sort in your draft, or <span class="ui">Cancel</span> (or <kbd>Esc</kbd>) to drop it.</p>
+<p class="ts-msg">SHOP-1&rsquo;s child issues are already in priority order. &nbsp;/&nbsp; None of SHOP-1&rsquo;s child issues has a due date. &nbsp;/&nbsp; SHOP-1 has nothing to sort.</p>
+<p class="ts-cause">The sort you chose would move nothing, so nothing was put in your draft. Issues that tie keep the order they have, and issues with no value go last. With <span class="ui">Hide done</span> ticked, done issues don&rsquo;t count.</p>
+<p class="ts-fix">Nothing to fix. Use the other sort, or drag the issues where you want them.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">Tick an epic to sort its child issues, or tick 2 or more issues to sort just those. &nbsp;/&nbsp; Tick an issue with sub-tasks to sort them, or tick 2 or more issues to sort just those.</p>
-<p class="ts-cause">Sort sorts what&rsquo;s ticked, and one ticked issue with nothing under it leaves it nothing to sort. In the pop-up the same case reads <span class="ui">Untick it to sort all of SHOP-1&rsquo;s child issues, or tick 2 or more to sort just those.</span></p>
-<p class="ts-fix">Tick an epic, an issue with sub-tasks, or two or more issues. Or untick everything to sort the child issues in each epic (in a space with no epics, its issues; in the pop-up, the issue&rsquo;s own list). To sort the epics themselves, choose <span class="ui">the epics</span> in the drop-down after <span class="ui">Sort</span> in the bar.</p>
+<p class="ts-msg">SHOP-1&rsquo;s child issues couldn&rsquo;t be loaded, so nothing was sorted. Try again.</p>
+<p class="ts-cause">You sorted an epic whose list wasn&rsquo;t loaded yet, and Jira didn&rsquo;t return it.</p>
+<p class="ts-fix">Press <span class="ui">Try again</span> on the epic&rsquo;s list, then sort again.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">Already in this order. &nbsp;/&nbsp; Already in Jira&rsquo;s order. &nbsp;/&nbsp; Pick a field to sort by.</p>
-<p class="ts-cause">The sort you chose would move nothing, so the bar&rsquo;s <span class="ui">Sort</span> button stays off. Issues that tie keep their current order, and <span class="ui">Rank</span> changes nothing unless you&rsquo;ve rearranged the list. Right after the bar opens, nothing is previewed until you pick a field.</p>
-<p class="ts-fix">Pick another field after <span class="ui">by</span>, or add <span class="ui">+ Then by</span> to break ties.</p>
+<p class="ts-msg">I want to sort by something else, or sort several epics at once</p>
+<p class="ts-cause">A sort covers one epic&rsquo;s child issues, by priority or by due date. There&rsquo;s no sort for other fields, for the space&rsquo;s list of epics, for sub-tasks, or for issues without an epic.</p>
+<p class="ts-fix">Sort each epic from its own menu. To put many lists in priority order at once, press <span class="ui">Expand</span> so they&rsquo;re open, then tick <span class="ui">Priority lanes</span> under <span class="ui">View</span>; its <span class="ui">Child issues and epics</span> option covers the epics too. For any other order, filter or find the issues you want first, and drag them up.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">Working out the preview&hellip;</p>
-<p class="ts-cause">The app is reading what the sort needs: the site&rsquo;s priority order, a field&rsquo;s values, or a list that&rsquo;s still loading. <span class="ui">Sort</span> waits until the preview is ready.</p>
-<p class="ts-fix">Wait a moment; the preview appears in the outline.</p>
+<p class="ts-msg">Your site&rsquo;s priority order couldn&rsquo;t be read from Jira, so nothing was sorted.</p>
+<p class="ts-cause">To sort by priority, the app reads your site&rsquo;s priority order from Jira. Without it, the app knows only Jira&rsquo;s default priorities, Highest to Lowest, and this epic has issues with other priorities.</p>
+<p class="ts-fix">Sort again: each try reads the order again. If it keeps happening, sort by due date or drag the issues into place, and write to support.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">Pressing Return in the Sort bar doesn&rsquo;t sort</p>
-<p class="ts-cause">Return in one of the bar&rsquo;s drop-downs only picks the choice, so you can look at the preview first.</p>
-<p class="ts-fix">Press the <span class="ui">Sort</span> button, or move to it with <kbd>Tab</kbd> and press Return.</p>
-</div>
-<div class="ts-item">
-<p class="ts-msg">My last sort&rsquo;s &ldquo;then by&rdquo; levels are gone</p>
-<p class="ts-cause">Sort starts afresh each time it opens: on <span class="ui">Rank</span>, with no levels left over, sorting the child issues in each epic. In a space with no epics it sorts the issues themselves. In the pop-up it sorts the issue&rsquo;s own list, except on an initiative, where it sorts the child issues in each of its epics. While it&rsquo;s open, a level whose field isn&rsquo;t offered for what you&rsquo;re sorting now, such as another space&rsquo;s field, is dropped.</p>
-<p class="ts-fix">Pick the levels again.</p>
-</div>
-<div class="ts-item">
-<p class="ts-msg">A field I want isn&rsquo;t in the list</p>
-<p class="ts-cause">Under <span class="ui">This space&rsquo;s fields</span>, Sort offers the number, date, choice, version, component and label fields on the edit screens of the issues being sorted. Fields holding people, and free-text fields, aren&rsquo;t offered.</p>
-<p class="ts-fix">Ask a Jira admin to put the field on the work type&rsquo;s edit screen, then reload the page and open Sort again. The app reads each issue&rsquo;s edit screen once per page load.</p>
-</div>
-<div class="ts-item">
-<p class="ts-msg">Story Points couldn&rsquo;t be read from Jira, so it leaves the issues in their order.</p>
-<p class="ts-cause">Jira didn&rsquo;t return that field&rsquo;s values, so the sort treats every issue as having none.</p>
-<p class="ts-fix">Cancel the sort, press <span class="ui">Refresh from Jira</span> (&#8635;) so the field is read again, then sort again. Until a refresh, the app keeps the empty values it got.</p>
-</div>
-<div class="ts-item">
-<p class="ts-msg">This list has more than 1,000 issues, so Sort is off for it. &nbsp;/&nbsp; Lists with more than 1,000 issues were left as they are.</p>
-<p class="ts-cause">Only the first 1,000 issues of a long list are loaded, so a sort couldn&rsquo;t place the rest. When you sort several lists at once, the long ones are skipped and the others are sorted.</p>
+<p class="ts-msg">SHOP-1 has more than 1,000 child issues, so it can&rsquo;t be sorted here.</p>
+<p class="ts-cause">Only the first 1,000 issues of a long list are loaded, so a sort couldn&rsquo;t place the rest.</p>
 <p class="ts-fix">Move some issues to another epic until the list is under 1,000, then sort it.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">Hidden done issues keep their places.</p>
-<p class="ts-cause"><span class="ui">Hide done</span> is ticked, the sort moves something, and the list has done issues. The sort arranges only the issues you can see. When you sort the epics it reads <span class="ui">Hidden done epics keep their places.</span></p>
-<p class="ts-fix">Nothing to fix. To sort the done issues too, untick <span class="ui">Hide done</span> first.</p>
+<p class="ts-msg">Done issues didn&rsquo;t move in a sort &nbsp;/&nbsp; A sort moved issues I can&rsquo;t see</p>
+<p class="ts-cause">With <span class="ui">Hide done</span> ticked, a sort arranges only the open issues, and done ones keep their places. The <span class="ui">Status</span> and <span class="ui">Assignee</span> filters are different: issues they leave out are sorted with the rest.</p>
+<p class="ts-fix">To sort the done issues too, untick <span class="ui">Hide done</span> under <span class="ui">View</span> first. Before you save, <span class="ui">Review</span> shows everything the sort moved, whatever the filters hide.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Lists with more than 1,000 issues can&rsquo;t be put in lanes here.</p>
@@ -415,8 +430,8 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">I ticked Priority lanes and nothing moved</p>
-<p class="ts-cause">Lists already in priority order have nothing to move. Lists you can&rsquo;t reorder, lists past 1,000 issues, and a list you&rsquo;ve just sorted or restored are left as they are and show a count instead. Lanes also wait while unsaved changes from before are on offer, and if Jira&rsquo;s priority order couldn&rsquo;t be read: the lanes then follow Jira&rsquo;s default priorities (Highest to Lowest), but no list is rearranged, and no message says so.</p>
-<p class="ts-fix">Restore or discard the unsaved changes first, or untick <span class="ui">Priority lanes</span> and tick it again so the priority order is read again. See <a href="/resources/documentation/issueorder/guide/priority-lanes#turn-on">Turn lanes on</a>.</p>
+<p class="ts-cause">Lists already in priority order have nothing to move, and a folded list waits until you open it. Lists you can&rsquo;t reorder, lists past 1,000 issues, and a list you&rsquo;ve just sorted or restored are left as they are and show a count instead. Lanes also wait while unsaved changes from before are on offer, and if Jira&rsquo;s priority order couldn&rsquo;t be read: the lanes then follow Jira&rsquo;s default priorities (Highest to Lowest), but no list is rearranged, and no message says so.</p>
+<p class="ts-fix">Restore or discard the unsaved changes first, or untick <span class="ui">Priority lanes</span> under <span class="ui">View</span> and tick it again so the priority order is read again. See <a href="/resources/documentation/issueorder/guide/priority-lanes#turn-on">Turn lanes on</a>.</p>
 </div>
 </section>
 
@@ -424,9 +439,24 @@
 <h2>Dragging and moving</h2>
 <p>Before a move goes into your draft, the app checks what Jira would refuse. During a drag the reason shows in red beside the pointer; let go there and nothing moves, and the status line repeats the reason. See <a href="/resources/documentation/issueorder/guide/select-and-drag">Select and drag issues</a> and <a href="/resources/documentation/issueorder/guide/move-to">Move to another epic</a>.</p>
 <div class="ts-item">
-<p class="ts-msg">Tick the issues to move first: click a row, or press a checkbox and sweep down.</p>
-<p class="ts-cause"><span class="ui">Move to&hellip;</span> in the toolbar moves the ticked issues, and none are ticked.</p>
+<p class="ts-msg">Tick the issues to move first: press a checkbox, and sweep down to tick several.</p>
+<p class="ts-cause"><span class="ui">Move to&hellip;</span> in the toolbar moves the ticked issues, and none are ticked. Clicking an epic opens it; only its checkbox ticks it.</p>
 <p class="ts-fix">Tick one or more rows, or use <span class="ui">Move to&hellip;</span> in a row&rsquo;s own <span class="ui">&bull;&bull;&bull;</span> menu.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">Clicking an epic opens it instead of ticking it</p>
+<p class="ts-cause">On an epic, a click opens or folds its child issues. Any other issue is ticked by a click anywhere on its row.</p>
+<p class="ts-fix">Click the epic&rsquo;s checkbox. Press it and sweep down to tick several.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">The &uarr; &darr; buttons are missing or dimmed</p>
+<p class="ts-cause">They show when you point at a row. They&rsquo;re dimmed at the top and bottom of a list, and a row can&rsquo;t have them while it can&rsquo;t be moved: during a save or refresh, in Review, or in <span class="ui">Not placed yet</span>. A narrow window leaves them out.</p>
+<p class="ts-fix">Use <span class="ui">Move up</span> and <span class="ui">Move down</span> in the row&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu, or drag it. To move an issue to another list, use <span class="ui">Move to&hellip;</span>.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">SHOP-12 Fix login can&rsquo;t go any further.</p>
+<p class="ts-cause">The issue is already first or last in its list. Issues that Hide done or a filter leaves out are stepped over.</p>
+<p class="ts-fix">To send it to another epic, use <span class="ui">Move to&hellip;</span>.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">I let go and nothing moved</p>
@@ -446,7 +476,7 @@
 <div class="ts-item">
 <p class="ts-msg">Epics can only be reordered here.</p>
 <p class="ts-cause">The space&rsquo;s list of epics shows every epic, so an epic can move up or down in it but not out of it. On sites with a level above epics, the message adds how to give an epic another initiative: open its current initiative&rsquo;s <span class="ui">&bull;&bull;&bull;</span> &rsaquo; <span class="ui">Reorder child issues</span> and use <span class="ui">Move to&hellip;</span>.</p>
-<p class="ts-fix">Drag the epic up or down, or use <span class="ui">Move up</span> and <span class="ui">Move down</span> in its <span class="ui">&bull;&bull;&bull;</span> menu.</p>
+<p class="ts-fix">Drag the epic up or down, or use the &uarr; &darr; buttons on its row.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Jira keeps sub-tasks in their own space. &nbsp;/&nbsp; Team-managed spaces keep parents and children in the same space.</p>
@@ -470,7 +500,7 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">Select issues under one parent to move them together.</p>
-<p class="ts-cause"><span class="ui">Move up</span>, <span class="ui">Move down</span>, <span class="ui">Move to top</span> and <span class="ui">Move to bottom</span> work within one list, and the ticked issues sit in several.</p>
+<p class="ts-cause">The &uarr; &darr; buttons, <span class="ui">Move up</span>, <span class="ui">Move down</span>, <span class="ui">Move to top</span> and <span class="ui">Move to bottom</span> work within one list, and the ticked issues sit in several.</p>
 <p class="ts-fix">Tick issues under one parent, or drag the group where you want it.</p>
 </div>
 <div class="ts-item">
@@ -480,7 +510,7 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">Show everything to drag issues again. In Review you can undo changes or save.</p>
-<p class="ts-cause">Review shows only your changes, so dragging, <span class="ui">Sort&hellip;</span> and <span class="ui">Move to&hellip;</span> are off there.</p>
+<p class="ts-cause">Review shows only your changes, so dragging, the &uarr; &darr; buttons, sorting and <span class="ui">Move to&hellip;</span> are off there.</p>
 <p class="ts-fix">Click <span class="ui">Show everything</span> beside the draft.</p>
 </div>
 <div class="ts-item">
@@ -496,7 +526,7 @@
 <div class="ts-item">
 <p class="ts-msg">No open epics here. Done ones are hidden while Hide done is on.</p>
 <p class="ts-cause">While <span class="ui">Hide done</span> is ticked, <span class="ui">Move to&hellip;</span> leaves done epics out, here and in its search, because issues moved there would vanish from the outline.</p>
-<p class="ts-fix">Untick <span class="ui">Hide done</span> to be offered done epics too.</p>
+<p class="ts-fix">Untick <span class="ui">Hide done</span> under <span class="ui">View</span> to be offered done epics too.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Nothing matches &ldquo;&hellip;&rdquo;. &nbsp;/&nbsp; No issues found. &nbsp;/&nbsp; No open initiatives found.</p>
@@ -515,13 +545,13 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">Save changes is greyed out</p>
-<p class="ts-cause">There are no changes, a save or a refresh is already running, the &ldquo;order changed in Jira&rdquo; banner is showing, the Sort bar is open, or Jira&rsquo;s ranking isn&rsquo;t available to you.</p>
-<p class="ts-fix">Sort or cancel the sort, press <span class="ui">Refresh</span> in the banner, or see <a href="#permissions">Permissions</a>.</p>
+<p class="ts-cause">There are no changes, a save or a refresh is already running, the &ldquo;order changed in Jira&rdquo; banner is showing, or Jira&rsquo;s ranking isn&rsquo;t available to you.</p>
+<p class="ts-fix">Let the save finish, press <span class="ui">Refresh</span> in the banner, or see <a href="#permissions">Permissions</a>.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">Loading the latest from Jira. Save again in a moment.</p>
-<p class="ts-cause">The outline was reloading itself, after you came back to the tab, when you pressed Save.</p>
-<p class="ts-fix">Press <span class="ui">Save changes</span> again in a moment.</p>
+<p class="ts-msg">Loading the latest from Jira. Save again in a moment. &nbsp;/&nbsp; Loading the latest from Jira. Try again in a moment.</p>
+<p class="ts-cause">The outline was reloading itself, after you came back to the tab, when you pressed <span class="ui">Save changes</span>, or <span class="ui">Undo</span> beside the last save.</p>
+<p class="ts-fix">Press it again in a moment.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Nothing was saved. Reordering needs Jira&rsquo;s ranking, which isn&rsquo;t available to you on this site.</p>
@@ -541,7 +571,7 @@
 <div class="ts-item">
 <p class="ts-msg">Couldn&rsquo;t move: &hellip;</p>
 <p class="ts-cause">Jira refused the issue&rsquo;s new parent, for the reason that follows, such as &ldquo;Could not find issue by id or key.&rdquo; when the epic was deleted meanwhile.</p>
-<p class="ts-fix">Move the issue somewhere that still exists, or take the move back with its <span class="ui">&times;</span>. If the reason is a permission, ask for Edit issues in that space.</p>
+<p class="ts-fix">Move the issue somewhere that still exists, or take the move back with its <span class="ui">Undo</span>. If the reason is a permission, ask for Edit issues in that space.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">Order not saved: SHOP-12, SHOP-13 couldn&rsquo;t be ranked. Jira said: &hellip; &nbsp;/&nbsp; Order not saved: Jira refused the new order. Jira said: &hellip; &nbsp;/&nbsp; Order only partly saved. &hellip; The rest is still in your draft.</p>
@@ -560,13 +590,13 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">Priority not changed: &hellip;</p>
-<p class="ts-cause">Jira refused the new priority from a drag into another lane. The reason after it uses the wording for a reorder, but it&rsquo;s about the priority. &ldquo;Jira refused the new order. Jira said: &hellip;&rdquo; ends in Jira&rsquo;s own words about the priority. &ldquo;Jira didn&rsquo;t let you reorder these issues&hellip;&rdquo; means Jira refused you: a new priority needs Edit issues in that space (the Schedule issues part doesn&rsquo;t apply). &ldquo;Jira didn&rsquo;t let Issue Order save this change&hellip;&rdquo; means Jira turned down the app, as under <a href="#permissions">Permissions</a>.</p>
+<p class="ts-cause">Jira refused the new priority from a drag into another lane. After &ldquo;Jira said:&rdquo; come Jira&rsquo;s own words. A new priority needs the Edit issues permission in that space, and the priority has to be one Jira allows for that issue. &ldquo;Jira didn&rsquo;t let Issue Order save this change&hellip;&rdquo; means Jira turned down the app, as under <a href="#permissions">Permissions</a>.</p>
 <p class="ts-fix">Deal with Jira&rsquo;s reason, such as an issue deleted meanwhile, then save again, or drag the issue back to its own lane.</p>
 </div>
 <div class="ts-item">
-<p class="ts-msg">Saved, but the new order couldn&rsquo;t be read back from Jira, so every list was reloaded.</p>
-<p class="ts-cause">The changes were written, but the app couldn&rsquo;t read the result, so it reloaded every list from Jira instead.</p>
-<p class="ts-fix">Check the outline. Anything that didn&rsquo;t save is still in the draft.</p>
+<p class="ts-msg">Saved, but the new order couldn&rsquo;t be read back from Jira, so every list was loaded again. &nbsp;/&nbsp; Saved what Jira accepted, but the new order couldn&rsquo;t be read back from Jira&hellip;</p>
+<p class="ts-cause">Jira took the changes, or some of them, but the app couldn&rsquo;t read the result, most likely because the connection dropped. So it loaded every list from Jira again. The second message also says how many changes couldn&rsquo;t be saved, and why. After an <span class="ui">Undo</span> or <span class="ui">Redo</span> they start &ldquo;Undone&rdquo; or &ldquo;Redone&rdquo;.</p>
+<p class="ts-fix">Check the outline. Anything that didn&rsquo;t save is still in your draft, so save again. <span class="ui">Undo</span> isn&rsquo;t offered for this save.</p>
 </div>
 <div class="ts-item">
 <p class="ts-msg">A board or backlog doesn&rsquo;t show the saved order</p>
@@ -589,6 +619,11 @@
 <p class="ts-fix">Choose <span class="ui">Restore unsaved changes</span> or <span class="ui">Discard them</span>. See <a href="/resources/documentation/issueorder/guide/review-and-save#safety-net">Unsaved changes are kept in your browser</a>.</p>
 </div>
 <div class="ts-item">
+<p class="ts-msg">You&rsquo;ve made new changes. Your unsaved changes from an hour ago are still kept: add them to these, or discard them?</p>
+<p class="ts-cause">You started making changes while the app was still offering earlier unsaved ones back.</p>
+<p class="ts-fix"><span class="ui">Add them too</span> puts the earlier changes back where they don&rsquo;t touch the same issues or lists as your new ones. <span class="ui">Discard them</span> drops them.</p>
+</div>
+<div class="ts-item">
 <p class="ts-msg">Some of those lists couldn&rsquo;t be loaded, so nothing was restored yet. Try Restore again. &nbsp;/&nbsp; Those changes no longer fit: Jira has changed since. Nothing was restored.</p>
 <p class="ts-cause">A list the kept changes need couldn&rsquo;t be read, so the offer stays. Or Jira has changed so much since that none of the kept changes still applies, so the copy was dropped.</p>
 <p class="ts-fix">For the first, press <span class="ui">Restore unsaved changes</span> again. For the second, make the changes again.</p>
@@ -605,16 +640,31 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">I need to undo a save</p>
-<p class="ts-cause">There is no undo after a save. That&rsquo;s why every change shows in the outline, and in Review, before you save.</p>
-<p class="ts-fix">Drag or move the issues back, or sort the list again, and save.</p>
+<p class="ts-cause">Right after a save, the status line has <span class="ui">Undo</span> beside <span class="ui">Saved <em>n</em> changes</span>. It takes the whole save back in Jira, and <span class="ui">Redo</span> puts it back. It goes once you make another change, another message takes its place, you refresh, or you close the app. It isn&rsquo;t offered when Jira refused part of the save, when the new order couldn&rsquo;t be read back from Jira, or when something can&rsquo;t be put back exactly. <kbd>&#8984;</kbd>/<kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes only unsaved changes.</p>
+<p class="ts-fix">Press <span class="ui">Undo</span>. If it&rsquo;s gone, drag or move the issues back and save.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">Jira has changed since, so nothing was undone yet. What still fits is in your draft: review it, then Save changes. &nbsp;/&nbsp; Jira has changed since, so that can&rsquo;t be undone any more. Nothing was changed.</p>
+<p class="ts-cause">Something the undo would put back has changed in Jira since that save: a list&rsquo;s order, an issue&rsquo;s epic or its priority. So that nobody&rsquo;s newer change is overwritten, the app wrote nothing. After <span class="ui">Redo</span> the messages say &ldquo;redone&rdquo;.</p>
+<p class="ts-fix">For the first, check what&rsquo;s in your draft with <span class="ui">Review</span>, then save it or discard it. For the second, move the issues by hand.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">Nothing was undone. &hellip; &nbsp;/&nbsp; Nothing was undone, and those changes are in your draft. &hellip; &nbsp;/&nbsp; Only part of that was undone. &hellip;</p>
+<p class="ts-cause">An undo is a save of its own, so it can be refused like any save. The reason follows the message.</p>
+<p class="ts-fix">If <span class="ui">Undo</span> is still offered, press it again. If the changes are in your draft, deal with the reason and press <span class="ui">Save changes</span>.</p>
+</div>
+<div class="ts-item">
+<p class="ts-msg">I undid a save, but the board isn&rsquo;t exactly as it was</p>
+<p class="ts-cause">An undo puts back each issue&rsquo;s epic, its priority and the order inside each list. Where those issues sit among other epics&rsquo; issues on a board or backlog can differ, because Jira&rsquo;s Rank is one order for the whole site.</p>
+<p class="ts-fix">Drag the issue where you want it on the board.</p>
 </div>
 </section>
 
 <section id="license" style="scroll-margin-top:100px;">
 <h2>License</h2>
-<p>The license is checked each time the app opens, on the Apps page and in the pop-up.</p>
+<p>The license is checked each time the app opens, on the Apps page, in the pop-up and in the entry on an epic.</p>
 <div class="ts-item">
-<p class="ts-msg">Issue Order needs an active subscription on this site. Ask your Jira admin to subscribe to Issue Order for Jira on the Atlassian Marketplace.</p>
+<p class="ts-msg">Issue Order needs an active subscription on this site. Ask your Jira admin to subscribe to Issue Order for Jira on the Atlassian Marketplace. &nbsp;/&nbsp; Issue Order needs an active subscription. Ask your Jira admin.</p>
 <p class="ts-cause">Atlassian reports this site&rsquo;s license as inactive: a trial ended, or the subscription lapsed. It isn&rsquo;t about your own permissions; the app is off for everyone on the site. Your issues and their saved order are untouched, because the order is Jira&rsquo;s own Rank.</p>
 <p class="ts-fix">Ask a Jira admin to subscribe on the app&rsquo;s page on the Atlassian Marketplace (<strong>Manage apps</strong> in Jira has no way to subscribe). Issue Order is free for sites with 10 users or fewer; from 11 users, every user is billed, on graduated tiers: see <a href="https://marketplace.atlassian.com/apps/101065922/issue-order-for-jira?tab=pricing" target="_blank" rel="noopener">pricing on the Atlassian Marketplace</a>. Then open the app again.</p>
 </div>
@@ -622,7 +672,7 @@
 
 <section id="support" style="scroll-margin-top:100px;">
 <h2>Get support</h2>
-<p>Not listed here, or the fix didn&rsquo;t work? Write to <a href="mailto:support@datapingo.com">support@datapingo.com</a>; we typically reply within one business day. Include the exact message the app showed, where you opened it (the Apps page or <span class="ui">Reorder child issues</span>), and the space and epic you were working in.</p>
+<p>Not listed here, or the fix didn&rsquo;t work? Write to <a href="mailto:support@datapingo.com">support@datapingo.com</a>; we typically reply within one business day. Include the exact message the app showed, where you opened it (the Apps page, <span class="ui">Reorder child issues</span> or <span class="ui">Reorganize</span>), and the space and epic you were working in.</p>
 <div class="doc-support-grid">
 <div class="doc-support-card">
 <h3 id="documentation" style="scroll-margin-top:100px;">Documentation</h3>
