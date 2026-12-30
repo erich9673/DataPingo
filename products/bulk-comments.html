@@ -91,6 +91,8 @@
 }
   </script>
   <link rel="stylesheet" href="/css/product-page.min.css">
+  <link rel="stylesheet" href="/css/app-figure.min.css">
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body class="product-page product-page--bcj">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -265,6 +267,10 @@
         </div>
       </div>
     </div>
+    <a href="#highlights-heading" class="hero-scroll" aria-label="Scroll down">
+      <span>Scroll</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
   </section>
 
 
@@ -297,6 +303,16 @@
         <h2 class="section-title" id="highlights-heading">One space. Or several. All on one page.</h2>
         <p class="section-desc">Updating issues one at a time is the part everyone quietly dreads. Do the whole batch in one send.</p>
       </header>
+      <div class="app-fig">
+      <div class="wv-fig" data-fig="pinch" role="img" aria-label="Five comments written on one page, each different, go out in one send. Three are sent to customers and two issues move to Done.">
+        <canvas aria-hidden="true"></canvas>
+        <div class="wv-cols" aria-hidden="true">
+          <ul class="wv-from"><li data-i="service"><i>IT-88</i><span>Service was restored at 14:20 UTC.</span></li><li data-i="bug"><i>PROJ-101</i><span>Root cause was the pool limit. We raised it.</span></li><li data-i="service"><i>IT-89</i><span>The sign-in page is back. Please refresh.</span></li><li data-i="task"><i>PROJ-108</i><span>The new alert is on and tested.</span></li><li data-i="service"><i>IT-91</i><span>Your team can sign in again.</span></li></ul>
+          <div class="wv-mid"><span>Post<b> 5 comments</b></span></div>
+          <ul class="wv-to"><li data-i="service"><i>IT-88</i><span>Sent to customer</span></li><li data-i="bug"><i>PROJ-101</i><span class="wv-l">Comment posted, moved to Done</span><span class="wv-s">Moved to Done</span></li><li data-i="service"><i>IT-89</i><span>Sent to customer</span></li><li data-i="task"><i>PROJ-108</i><span class="wv-l">Comment posted, moved to Done</span><span class="wv-s">Moved to Done</span></li><li data-i="service"><i>IT-91</i><span>Sent to customer</span></li></ul>
+        </div>
+      </div>
+      </div>
 
       <div class="highlight-stack">
         <div class="highlight-card reveal">
@@ -493,7 +509,7 @@
         <div class="pp-spec"><b>Light &amp; dark</b><span>Matched to your Jira theme, so it reads like part of Jira.</span></div>
         <div class="pp-spec"><b>Runs on Atlassian</b><span>Built on Forge &mdash; no external servers, no data leaving Jira.</span></div>
       </div>
-      <a class="pp-specs-link" href="/resources/documentation/bulkcomments/limits">Every limit, and what happens at each &rarr;</a>
+      <a class="pp-specs-link" href="/resources/documentation/bulkcomments/technical#limits">Every limit, and what happens at each &rarr;</a>
     </div><!-- /.section-wrap -->
   </section>
 
@@ -644,7 +660,7 @@
             <span class="faq-btn-text">Can I post a different comment to each issue?</span>
             <span class="faq-chevron">&#x25BE;</span>
           </button>
-          <div class="faq-answer">Yes. Every issue is its own card with its own comment box. Leave one blank and it is skipped. <a href="/resources/documentation/bulkcomments/guide">See the user guide</a>.</div>
+          <div class="faq-answer">Yes. Every issue is its own card with its own comment box. Leave one blank and it is skipped. <a href="/resources/documentation/bulkcomments/guide">See how to get started</a>.</div>
         </div>
         <div class="faq-item reveal">
           <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
@@ -679,7 +695,7 @@
             <span class="faq-btn-text">Is my Jira data secure?</span>
             <span class="faq-chevron">&#x25BE;</span>
           </button>
-          <div class="faq-answer">Yes. Built on Atlassian Forge — everything moves through Atlassian’s own infrastructure, never a server we run. <a href="/resources/documentation/bulkcomments/specs#privacy-security">Privacy &amp; security</a>.</div>
+          <div class="faq-answer">Yes. Built on Atlassian Forge — everything moves through Atlassian’s own infrastructure, never a server we run. <a href="/resources/documentation/bulkcomments/technical#privacy-security">Privacy &amp; security</a>.</div>
         </div>
         <p class="section-desc" style="margin-top:26px;text-align:center;">
           <a href="/resources/documentation/bulkcomments/faq" style="color:#D8B4FE;text-decoration:none;font-weight:600;">Twenty-one answers in the documentation FAQ &rarr;</a></p>
@@ -783,6 +799,7 @@
 </footer>
 
 <script src="/js/site.min.js"></script>
+<script src="/js/app-figure.min.js"></script>
 <script src="/js/pages/products-bulk-comments.min.js"></script>
 <script src="/js/pages/products-bulk-comments-2.min.js"></script>
 <script src="/js/hero-name-fit.min.js"></script>

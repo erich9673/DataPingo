@@ -204,13 +204,13 @@
     <aside class="doc-sidebar">
       <p class="doc-toc-heading">Documentation</p>
       <nav class="doc-toc doc-toc--pages">
-        <div class="doc-tree-row"><a href="/resources/documentation/pageorder">Get started</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/installation">Installation</a><a href="/resources/documentation/pageorder/where-to-open">Where to open it</a></div>
-        <div class="doc-tree-row"><a href="/resources/documentation/pageorder/guide">User guide</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/guide/about-the-app">About the app</a><a href="/resources/documentation/pageorder/guide/open-and-navigate">Open a list of pages</a><a href="/resources/documentation/pageorder/guide/sort">Sort pages</a><a href="/resources/documentation/pageorder/guide/select-and-drag">Select and drag pages</a><a href="/resources/documentation/pageorder/guide/move-to">Move to another parent or space</a><a href="/resources/documentation/pageorder/guide/review-and-save">Review and save</a><a href="/resources/documentation/pageorder/guide/keep-sorted">Keep sorted</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/pageorder/before-you-start">Before you start</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/before-you-start#installation">Installation</a><a href="/resources/documentation/pageorder/before-you-start#where-to-open">Where to open it</a><a href="/resources/documentation/pageorder/before-you-start#about-the-app">About the app</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/pageorder/guide">Get started</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/guide/open-and-navigate">Open a list of pages</a><a href="/resources/documentation/pageorder/guide/sort">Sort pages</a><a href="/resources/documentation/pageorder/guide/select-and-drag">Select and drag pages</a><a href="/resources/documentation/pageorder/guide/move-to">Move to another parent or space</a><a href="/resources/documentation/pageorder/guide/review-and-save">Review and save</a><a href="/resources/documentation/pageorder/guide/keep-sorted">Keep sorted</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/admin">Admin guide</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/technical">App technical information</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/limits">Limits</a><a href="/resources/documentation/pageorder/specs">Specs &amp; security</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/technical#how-it-works">How it works</a><a href="/resources/documentation/pageorder/technical#limits">Limits</a><a href="/resources/documentation/pageorder/technical#specs">Specs &amp; security</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/troubleshooting" class="is-current" aria-current="page">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/release-notes">Release notes</a></div>
@@ -304,7 +304,7 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">&ldquo;&hellip;&rdquo; and &ldquo;&hellip;&rdquo; can&rsquo;t swap places: each has more than 1,000 pages beneath it, and Confluence can&rsquo;t move a page like that, not even with its own Move. They keep their current order and everything else is arranged around them.</p>
-<p class="ts-cause">Your sort or drag would have swapped two pages that each have more than 1,000 items beneath them. Confluence won&rsquo;t move either one, so their order relative to each other can&rsquo;t change. See <a href="/resources/documentation/pageorder/limits#items-beneath">Limits</a>.</p>
+<p class="ts-cause">Your sort or drag would have swapped two pages that each have more than 1,000 items beneath them. Confluence won&rsquo;t move either one, so their order relative to each other can&rsquo;t change. See <a href="/resources/documentation/pageorder/technical#items-beneath">Limits</a>.</p>
 <p class="ts-fix">The rest of your order still goes ahead. To swap those two, move some of their child pages out first.</p>
 </div>
 <div class="ts-item">
@@ -432,7 +432,7 @@
 </div>
 <div class="ts-item">
 <p class="ts-msg">That parent has too many pages to sort at once.</p>
-<p class="ts-cause">The new order is for a parent with more than 50,000 child pages, past the app&rsquo;s safety stop. See <a href="/resources/documentation/pageorder/limits">Limits</a>.</p>
+<p class="ts-cause">The new order is for a parent with more than 50,000 child pages, past the app&rsquo;s safety stop. See <a href="/resources/documentation/pageorder/technical#limits">Limits</a>.</p>
 <p class="ts-fix">Move some of its child pages under other parents first, then sort what is left.</p>
 </div>
 <div class="ts-item">

@@ -8,6 +8,8 @@
 
 /* ── 5-color token system ───────────────────── */
 :root {
+  /* The width of the menu bar, sections and footer on every page. */
+  --page-max: 1280px;
   --black:   #020911;
   --teal:    #05CEF0;
   --purple:  #7C4DCC;
@@ -28,6 +30,8 @@
   --border:        rgba(94,122,154,0.11);
 
   --grad-brand: linear-gradient(135deg, #05CEF0 0%, #818CF8 55%, #7C4DCC 100%);
+  /* Buttons: a darker cut of the brand gradient, so white text reads all the way across (4.7:1 or more). */
+  --grad-button: linear-gradient(135deg, #087CA6 0%, #5A62D8 55%, #7C4DCC 100%);
   --grad-text:  linear-gradient(135deg, #A5F3FC 0%, #05CEF0 40%, #C4B5FD 100%);
 
   --shadow-md: 0 8px 32px rgba(0,0,0,0.55);
@@ -37,6 +41,10 @@
   --ease-out:  cubic-bezier(0.4, 0, 0.2, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
+/* Large screens, such as a 13-inch Mac in full screen: the whole site widens
+   together, so nothing shifts between pages (Eric, 2026-12-29). */
+@media (min-width: 1600px) and (min-height: 850px) { :root { --page-max: 1440px; } }
+
 
 /* Inline UI labels in documentation prose ("Apps → Manage apps").
    Lived in the Bulk Comments pages' inline <style> only, so the same
@@ -52,6 +60,8 @@
    Measured on the live site: every smooth variant landed at 0px, instant
    landed exactly on target. Anchors that work beat a gliding scroll. */
 
+/* Stops iPhones enlarging some of the text on their own in landscape */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   font-family: 'Inter', system-ui, sans-serif;
   font-weight: 400;
@@ -91,7 +101,7 @@ a  { color: inherit; }
 }
 
 .nav-container {
-  max-width: 1280px; margin: 0 auto; padding: 0 48px; height: 68px;
+  max-width: var(--page-max); margin: 0 auto; padding: 0 48px; height: 68px;
   display: flex; align-items: center; gap: 36px;
 }
 
@@ -168,7 +178,7 @@ a  { color: inherit; }
 .btn-nav-primary {
   font-family: 'Inter', sans-serif;
   font-size: 0.82rem; font-weight: 600; padding: 9px 20px; border-radius: 8px;
-  text-decoration: none; background: var(--grad-brand); color: white;
+  text-decoration: none; background: var(--grad-button); color: white;
   box-shadow: 0 0 24px var(--teal-glow); white-space: nowrap; display: inline-block;
   transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease, filter 0.2s ease;
 }
@@ -274,10 +284,10 @@ a  { color: inherit; }
 }
 .mobile-cta {
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  background: var(--grad-brand); color: white;
+  background: var(--grad-button); color: white;
   padding: 13px 20px; border-radius: 10px;
   font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.95rem;
-  text-decoration: none; width: 100%;
+  text-decoration: none; width: 100%; text-align: center;
   box-shadow: 0 0 24px var(--teal-glow);
 }
 
@@ -325,7 +335,7 @@ a  { color: inherit; }
 /* Hero inner — single column, left-aligned (Datadog/Workday pattern) */
 .hero-inner {
   position: relative; z-index: 2;
-  max-width: 1280px; margin: 0 auto; width: 100%;
+  max-width: var(--page-max); margin: 0 auto; width: 100%;
 }
 
 /* Staggered text entrance. The headline and lede only rise — they are the
@@ -380,10 +390,10 @@ a  { color: inherit; }
 /* ── BUTTONS ────────────────────────────────── */
 .btn-primary {
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--grad-brand); color: white;
+  background: var(--grad-button); color: white;
   padding: 13px 26px; border-radius: 9px;
   font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.875rem;
-  text-decoration: none; white-space: nowrap;
+  border: 0; text-decoration: none; white-space: nowrap;
   box-shadow: 0 0 28px var(--teal-glow);
   transition: transform 0.22s var(--ease-expo), box-shadow 0.22s ease, filter 0.2s ease;
   position: relative; overflow: hidden;
@@ -429,12 +439,14 @@ a  { color: inherit; }
 }
 .hero-stat:last-child { border-right: none; }
 .hero-stat:hover { background: rgba(5,206,240,0.04); }
+/* The bottom padding keeps the tail of the "g" in Forge from being cut off:
+   gradient text only paints inside its own box. */
 .stat-number {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em;
   background: var(--grad-text);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text; line-height: 1; margin-bottom: 3px;
+  background-clip: text; line-height: 1; padding-bottom: 0.2em; margin-bottom: 0;
 }
 /* No nowrap: .hero-stats has overflow:hidden, so a label wider than its cell
    used to be clipped mid-word with no visual warning ("Support from the
@@ -442,12 +454,16 @@ a  { color: inherit; }
 .stat-label { font-size: 0.68rem; font-weight: 500; color: var(--slate); }
 
 .hero-scroll {
-  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
-  z-index: 2; color: var(--slate);
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-  text-decoration: none; animation: scrollBounce 2.5s ease infinite;
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  z-index: 2; color: #C9DBEE;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  text-decoration: none; transition: color 0.2s ease; animation: scrollBounce 2.5s ease infinite;
 }
-.hero-scroll span { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; font-family: 'Inter', sans-serif; }
+.hero-scroll:hover { color: #8FDDF5; }
+.hero-scroll:focus-visible { outline: 2px solid #A5F3FC; outline-offset: 6px; border-radius: 6px; }
+.hero-scroll span { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.12em; margin-right: -0.12em; text-transform: uppercase; font-family: 'Inter', sans-serif; }
+.hero-scroll svg { width: 20px; height: 20px; }
+@media (prefers-reduced-motion: reduce) { .hero-scroll { animation: none; } }
 @keyframes scrollBounce {
   0%,100%{transform:translateX(-50%) translateY(0);}
   50%{transform:translateX(-50%) translateY(10px);}
@@ -460,7 +476,7 @@ a  { color: inherit; }
   background: none; border-bottom: none;
 }
 .platforms-inner {
-  max-width: 1280px; margin: 0 auto; padding: 0;
+  max-width: var(--page-max); margin: 0 auto; padding: 0;
   display: flex; flex-direction: column; align-items: flex-start;
   flex-wrap: wrap; gap: 12px;
 }
@@ -482,7 +498,7 @@ a  { color: inherit; }
 .platform-badge span { font-family: 'Inter', sans-serif; font-size: 0.79rem; font-weight: 600; color: var(--white); }
 
 /* ── SECTION UTILITIES ──────────────────────── */
-.section-wrap { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+.section-wrap { max-width: var(--page-max); margin: 0 auto; padding: 0 48px; }
 .section-header { text-align: center; margin-bottom: 64px; }
 
 .eyebrow {
@@ -837,7 +853,7 @@ footer { background: var(--black-2); border-top: 1px solid var(--border); paddin
 .newsletter-input::placeholder { color: var(--slate); }
 .newsletter-input:focus { outline: none; border-color: var(--teal-border); background: rgba(5,206,240,0.06); }
 .newsletter-btn {
-  background: var(--grad-brand); color: white; border: none;
+  background: var(--grad-button); color: white; border: none;
   padding: 9px 16px; border-radius: 7px;
   font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600;
   cursor: pointer; white-space: nowrap; flex-shrink: 0;
@@ -949,7 +965,7 @@ footer { background: var(--black-2); border-top: 1px solid var(--border); paddin
    place — it stays out of the way over the hero, as it did when it was sticky. */
 .prod-nav.is-visible { opacity: 1; visibility: visible; }
 .prod-nav-shell {
-  max-width: 1280px; margin: 0 auto; padding: 0 48px;
+  max-width: var(--page-max); margin: 0 auto; padding: 0 48px;
   display: flex; justify-content: center;
   /* The shell spans the full width but only the pill is meant to be hit.
      Measured at 375px it was a 375x44 band pinned over the content, so taps
@@ -1025,11 +1041,14 @@ footer { background: var(--black-2); border-top: 1px solid var(--border); paddin
   .mobile-menu-toggle { display: flex; margin-left: auto; }
   .nav-container { padding: 0 20px; gap: 12px; }
 }
+/* Upright tablets: sections keep 48px sides down to 769px, so the logo does too. */
+@media (min-width: 769px) and (max-width: 880px) { .nav-container { padding: 0 48px; } }
 /* 404.html carries no hamburger and no drawer — only a logo and this CTA — so
    collapsing .nav-actions there left the header with nothing but the logo at
    every width below 880 (that was already true at 768). Its nav is 403px wide
    and fits at 375, so it simply never collapses. */
-body.page-404 .nav-actions { display: block; }
+body.page-404 .nav-actions { display: block; margin-left: auto; }
+@media (max-width: 359px) { body.page-404 .nav-actions { display: none; } }
 /* On 404 this CTA is the only header control at phone widths, so it has to meet
    the touch floor there. It measured 192x40. Scoped to that page so the padding
    of the normal desktop navbar is untouched. */
@@ -1074,6 +1093,7 @@ body.page-404 .nav-actions { display: block; }
   .credential-card { padding: 24px; }
 
   .cta-inner { padding: 48px 24px; }
+  .cta-title { line-height: 1.15; margin-bottom: 24px; }
   .cta-actions { flex-direction: column; align-items: stretch; }
 
   /* ── Condensed mobile footer ──────────────────
@@ -1090,7 +1110,8 @@ body.page-404 .nav-actions { display: block; }
      widest label ("Bulk Page Cloner for Confluence") is 210px against the
      153px a column would get, so it would wrap to two lines and give the
      height straight back. */
-  .footer-grid { grid-template-columns: 1fr; gap: 20px; margin-bottom: 18px; }
+  /* minmax(0,…): a plain 1fr cannot get narrower than the sign-up row, which made every page slide at 320px */
+  .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 18px; }
   .footer-col h2 { margin-bottom: 8px; }
   .footer-col a { margin-bottom: 0; }
   .footer-logo-row { margin-bottom: 8px; }
@@ -1107,7 +1128,7 @@ body.page-404 .nav-actions { display: block; }
   .hero-scroll     { min-width: 44px; min-height: 44px; }
   .platform-badge  { min-height: 44px; }
   .footer-logo-row { min-height: 44px; }
-  .footer-social a { width: 44px; height: 44px; }
+  .footer-social a, .footer-bottom .footer-social a { width: 44px; height: 44px; }
   /* flex, not inline-flex: these are stacked column links, and inline-flex made
      them run together on one line. Keeps the 44px touch target either way. */
   .footer-col a { display: flex; align-items: center; min-height: 44px; }
@@ -1357,3 +1378,33 @@ body.page-404 .nav-actions { display: block; }
 .blog-related .blog-related-list a { display: inline-block; padding: 8px 0; color: var(--purple-text); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
 .blog-related .blog-related-list a:hover { text-decoration: underline; }
 .blog-related .blog-related-list a:focus-visible { outline: 2px solid var(--purple-text); outline-offset: 2px; border-radius: 4px; }
+
+/* ── Phone audit fixes (Dec 30, 2026) ──────────────────────────────────────── */
+/* Jumps to a form or a missed field stop below the fixed header */
+#apply { scroll-margin-top: 112px; }
+form input, form select, form textarea { scroll-margin-top: 120px; }
+.contact-field ::placeholder, .dp-field ::placeholder { color: #7D8BA1; opacity: 1; }
+
+/* Touch screens wider than 768px, such as a phone on its side: the same 44px
+   targets and 16px fields as upright, so iPhones do not zoom in on a tap */
+@media (pointer: coarse) {
+  .footer-col a { display: flex; align-items: center; min-height: 44px; margin-bottom: 0; }
+  .footer-bottom-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .newsletter-input, .newsletter-btn { min-height: 44px; }
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  select:not([hidden]):not([disabled]),
+  textarea:not([hidden]):not([disabled]) { font-size: 16px; }
+}
+@media (max-width: 768px) {
+  .eyebrow, .footer-col h2 { font-size: 0.75rem; }
+}
+@media (max-width: 640px) { .scope-list code { white-space: normal; overflow-wrap: anywhere; } }
+@media (max-width: 374px) { body.page-404 .btn-nav-primary { padding: 9px 14px; } }
+@media (max-width: 359px) { .mobile-cta { padding: 13px 12px; } }
+/* Heavily zoomed pages: let button text wrap instead of cutting it off */
+@media (max-width: 300px) {
+  .btn-primary, .btn-secondary, .btn-nav-primary { white-space: normal; text-align: center; padding-left: 14px; padding-right: 14px; }
+}
+/* The round cookie button steps aside while a full-screen menu is open */
+body:has(.mobile-menu.open) .iubenda-tp-btn,
+body:has(.doc-sheet:not([hidden])) .iubenda-tp-btn { display: none !important; }

@@ -51,6 +51,7 @@
     lbImg.src = src.currentSrc || src.src;
     lbImg.alt = src.alt || '';
     lb.classList.add('open');
+    lbImg.style.width = '';
     lb.classList.remove('zoomed');   // always reopen fitted, never mid-pan
     lock.on();
     lbClose.focus();
@@ -78,7 +79,11 @@
        the status badges: that window measures 0.0% ink, a blank white screen
        that reads as a broken viewer. The top-left is 3.2% ink, and an interface
        reads from its top-left corner anyway — start on content, then pan. */
-    if (lb.classList.toggle('zoomed')) {
+    var zoomed = lb.classList.toggle('zoomed');
+    /* Phones: half the file's width. The captures are drawn at double size, so
+       this is their real size; the full width was ten screens across. */
+    lbImg.style.width = zoomed && window.innerWidth <= 820 ? Math.round(lbImg.naturalWidth / 2) + 'px' : '';
+    if (zoomed) {
       stage.scrollLeft = 0;
       stage.scrollTop = 0;
     }

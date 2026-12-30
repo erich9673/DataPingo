@@ -1,7 +1,7 @@
     .orig-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
     .orig-word{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:3.4rem;line-height:1;letter-spacing:-.03em;color:var(--white)}
     .orig-pron{font-size:.9rem;color:var(--slate);margin-top:12px;letter-spacing:.01em}
-    .orig-pron span{font-style:italic;margin-right:8px;opacity:.85}
+    .orig-pron span{font-style:italic;margin-right:8px}
     .orig-rule{width:44px;height:2px;background:var(--grad-brand);border-radius:2px;margin:20px 0 16px}
     .orig-def{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.7rem;letter-spacing:-.01em;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
     .orig-story{margin-top:22px;max-width:440px;color:var(--slate);font-size:1.02rem;line-height:1.72}

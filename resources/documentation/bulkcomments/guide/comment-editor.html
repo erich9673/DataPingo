@@ -60,7 +60,7 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "User guide",
+      "name": "Get started",
       "item": "https://datapingo.com/resources/documentation/bulkcomments/guide"
     },
     {
@@ -205,13 +205,13 @@
     <aside class="doc-sidebar">
       <p class="doc-toc-heading">Documentation</p>
       <nav class="doc-toc doc-toc--pages">
-        <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments">Get started</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/installation">Installation</a><a href="/resources/documentation/bulkcomments/where-to-open">Where to open it</a></div>
-        <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/guide">User guide</a></div>
-        <div class="doc-tree-children"><a href="/resources/documentation/bulkcomments/guide/about-the-app">About the app</a><a href="/resources/documentation/bulkcomments/guide/step-1-select-issues"><span class="doc-tree-num">1</span>Select</a><a href="/resources/documentation/bulkcomments/guide/step-2-write-comments"><span class="doc-tree-num">2</span>Comment</a><a href="/resources/documentation/bulkcomments/guide/comment-editor" class="is-current" aria-current="page">The comment editor</a><a href="/resources/documentation/bulkcomments/guide/step-3-send-the-batch"><span class="doc-tree-num">3</span>Send</a><a href="/resources/documentation/bulkcomments/guide/service-management">Jira Service Management and Customer Service Management</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/before-you-start">Before you start</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/before-you-start#installation">Installation</a><a href="/resources/documentation/bulkcomments/before-you-start#where-to-open">Where to open it</a><a href="/resources/documentation/bulkcomments/before-you-start#about-the-app">About the app</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/guide">Get started</a></div>
+        <div class="doc-tree-children"><a href="/resources/documentation/bulkcomments/guide/step-1-select-issues"><span class="doc-tree-num">1</span>Select</a><a href="/resources/documentation/bulkcomments/guide/step-2-write-comments"><span class="doc-tree-num">2</span>Comment</a><a href="/resources/documentation/bulkcomments/guide/comment-editor" class="is-current" aria-current="page">The comment editor</a><a href="/resources/documentation/bulkcomments/guide/step-3-send-the-batch"><span class="doc-tree-num">3</span>Send</a><a href="/resources/documentation/bulkcomments/guide/service-management">Jira Service Management and Customer Service Management</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/admin">Admin guide</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/technical">App technical information</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/limits">Limits</a><a href="/resources/documentation/bulkcomments/specs">Specs &amp; security</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/technical#how-it-works">How it works</a><a href="/resources/documentation/bulkcomments/technical#limits">Limits</a><a href="/resources/documentation/bulkcomments/technical#specs">Specs &amp; security</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/release-notes">Release notes</a></div>
@@ -401,7 +401,7 @@
         <p>Attach files three ways: drag them into the editor, paste a screenshot straight from the clipboard, or use the toolbar button. Dropping a file places it where your pointer is, not where the cursor happened to be. Several files added at once stay in order.</p>
         <ul>
           <li><strong>Up to 500&nbsp;MB per file.</strong> If your Jira site sets a lower attachment limit, that one wins. The size is checked the moment you attach, so a file that is too large is refused before you have written the comment. The message names the limit it hit, and the other files still attach.</li>
-          <li><strong>A whole send is capped at 2&nbsp;GB</strong>, counting a copy of each file on every issue it goes to. One 500&nbsp;MB file fits on 4 issues, but not on 5. See <a href="/resources/documentation/bulkcomments/limits">Limits</a>.</li>
+          <li><strong>A whole send is capped at 2&nbsp;GB</strong>, counting a copy of each file on every issue it goes to. One 500&nbsp;MB file fits on 4 issues, but not on 5. See <a href="/resources/documentation/bulkcomments/technical#limits">Limits</a>.</li>
           <li><strong>Uploading starts when you attach, not when you post.</strong> The file moves while you are still typing. The attachment shows <span class="ui">Uploading&hellip;</span> while it goes, or <span class="ui">Will upload when you send</span> if it could not start early. Nothing is visible on any issue until you post.</li>
           <li><strong>Keep the tab open while a send is running.</strong> The app adds the files to each issue before it posts the comments, so a large video on many issues takes a while. The screen shows how far along it is.</li>
           <li><strong>Images and video show in the comment itself.</strong> Drag an edge to resize them, as in Jira. The width is stored as a percentage, so it scales to whatever width the reader&rsquo;s Jira gives the comment. Video has a player with &plusmn;10&nbsp;seconds, speed and full screen.</li>

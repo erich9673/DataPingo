@@ -16,7 +16,7 @@
       pointer-events: none;
     }
     .product-hero-inner {
-      max-width: 1280px; margin: 0 auto; padding: 0 48px;
+      max-width: var(--page-max); margin: 0 auto; padding: 0 48px;
       display: grid; grid-template-columns: 1fr 1fr;
       gap: 64px;
       align-items: start;
@@ -222,6 +222,7 @@
       .iod-acts { gap: 6px; }
       .iod-save { padding: 0 8px; }
     }
+
     @media (max-width: 900px) {
       /* Stack, and slot the demo between the H1 and the description — the
          same order the other product pages use. */
@@ -356,11 +357,12 @@
     .calc-line-val { font-size: 0.88rem; color: var(--white); font-weight: 600; }
     .calc-line-val.acc { color: var(--pp-acc); }
     .calc-divider { border: none; border-top: 1px solid var(--border); margin: 8px 0 20px; }
-    .calc-total-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; }
+    .calc-total-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 6px; }
     .calc-total-label { font-size: 0.88rem; color: var(--white); font-weight: 700; }
     .calc-total-price { font-size: 2rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--white); line-height: 1; }
     .calc-total-price.acc { color: var(--pp-acc); }
     .calc-total-period { font-size: 0.78rem; color: var(--slate); margin-bottom: 24px; }
+    @media (max-width: 480px) { .calc-total-price { white-space: nowrap; font-size: clamp(1.35rem, 7vw, 2rem); } }
     .calc-free-badge {
       padding: 8px 14px; border-radius: 8px; text-align: center;
       border: 1px solid; font-size: 0.82rem; font-weight: 600; margin-bottom: 20px;
@@ -416,8 +418,10 @@
     @media (max-width: 768px) {
       .zoom-btn-label { display: none; }
       .zoom-btn { width: 44px; height: 44px; min-height: 44px; padding: 0;
-                  justify-content: center; gap: 0; top: 8px; right: 8px; }
-      .zoom-btn svg { width: 15px; height: 15px; }
+                  justify-content: center; gap: 0; }
+      /* A 28px circle inside the same 44px tap area, in the corner, so it covers no words */
+      .zoom-btn { top: auto; bottom: 0; right: 0; padding: 8px; background-clip: content-box; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .zoom-btn svg { width: 12px; height: 12px; }
     }
 
     /* Lightbox */
@@ -436,13 +440,13 @@
     }
     #hiw-lightbox-close {
       position: absolute; top: 20px; right: 24px;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(2,9,17,0.88); border: 1px solid rgba(255,255,255,0.28);
       color: #fff; font-size: 1.4rem; width: 40px; height: 40px;
       border-radius: 50%; cursor: pointer; display: flex;
       align-items: center; justify-content: center; line-height: 1;
       transition: background 0.2s;
     }
-    #hiw-lightbox-close:hover { background: rgba(255,255,255,0.18); }
+    #hiw-lightbox-close:hover { background: rgba(2,9,17,0.96); }
     #hiw-lightbox img { cursor: zoom-in; }
     #hiw-lightbox.zoomed {
       display: block; overflow: auto; -webkit-overflow-scrolling: touch; padding: 0;

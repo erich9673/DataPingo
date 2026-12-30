@@ -26,7 +26,7 @@
          ~40px right of every heading under it. Widening it lines the hero up
          with the rest of the page and hands the whole 80px to the demo, which
          needs it most: it carries a two-pane layout once the panel opens. */
-      max-width: 1280px; margin: 0 auto; padding: 0 48px;
+      max-width: var(--page-max); margin: 0 auto; padding: 0 48px;
       /* 520px is a hard floor, not a preference: the two hero buttons measure
          518px side by side and wrap to two lines below that. */
       display: grid; grid-template-columns: 520px minmax(0,1fr);
@@ -182,6 +182,9 @@
 
     .cd-foot { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 10px 14px; background: #1F1F21;
       border-top: 1px solid rgba(227,228,242,0.12); transition: opacity 0.3s ease; }
+    /* One height whether the status text is one line or two, so the page below never moves */
+    @media (max-width: 600px) { .cd-foot { min-height: 61px; } }
+    @media (max-width: 359px) { .cd-foot { min-height: 88px; } }
     .cd-stat { font-size: 0.68rem; color: #A9ABAF; text-align: right; line-height: 1.35; font-variant-numeric: tabular-nums; }
     .cd.is-done .cd-stat { opacity: 0; }
     .cd-post { border: none; cursor: pointer; font-family: inherit; font-size: 0.76rem; font-weight: 600; color: #1F1F21; background: #669DF1;
@@ -259,6 +262,7 @@
       .cd-stat { font-size: 0.62rem; }
       .cd-post::after { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; transform: translateY(-50%); height: 44px; }
     }
+
     @media (max-width: 1023px) {
       /* Stack, and slot the demo between the H1 and the description.
          display:contents flattens .product-hero-text so the meta, H1, demo,
@@ -502,10 +506,11 @@
     .calc-line-label { font-size: 0.83rem; color: var(--slate); }
     .calc-line-val { font-size: 0.88rem; color: var(--white); font-weight: 600; }
     .calc-divider { border: none; border-top: 1px solid var(--border); margin: 8px 0 20px; }
-    .calc-total-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; }
+    .calc-total-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 6px; }
     .calc-total-label { font-size: 0.88rem; color: var(--white); font-weight: 700; }
     .calc-total-price { font-size: 2rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--white); line-height: 1; }
     .calc-total-period { font-size: 0.78rem; color: var(--slate); margin-bottom: 24px; }
+    @media (max-width: 480px) { .calc-total-price { white-space: nowrap; font-size: clamp(1.35rem, 7vw, 2rem); } }
     .calc-free-badge {
       padding: 8px 14px; border-radius: 8px; text-align: center;
       background: rgba(147,51,234,0.12); border: 1px solid rgba(147,51,234,0.25);
@@ -621,13 +626,13 @@
     #hiw-lightbox img[hidden] { display: none; }
     #hiw-lightbox-close {
       position: absolute; top: 20px; right: 24px;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(2,9,17,0.88); border: 1px solid rgba(255,255,255,0.28);
       color: #fff; font-size: 1.4rem; width: 40px; height: 40px;
       border-radius: 50%; cursor: pointer; display: flex;
       align-items: center; justify-content: center; line-height: 1;
       transition: background 0.2s;
     }
-    #hiw-lightbox-close:hover { background: rgba(255,255,255,0.18); }
+    #hiw-lightbox-close:hover { background: rgba(2,9,17,0.96); }
 
     /* Fitting alone is close to useless on a phone. A 3360px capture shown at
        92vw on a 375px screen measured 345px against 327px inline — a 5% gain on
@@ -695,6 +700,8 @@
       }
       #hiw-lightbox-fig svg { width: 100%; height: 100%; max-width: 100%; }
       #hiw-lightbox-hint { display: none; }
+      /* A second tap opens the drawing at a readable size, to pan with a finger */
+      #hiw-lightbox.zoomed #hiw-lightbox-fig { width: 900px; max-width: none; max-height: none; margin: 72px 0 0; border-radius: 0; }
     }
 
     /* Highlights — stacked horizontal cards */

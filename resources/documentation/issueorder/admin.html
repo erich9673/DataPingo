@@ -203,13 +203,13 @@
     <aside class="doc-sidebar">
       <p class="doc-toc-heading">Documentation</p>
       <nav class="doc-toc doc-toc--pages">
-        <div class="doc-tree-row"><a href="/resources/documentation/issueorder">Get started</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/installation">Installation</a><a href="/resources/documentation/issueorder/where-to-open">Where to open it</a></div>
-        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/guide">User guide</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/guide/about-the-app">About the app</a><a href="/resources/documentation/issueorder/guide/select-and-drag">Select and drag issues</a><a href="/resources/documentation/issueorder/guide/move-to">Move to another epic</a><a href="/resources/documentation/issueorder/guide/sort">Sort issues</a><a href="/resources/documentation/issueorder/guide/priority-lanes">Priority lanes</a><a href="/resources/documentation/issueorder/guide/review-and-save">Review and save</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/before-you-start">Before you start</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/before-you-start#installation">Installation</a><a href="/resources/documentation/issueorder/before-you-start#where-to-open">Where to open it</a><a href="/resources/documentation/issueorder/before-you-start#about-the-app">About the app</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/guide">Get started</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/guide/select-and-drag">Select and drag issues</a><a href="/resources/documentation/issueorder/guide/move-to">Move to another epic</a><a href="/resources/documentation/issueorder/guide/sort">Sort issues</a><a href="/resources/documentation/issueorder/guide/priority-lanes">Priority lanes</a><a href="/resources/documentation/issueorder/guide/review-and-save">Review and save</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/admin" class="is-current" aria-current="page">Admin guide</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/technical">App technical information</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/limits">Limits</a><a href="/resources/documentation/issueorder/specs">Specs &amp; security</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/technical#how-it-works">How it works</a><a href="/resources/documentation/issueorder/technical#limits">Limits</a><a href="/resources/documentation/issueorder/technical#specs">Specs &amp; security</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/release-notes">Release notes</a></div>
@@ -247,7 +247,7 @@
 
 <section id="nothing-to-configure" style="scroll-margin-top:100px;">
 <h2>Nothing to configure</h2>
-<p>There is no settings screen, no admin page and no app data to manage. A Jira site admin installs the app once for the whole site, because Forge apps can&rsquo;t be installed per space (see <a href="/resources/documentation/issueorder/installation">Installation</a>). After that, everyone can open it. The view choices (<span class="ui">Show</span>, <span class="ui">Hide done</span> and <span class="ui">Numbers</span>) and the last space opened are kept in the browser, not in Jira, so they never change anyone else&rsquo;s view. <span class="ui">Priority lanes</span> starts off each time the app opens.</p>
+<p>There is no settings screen, no admin page and no app data to manage. A Jira site admin installs the app once for the whole site, because Forge apps can&rsquo;t be installed per space (see <a href="/resources/documentation/issueorder/before-you-start#installation">Installation</a>). After that, everyone can open it. The view choices (<span class="ui">Show</span>, <span class="ui">Hide done</span> and <span class="ui">Numbers</span>) and the last space opened are kept in the browser, not in Jira, so they never change anyone else&rsquo;s view. <span class="ui">Priority lanes</span> starts off each time the app opens.</p>
 </section>
 
 <section id="where-it-appears" style="scroll-margin-top:100px;">
@@ -256,7 +256,7 @@
 <li><span class="ui">Issue Order for Jira</span> under <strong>Apps</strong> in Jira&rsquo;s sidebar. It lists the software and business spaces you can browse, each marked with its kind, such as <span class="ui">Software &middot; Company-managed</span>.</li>
 <li><span class="ui">Reorder child issues</span> in the <span class="ui">&bull;&bull;&bull;</span> menu of any issue in a software or business space. It opens the same organizer in a pop-up, on that issue.</li>
 </ul>
-<p>It isn&rsquo;t offered in Jira Service Management, Customer Service Management or Jira Product Discovery spaces: there the <span class="ui">&bull;&bull;&bull;</span> action isn&rsquo;t shown, and the Apps page doesn&rsquo;t list them. <a href="/resources/documentation/issueorder/where-to-open">Where to open it</a> shows both ways in.</p>
+<p>It isn&rsquo;t offered in Jira Service Management, Customer Service Management or Jira Product Discovery spaces: there the <span class="ui">&bull;&bull;&bull;</span> action isn&rsquo;t shown, and the Apps page doesn&rsquo;t list them. <a href="/resources/documentation/issueorder/before-you-start#where-to-open">Where to open it</a> shows both ways in.</p>
 </section>
 
 <section id="space-types" style="scroll-margin-top:100px;">
@@ -270,7 +270,7 @@
 <tr><td>Who can reorder</td><td>The space&rsquo;s permission scheme</td><td>The person&rsquo;s role in the space</td></tr>
 </tbody>
 </table>
-<p>In both, a parent is exactly one level up, and sub-tasks stay in their own space. Every rule and its message is under <a href="/resources/documentation/issueorder/limits#parent-rules">Limits</a>.</p>
+<p>In both, a parent is exactly one level up, and sub-tasks stay in their own space. Every rule and its message is under <a href="/resources/documentation/issueorder/technical#parent-rules">Limits</a>.</p>
 </section>
 
 <section id="rank-field" style="scroll-margin-top:100px;">

@@ -34,6 +34,11 @@
   padding-left: 28px;
   letter-spacing: -0.01em;
 }
+/* The first sentence is set large, the rest reads as normal text */
+.about-pull-quote p { margin: 0; text-wrap: pretty; }
+.page-section .about-pull-quote p:first-child { font-size: inherit; line-height: 1.4; color: var(--white); }
+.page-section .about-pull-quote p + p { margin-top: 18px; font-family: 'Inter', sans-serif; font-size: 1.0625rem; font-weight: 400; line-height: 1.7; letter-spacing: 0; color: #9FB2C9; }
+
 .founder-card {
   background: var(--black-2);
   border: 1px solid var(--border);
@@ -41,9 +46,7 @@
   padding: 32px;
 }
 .founder-card h2 {
-  /* was an <h3>, which picked up .page-section h3's 28px top margin in
-     aurora.css; pinned here so the heading-level fix is visually invisible */
-  margin-top: 28px;
+  margin-top: 0;
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--white);

@@ -173,7 +173,7 @@
     .blog-cta-box-header p { margin: 0; font-weight: 700; color: var(--white); font-size: 1rem; }
     .blog-cta-box a {
       display: block;
-      color: var(--purple-text);
+      color: #A78BFA;
       font-weight: 600;
       text-decoration: none;
       margin-bottom: 8px;
@@ -193,3 +193,6 @@
       .blog-back-link { min-height: 44px; }
       .blog-app-tag   { display: inline-flex; align-items: center; min-height: 44px; }
     }
+
+.blog-article-body .page-content-max > div:not([class]) { margin-bottom: 22px; }
+.blog-article-body h3 { margin-top: 28px; }

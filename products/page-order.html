@@ -91,6 +91,8 @@
 }
   </script>
   <link rel="stylesheet" href="/css/product-page.min.css">
+  <link rel="stylesheet" href="/css/app-figure.min.css">
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body class="product-page product-page--po">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -282,6 +284,10 @@
         </div>
       </div>
     </div>
+    <a href="#highlights-heading" class="hero-scroll" aria-label="Scroll down">
+      <span>Scroll</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
   </section>
 
   <!-- Collapsed section jump menu. -->
@@ -312,6 +318,16 @@
         <h2 class="section-title" id="highlights-heading">Put your Confluence pages in their place.</h2>
         <p class="section-desc">Confluence adds new pages to the end of the list and moves them one drag at a time. Page Order moves many at once, and can keep a list in order for you.</p>
       </header>
+      <div class="app-fig">
+      <div class="wv-fig" data-fig="sort" role="img" aria-label="Pages in the order they were added, Travel, Holidays, Sick leave, Remote work, Onboarding, Security and Expenses, are sorted A to Z. A new page, Learning budget, moves into its place in the sorted list.">
+        <canvas aria-hidden="true"></canvas>
+        <div class="wv-cols" aria-hidden="true">
+          <ul class="wv-from"><li data-i="page" data-to="7">Travel</li><li data-i="page" data-to="1">Holidays</li><li data-i="page" data-to="6">Sick leave</li><li data-i="page" data-to="4">Remote work</li><li data-i="page" data-to="3">Onboarding</li><li data-i="page" data-to="5">Security</li><li data-i="page" data-to="0">Expenses</li><li data-i="page" data-to="2" class="wv-late">Learning budget <em>new<b> page</b></em></li></ul>
+          <div class="wv-mid"><span>Sort all</span></div>
+          <ul class="wv-to"><li data-i="page">Expenses</li><li data-i="page">Holidays</li><li data-i="page" class="wv-late">Learning budget</li><li data-i="page">Onboarding</li><li data-i="page">Remote work</li><li data-i="page">Security</li><li data-i="page">Sick leave</li><li data-i="page">Travel</li></ul>
+        </div>
+      </div>
+      </div>
 
       <div class="highlight-stack">
         <!-- 1 · MOVE MANY — drag and drop -->
@@ -569,7 +585,7 @@
         <div class="pp-spec"><b>IDs and settings only</b><span>Keep sorted saves page, folder and space IDs and its settings in Atlassian&rsquo;s Forge storage on your site. It never stores page titles, names, emails or page content.</span></div>
         <div class="pp-spec"><b>Runs on Atlassian</b><span>Built on Forge &mdash; no external servers, no data leaving Atlassian.</span></div>
       </div>
-      <a class="pp-specs-link" href="/resources/documentation/pageorder/limits">Every limit, and what happens at each &rarr;</a>
+      <a class="pp-specs-link" href="/resources/documentation/pageorder/technical#limits">Every limit, and what happens at each &rarr;</a>
       <a class="pp-specs-link" style="margin-top:10px;" href="/security#apps">Permissions and stored data, app by app &rarr;</a>
     </div>
   </section>
@@ -706,7 +722,7 @@
             <span class="faq-btn-text">How many pages can I move at once?</span>
             <span class="faq-chevron">&#x25BE;</span>
           </button>
-          <div class="faq-answer">Up to <b>500</b> page moves per save. Confluence can&rsquo;t move a page with more than 1,000 pages beneath it &mdash; not even with its own Move &mdash; so neither can the app. <a href="/resources/documentation/pageorder/limits">See every limit</a>.</div>
+          <div class="faq-answer">Up to <b>500</b> page moves per save. Confluence can&rsquo;t move a page with more than 1,000 pages beneath it &mdash; not even with its own Move &mdash; so neither can the app. <a href="/resources/documentation/pageorder/technical#limits">See every limit</a>.</div>
         </div>
         <div class="faq-item reveal">
           <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
@@ -845,6 +861,7 @@
 </footer>
 
 <script src="/js/site.min.js"></script>
+<script src="/js/app-figure.min.js"></script>
 <script src="/js/pages/products-page-order.min.js"></script>
 <script src="/js/pages/products-issue-order-2.min.js"></script>
 <script src="/js/hero-name-fit.min.js"></script>

@@ -144,7 +144,7 @@
 /* Blog card grid */
 .blog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 24px;
 }
 .blog-card-wrap.hidden { display: none; }
@@ -231,3 +231,6 @@
 @media (max-width: 768px) {
   .blog-filter-btn { min-height: 44px; }
 }
+
+/* Large screens: the wider page would fit a fourth, narrower card. Stay at three. */
+@media (min-width: 1600px) and (min-height: 850px) { .blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

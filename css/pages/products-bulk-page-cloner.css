@@ -25,7 +25,7 @@
          ~40px right of every heading under it. Bulk Comments' hero moved to the
          same width for the same reason, so the two product heroes still open
          identically. */
-      max-width: 1280px; margin: 0 auto; padding: 0 48px;
+      max-width: var(--page-max); margin: 0 auto; padding: 0 48px;
       display: grid; grid-template-columns: 1fr 1fr;
       gap: 64px;
       /* `start`, not `center`. With center, whichever column is taller sets the row
@@ -449,10 +449,11 @@
     .calc-line-label { font-size: 0.83rem; color: var(--slate); }
     .calc-line-val { font-size: 0.88rem; color: var(--white); font-weight: 600; }
     .calc-divider { border: none; border-top: 1px solid var(--border); margin: 8px 0 20px; }
-    .calc-total-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; }
+    .calc-total-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 6px; }
     .calc-total-label { font-size: 0.88rem; color: var(--white); font-weight: 700; }
     .calc-total-price { font-size: 2rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--white); line-height: 1; }
     .calc-total-period { font-size: 0.78rem; color: var(--slate); margin-bottom: 24px; }
+    @media (max-width: 480px) { .calc-total-price { white-space: nowrap; font-size: clamp(1.35rem, 7vw, 2rem); } }
     .calc-free-badge {
       padding: 8px 14px; border-radius: 8px; text-align: center;
       background: rgba(56,150,240,0.1); border: 1px solid rgba(56,150,240,0.2);
@@ -540,13 +541,13 @@
     }
     #hiw-lightbox-close {
       position: absolute; top: 20px; right: 24px;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(2,9,17,0.88); border: 1px solid rgba(255,255,255,0.28);
       color: #fff; font-size: 1.4rem; width: 40px; height: 40px;
       border-radius: 50%; cursor: pointer; display: flex;
       align-items: center; justify-content: center; line-height: 1;
       transition: background 0.2s;
     }
-    #hiw-lightbox-close:hover { background: rgba(255,255,255,0.18); }
+    #hiw-lightbox-close:hover { background: rgba(2,9,17,0.96); }
 
     /* Fitting alone is close to useless on a phone. A 3360px capture shown at
        92vw on a 375px screen measured 345px against 327px inline — a 5% gain on
@@ -632,6 +633,8 @@
       }
       #hiw-lightbox-fig svg { width: 100%; height: 100%; max-width: 100%; }
       #hiw-lightbox-hint { display: none; }
+      /* A second tap opens the drawing at a readable size, to pan with a finger */
+      #hiw-lightbox.zoomed #hiw-lightbox-fig { width: 900px; max-width: none; max-height: none; margin: 72px 0 0; border-radius: 0; }
     }
 
     /* Theme toggle for How It Works preview */
@@ -729,3 +732,5 @@
 
     }
   
+
+.product-page .product-hero-sub { color: #8FA3BC; }

@@ -24,7 +24,10 @@
     card.querySelector('.pd-cmore').textContent = '+' + (N - 1) + ' more';
     card.querySelector('em').textContent = 'Move into “' + INTO + '”';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const rh = () => byName[START[0]].getBoundingClientRect().height || 26;
+    // Large screens enlarge the demo with CSS zoom (product-page.css). Positions are
+    // measured on screen but set inside the demo, so divide by how much it grew.
+    const grew = () => (pd.getBoundingClientRect().width / pd.offsetWidth) || 1;
+    const rh = () => byName[START[0]].getBoundingClientRect().height / grew() || 26;
 
     let timers = [];
     const clr = () => { timers.forEach(clearTimeout); timers = []; };
@@ -53,11 +56,14 @@
     function cursorAt(x, y) {
       cursor.classList.add('on');
       cursor.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      card.style.transform = 'translate(' + (x + 14) + 'px,' + (y + 10) + 'px)';
+      // The card stays inside the demo, however narrow it is.
+      const cx = Math.min(x + 14, pd.clientWidth - card.offsetWidth - 6);
+      card.style.transform = 'translate(' + cx + 'px,' + (y + 10) + 'px)';
     }
     function cursorTo(el, dx, dy) {
       const a = pd.getBoundingClientRect(), b = el.getBoundingClientRect();
-      cursorAt(b.left - a.left + dx, b.top - a.top + dy);
+      const k = grew();
+      cursorAt((b.left - a.left) / k + dx, (b.top - a.top) / k + dy);
     }
     function tap() { cursor.classList.add('tap'); setTimeout(() => cursor.classList.remove('tap'), 140); }
     function reset() {
@@ -344,7 +350,7 @@
     function openLb() {
       if (lb.classList.contains('open')) return;
       lb.classList.add('open');
-      lb.classList.toggle('can-zoom', !lbImg.hidden);
+      lb.classList.toggle('can-zoom', !lbImg.hidden || matchMedia('(max-width: 700px)').matches);
       lb.classList.remove('zoomed');
       lbFig.scrollLeft = 0;
       window.__scrollLock.on();
@@ -392,6 +398,10 @@
         showFigure(fig);
         openLb();
       });
+    });
+    // Phones: the drawings are fitted to the screen, so a second tap enlarges them too.
+    tapOnly(lbFig, () => {
+      if (matchMedia('(max-width: 700px)').matches && lb.classList.toggle('zoomed')) { lb.scrollLeft = 0; lb.scrollTop = 0; }
     });
     tapOnly(lbImg, () => {
       if (lb.classList.toggle('zoomed')) { lb.scrollLeft = 0; lb.scrollTop = 0; }

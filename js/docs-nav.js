@@ -27,8 +27,8 @@
   // never the docs hub's "All apps". Remove a key at that app's launch.
   const UNLISTED = [];
   const POPULAR = [
-    ['Installation', '/installation'],
-    ['Limits', '/limits'],
+    ['Installation', '/before-you-start#installation'],
+    ['Limits', '/technical#limits'],
     ['Help and support — error messages', '/troubleshooting'],
     ['FAQ', '/faq'],
   ];
@@ -60,7 +60,16 @@
   const stem = (t) => (t.length > 5 && t.endsWith('ing') ? t.slice(0, -3)
     : t.length > 4 && t.endsWith('es') ? t.slice(0, -2)
     : t.length > 3 && t.endsWith('s') ? t.slice(0, -1) : t);
-  const tokenize = (q) => q.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 1 || /\d/.test(t)).map(stem);
+  // Question words match nearly every page ("how to install"), so they are left out unless they are all there is.
+  const FILLER = new Set('a an and can do does for how i in is it much my of the to what'.split(' '));
+  const SAME = { price: 'cost', prices: 'cost', pricing: 'cost' };
+  const tokenize = (q) => {
+    const all = q.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 1 || /\d/.test(t));
+    const kept = all.filter((t) => !FILLER.has(t));
+    return (kept.length ? kept : all).map((t) => stem(SAME[t] || t));
+  };
+  // A word that starts with the term counts fully; one that only contains it ("uninstall") counts less.
+  const starts = (hay, t) => (' ' + hay.replace(/[^a-z0-9]+/g, ' ')).includes(' ' + t);
   const count = (hay, t) => { let n = 0, i = 0; while ((i = hay.indexOf(t, i)) > -1 && n < 5) { n++; i += t.length; } return n; };
 
   function score(r, toks, phrase, scope) {
@@ -70,10 +79,12 @@
     for (const t of toks) {
       const h = r._h.includes(t), ti = r._t.includes(t), x = r._x.includes(t);
       if (!h && !ti && !x) return 0;                       // every word must appear
-      if (h) s += 10;
-      if (ti) s += 5;
+      if (h) s += starts(r._h, t) ? 10 : 3;
+      if (h && (' ' + r._h.replace(/[^a-z0-9]+/g, ' ') + ' ').includes(' ' + t + ' ')) s += 4;   // the exact word
+      if (ti) s += starts(r._t, t) ? 5 : 1;
       if (x) s += Math.min(4, count(r._x, t));
     }
+    if (s && !r._h.includes('›')) s += 3;                    // a whole section before its sub-parts
     if (phrase.length > 4) s += r._h.includes(phrase) ? 20 : r._x.includes(phrase) ? 8 : 0;
     if (r.k === 'rn') s *= 0.35;                            // history ranks below how-to
     return s;

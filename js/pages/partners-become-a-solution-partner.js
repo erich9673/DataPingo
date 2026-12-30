@@ -12,6 +12,9 @@
       const el = document.querySelector('.compare-scroll');
       if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     }
+    // On phones the table is wider than the screen: bring the chosen column into view.
+    const wrap = document.querySelector('.compare-scroll'), th = wrap && wrap.querySelector('thead th.col-active');
+    if (th) wrap.scrollTo({ left: th.offsetLeft - wrap.querySelector('thead th').offsetWidth, behavior: scroll && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
   }
   function tierKey(e, tier) {
     if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); setTier(tier, true); }

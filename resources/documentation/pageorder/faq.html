@@ -204,13 +204,13 @@
     <aside class="doc-sidebar">
       <p class="doc-toc-heading">Documentation</p>
       <nav class="doc-toc doc-toc--pages">
-        <div class="doc-tree-row"><a href="/resources/documentation/pageorder">Get started</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/installation">Installation</a><a href="/resources/documentation/pageorder/where-to-open">Where to open it</a></div>
-        <div class="doc-tree-row"><a href="/resources/documentation/pageorder/guide">User guide</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/guide/about-the-app">About the app</a><a href="/resources/documentation/pageorder/guide/open-and-navigate">Open a list of pages</a><a href="/resources/documentation/pageorder/guide/sort">Sort pages</a><a href="/resources/documentation/pageorder/guide/select-and-drag">Select and drag pages</a><a href="/resources/documentation/pageorder/guide/move-to">Move to another parent or space</a><a href="/resources/documentation/pageorder/guide/review-and-save">Review and save</a><a href="/resources/documentation/pageorder/guide/keep-sorted">Keep sorted</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/pageorder/before-you-start">Before you start</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/before-you-start#installation">Installation</a><a href="/resources/documentation/pageorder/before-you-start#where-to-open">Where to open it</a><a href="/resources/documentation/pageorder/before-you-start#about-the-app">About the app</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/pageorder/guide">Get started</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/guide/open-and-navigate">Open a list of pages</a><a href="/resources/documentation/pageorder/guide/sort">Sort pages</a><a href="/resources/documentation/pageorder/guide/select-and-drag">Select and drag pages</a><a href="/resources/documentation/pageorder/guide/move-to">Move to another parent or space</a><a href="/resources/documentation/pageorder/guide/review-and-save">Review and save</a><a href="/resources/documentation/pageorder/guide/keep-sorted">Keep sorted</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/admin">Admin guide</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/technical">App technical information</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/limits">Limits</a><a href="/resources/documentation/pageorder/specs">Specs &amp; security</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/technical#how-it-works">How it works</a><a href="/resources/documentation/pageorder/technical#limits">Limits</a><a href="/resources/documentation/pageorder/technical#specs">Specs &amp; security</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/faq" class="is-current" aria-current="page">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/release-notes">Release notes</a></div>
@@ -234,7 +234,7 @@
 <h3 id="server-dc" style="scroll-margin-top:100px;">Does it work on Confluence Server or Data Center?</h3>
 <p>No. It is built on Atlassian Forge, which is Cloud only.</p>
 <h3 id="where-open" style="scroll-margin-top:100px;">Where do I open it from?</h3>
-<p>Three places: <strong>Organize Child Pages</strong> in any page&rsquo;s <strong>&bull;&bull;&bull;</strong> menu, <strong>Page Order for Confluence</strong> in a space&rsquo;s sidebar, or <strong>Page Order for Confluence</strong> under Apps &mdash; see <a href="/resources/documentation/pageorder/where-to-open">Where to open it</a>.</p>
+<p>Three places: <strong>Organize Child Pages</strong> in any page&rsquo;s <strong>&bull;&bull;&bull;</strong> menu, <strong>Page Order for Confluence</strong> in a space&rsquo;s sidebar, or <strong>Page Order for Confluence</strong> under Apps &mdash; see <a href="/resources/documentation/pageorder/before-you-start#where-to-open">Where to open it</a>.</p>
 </section>
 
 <section id="sorting-moving" style="scroll-margin-top:100px;">
@@ -252,7 +252,7 @@
 <h3 id="folders" style="scroll-margin-top:100px;">What about folders, whiteboards and databases?</h3>
 <p>They share the page tree with pages, so they appear in the list and can be reordered and moved like pages. Pages and folders can also take other pages into them. Date sorts put whiteboards, databases and Smart links last, because the app doesn&rsquo;t read their dates.</p>
 <h3 id="how-many" style="scroll-margin-top:100px;">How many pages can I move at once?</h3>
-<p>Up to 500 page moves per save, every one listed before you save. <strong>Include every level below</strong> is limited by parents instead (up to 500), because its moves are worked out while saving. The list itself isn&rsquo;t capped: a parent with thousands of child pages loads in full. A rearrangement that needs more than 500 moves saves the first 500 and tells you to <span class="ui">Sort again and save to finish</span>. More than 500 pages moving to new parents switches <strong>Save</strong> off until you cancel some and move them in a second save. See <a href="/resources/documentation/pageorder/limits">Limits</a>.</p>
+<p>Up to 500 page moves per save, every one listed before you save. <strong>Include every level below</strong> is limited by parents instead (up to 500), because its moves are worked out while saving. The list itself isn&rsquo;t capped: a parent with thousands of child pages loads in full. A rearrangement that needs more than 500 moves saves the first 500 and tells you to <span class="ui">Sort again and save to finish</span>. More than 500 pages moving to new parents switches <strong>Save</strong> off until you cancel some and move them in a second save. See <a href="/resources/documentation/pageorder/technical#limits">Limits</a>.</p>
 <h3 id="too-big" style="scroll-margin-top:100px;">Why does a page say &ldquo;Too big to move out&rdquo;?</h3>
 <p>It has more than 1,000 items beneath it, and Confluence can&rsquo;t move a page like that at all &mdash; not even with its own Move &mdash; so it can&rsquo;t go into another page or space. You can still drag it up or down among its siblings; the pages around it move instead. Two pages like that can&rsquo;t swap places, so they keep their current order and everything else is arranged around them. To move one out, move some of its child pages out first.</p>
 <h3 id="many-parents" style="scroll-margin-top:100px;">Can I change several parents in one save?</h3>
@@ -327,7 +327,7 @@
 <h3 id="uninstall" style="scroll-margin-top:100px;">What happens when I uninstall?</h3>
 <p>Pages stay where they are, as ordinary Confluence pages in Confluence&rsquo;s own order. Keep sorted stops, because nothing is left running to sort them. Atlassian removes the app&rsquo;s stored settings (IDs and sort settings only) after you uninstall.</p>
 </section>
-      <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/pageorder/specs"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Specs &amp; security</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/pageorder/troubleshooting"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Help and support</span></a></nav>
+      <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/pageorder/technical"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">App technical information</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/pageorder/troubleshooting"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Help and support</span></a></nav>
     </div>
   </div>
   </main>

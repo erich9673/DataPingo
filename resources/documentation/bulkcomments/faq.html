@@ -199,13 +199,13 @@
     <aside class="doc-sidebar">
       <p class="doc-toc-heading">Documentation</p>
       <nav class="doc-toc doc-toc--pages">
-        <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments">Get started</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/installation">Installation</a><a href="/resources/documentation/bulkcomments/where-to-open">Where to open it</a></div>
-        <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/guide">User guide</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/guide/about-the-app">About the app</a><a href="/resources/documentation/bulkcomments/guide/step-1-select-issues"><span class="doc-tree-num">1</span>Select</a><a href="/resources/documentation/bulkcomments/guide/step-2-write-comments"><span class="doc-tree-num">2</span>Comment</a><a href="/resources/documentation/bulkcomments/guide/comment-editor">The comment editor</a><a href="/resources/documentation/bulkcomments/guide/step-3-send-the-batch"><span class="doc-tree-num">3</span>Send</a><a href="/resources/documentation/bulkcomments/guide/service-management">Jira Service Management and Customer Service Management</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/before-you-start">Before you start</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/before-you-start#installation">Installation</a><a href="/resources/documentation/bulkcomments/before-you-start#where-to-open">Where to open it</a><a href="/resources/documentation/bulkcomments/before-you-start#about-the-app">About the app</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/guide">Get started</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/guide/step-1-select-issues"><span class="doc-tree-num">1</span>Select</a><a href="/resources/documentation/bulkcomments/guide/step-2-write-comments"><span class="doc-tree-num">2</span>Comment</a><a href="/resources/documentation/bulkcomments/guide/comment-editor">The comment editor</a><a href="/resources/documentation/bulkcomments/guide/step-3-send-the-batch"><span class="doc-tree-num">3</span>Send</a><a href="/resources/documentation/bulkcomments/guide/service-management">Jira Service Management and Customer Service Management</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/admin">Admin guide</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/technical">App technical information</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/limits">Limits</a><a href="/resources/documentation/bulkcomments/specs">Specs &amp; security</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/technical#how-it-works">How it works</a><a href="/resources/documentation/bulkcomments/technical#limits">Limits</a><a href="/resources/documentation/bulkcomments/technical#specs">Specs &amp; security</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/faq" class="is-current" aria-current="page">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/release-notes">Release notes</a></div>
@@ -225,7 +225,7 @@
         <h3 id="restrict" style="scroll-margin-top:100px;">Can I restrict it to certain spaces?</h3>
         <p>Not from inside the app, because there is nothing to configure. It acts as you, so it can only reach issues you can already reach. Jira&rsquo;s own permissions are the control: without <span class="ui">Add Comments</span> in a space, the app is refused there too.</p>
         <h3 id="performance" style="scroll-margin-top:100px;">Will it slow my Jira site down?</h3>
-        <p>It runs on Atlassian&rsquo;s own infrastructure and only works while you are using it. It adds no custom fields, workflow rules or scheduled jobs to your site. It adds four ways to open it and nothing else: its page under Apps, a page under Queues in service spaces, and an entry in the menus on an issue and on the All work list. See <a href="/resources/documentation/bulkcomments/where-to-open">Where to open it</a>.</p>
+        <p>It runs on Atlassian&rsquo;s own infrastructure and only works while you are using it. It adds no custom fields, workflow rules or scheduled jobs to your site. It adds four ways to open it and nothing else: its page under Apps, a page under Queues in service spaces, and an entry in the menus on an issue and on the All work list. See <a href="/resources/documentation/bulkcomments/before-you-start#where-to-open">Where to open it</a>.</p>
         <h3 id="server-dc" style="scroll-margin-top:100px;">Does it work on Jira Server or Data Center?</h3>
         <p>No. It is built on Atlassian Forge, which is Cloud only.</p>
         <h3 id="products" style="scroll-margin-top:100px;">Which Jira products does it work with?</h3>
@@ -243,7 +243,7 @@
         <h3 id="file-size" style="scroll-margin-top:100px;">How big can an attachment be?</h3>
         <p>500&nbsp;MB per file, and one comment can carry several files. If your Jira site sets a lower attachment limit, that one wins. One send can add up to 2&nbsp;GB to Jira in total.</p>
         <h3 id="bigger-than-expected" style="scroll-margin-top:100px;">Why is my send bigger than the files I attached?</h3>
-        <p>Because Jira stores a copy of the file on <em>every</em> issue it goes to. A 150&nbsp;MB file on nine issues adds 1.32&nbsp;GB to Jira. The 2&nbsp;GB limit per send is counted that way, and the confirmation shows the real figure before anything posts. See <a href="/resources/documentation/bulkcomments/limits">Limits</a>.</p>
+        <p>Because Jira stores a copy of the file on <em>every</em> issue it goes to. A 150&nbsp;MB file on nine issues adds 1.32&nbsp;GB to Jira. The 2&nbsp;GB limit per send is counted that way, and the confirmation shows the real figure before anything posts. See <a href="/resources/documentation/bulkcomments/technical#limits">Limits</a>.</p>
         <h3 id="undo" style="scroll-margin-top:100px;">Can I undo a send?</h3>
         <p>No. A customer&rsquo;s email leaves as soon as the reply posts, so nothing could take it back. Instead, the app asks you to confirm before it emails anyone, and lists each request with its customer&rsquo;s name. You can delete a comment in Jira afterwards, but not the email.</p>
       </section>
@@ -274,7 +274,7 @@
         <p>Everything the app stored with Atlassian is deleted. Comments already posted stay on their issues as ordinary Jira comments. Unsent drafts are in each person&rsquo;s own browser, and clearing the browser&rsquo;s site data removes them.</p>
       </section>
 
-    <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkcomments/specs"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Specs &amp; security</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/troubleshooting"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Help and support</span></a></nav>
+    <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkcomments/technical"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">App technical information</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/troubleshooting"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Help and support</span></a></nav>
     </div>
   </div>
   </main>

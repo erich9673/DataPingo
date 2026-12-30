@@ -32,12 +32,14 @@
     /* The repeat CTA only earns its place where the page scrolls. */
     .lp-end { display: none; }
     .lp-foot { border-top: 1px solid var(--border); padding: 12px 32px; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; font-size: 0.8rem; color: var(--slate); }
-    .lp-foot a { color: var(--slate); text-decoration: none; }
+    .lp-foot { align-items: center; row-gap: 0; }
+    .lp-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--slate); text-decoration: none; }
     .lp-foot a:hover { color: var(--white); }
     .lp a:focus-visible { outline: 2px solid #7CC0FA; outline-offset: 3px; border-radius: 8px; }
     @media (max-width: 860px) {
       .lp-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 16px; }
-      .lp-cta { width: 100%; justify-content: center; }
+      .lp-cta { width: 100%; justify-content: center; padding-left: 14px; padding-right: 14px; }
+      .lp-cta svg { flex-shrink: 0; }
       .lp-top, .lp-hero { padding-left: 20px; padding-right: 20px; }
       .lp-end { display: block; padding: 8px 20px 48px; }
     }

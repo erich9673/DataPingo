@@ -6,8 +6,8 @@
 Run it after editing any page under resources/documentation/ — the search box
 reads js/docs-search-index.json and knows nothing the index does not.
 
-One record per heading that has an id: every h2 section, and every h3 inside
-one (an FAQ question, a troubleshooting group, an editor feature). A result
+One record per heading that has an id: every h2 section, and every h3 or h4
+inside one (an FAQ question, a troubleshooting group, an editor feature). A result
 therefore lands on the exact spot, not the top of a 2,000-word page — which is
 the whole point on a phone. Standard library only; nothing to install.
 """
@@ -33,10 +33,11 @@ class Page(HTMLParser):
         self.in_content = False
         self.done = False
         self.skip = 0
-        self.cap = None          # 'h1' | 'h2' | 'h3' while reading a heading
+        self.cap = None          # 'h1' | 'h2' | 'h3' | 'h4' while reading a heading
         self.cap_id = None
         self.buf = []
         self.h2 = None
+        self.h3 = None
         self.cur = {'anchor': '', 'h2': None, 'h3': None, 'text': []}
 
     def flush(self):
@@ -69,7 +70,8 @@ class Page(HTMLParser):
         if tag == 'section' and a.get('id'):
             self.start(a['id'], None, None)
             self.h2 = None
-        if tag in ('h2', 'h3'):
+            self.h3 = None
+        if tag in ('h2', 'h3', 'h4'):
             self.cap, self.cap_id, self.buf = tag, a.get('id'), []
 
     def handle_endtag(self, tag):
@@ -85,9 +87,12 @@ class Page(HTMLParser):
             elif tag == 'h2':
                 self.h2 = text
                 self.cur['h2'] = self.cur['h2'] or text
-            elif tag == 'h3':
+            elif tag in ('h3', 'h4'):
+                if tag == 'h3':
+                    self.h3 = text
                 if self.cap_id:
-                    self.start(self.cap_id, self.h2, text)
+                    under = self.h3 + ' › ' if tag == 'h4' and self.h3 else ''
+                    self.start(self.cap_id, self.h2, under + text)
                 else:
                     self.cur['text'].append(text)
             self.cap = None

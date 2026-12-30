@@ -42,7 +42,10 @@
     const ghost = d.querySelector('#iodGhost'), cursor = d.querySelector('#ioCursor');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>';
-    const rh = () => byKey[START[0]].getBoundingClientRect().height || 30;
+    // Large screens enlarge the demo with CSS zoom (product-page.css). Positions are
+    // measured on screen but set inside the demo, so divide by how much it grew.
+    const grew = () => (d.getBoundingClientRect().width / d.offsetWidth) || 1;
+    const rh = () => byKey[START[0]].getBoundingClientRect().height / grew() || 30;
 
     let timers = [];
     const clr = () => { timers.forEach(clearTimeout); timers = []; };
@@ -87,7 +90,8 @@
     }
     function pos(el, dx, dy) {
       const a = d.getBoundingClientRect(), b = el.getBoundingClientRect();
-      return [b.left - a.left + dx, b.top - a.top + dy];
+      const k = grew();
+      return [(b.left - a.left) / k + dx, (b.top - a.top) / k + dy];
     }
     function cursorAt(x, y) {
       cursor.classList.add('on');

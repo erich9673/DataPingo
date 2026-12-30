@@ -7,6 +7,12 @@
 
    Adding a page means adding one line below. Nothing else.
 
+   Every app has the same shape (Eric, 2026-12-29). "Get started" is the only
+   guide split into pages, one per step (`children`). "Before you start" and
+   "App technical information" are one page each: their entries are `sections`,
+   which jump to a heading on that page. A section's title must match its h2,
+   because the menu marks the one being read by that text.
+
    Depth is capped at two on purpose (a top-level page, optionally with
    children). Appfire and Ricksoft both stop there, and a third level in a
    220px rail stops being a tree and starts being a wall.
@@ -19,18 +25,20 @@
       product: 'Bulk Comments for Jira',
       root: DOCS_ROOT + '/bulkcomments',
       pages: [
+        { path: '', title: 'Documentation home', hidden: true },
         {
-          path: '', title: 'Get started',
-          children: [
-            { path: 'installation', title: 'Installation', blurb: 'Installing on Jira Cloud, and uninstalling.' },
-            { path: 'where-to-open', title: 'Where to open it', blurb: 'The four ways into the app, and what each one does differently.' }
+          path: 'before-you-start', title: 'Before you start',
+          blurb: 'Installing it, where to open it, and what the app does.',
+          sections: [
+            { hash: 'installation', title: 'Installation', blurb: 'Installing on Jira Cloud, and uninstalling.' },
+            { hash: 'where-to-open', title: 'Where to open it', blurb: 'The four ways into the app, and what each one does differently.' },
+            { hash: 'about-the-app', title: 'About the app', blurb: 'What it does, the words it uses, keyboard and screen readers, and what is remembered.' }
           ]
         },
         {
-          path: 'guide', title: 'User guide',
+          path: 'guide', title: 'Get started',
           blurb: 'Open the app, pick issues, write a comment on each, send the batch.',
           children: [
-            { path: 'guide/about-the-app', title: 'About the app', blurb: 'Terms, keyboard and screen readers, light and dark, what is remembered.' },
             { path: 'guide/step-1-select-issues', title: 'Step 1 \u2014 Select', blurb: 'Search, filter and sort the list, then pick up to 25 issues.' },
             { path: 'guide/step-2-write-comments', title: 'Step 2 \u2014 Comment', blurb: 'The cards, the details panel, and the controls that act on the whole batch.' },
             { path: 'guide/comment-editor', title: 'The comment editor', blurb: 'Every format and shortcut, tables, code, mentions and attachments.' },
@@ -42,9 +50,10 @@
         {
           path: 'technical', title: 'App technical information',
           blurb: 'Scopes, data handling, where it runs, and every ceiling it enforces.',
-          children: [
-            { path: 'limits', title: 'Limits', blurb: 'Every ceiling in one place, and what happens at each.' },
-            { path: 'specs', title: 'Specs & security', blurb: 'Scopes, data handling, and where everything runs.' }
+          sections: [
+            { hash: 'how-it-works', title: 'How it works', blurb: 'Where it runs, and where unsent drafts wait.' },
+            { hash: 'limits', title: 'Limits', blurb: 'Every ceiling in one place, and what happens at each.' },
+            { hash: 'specs', title: 'Specs & security', blurb: 'Scopes, data handling, and where everything runs.' }
           ]
         },
         { path: 'faq', title: 'FAQ', blurb: 'The questions that come up before, during and after a batch.' },
@@ -77,18 +86,20 @@
       product: 'Bulk Page Cloner for Confluence',
       root: DOCS_ROOT + '/bulkpagecloner',
       pages: [
+        { path: '', title: 'Documentation home', hidden: true },
         {
-          path: '', title: 'Get started',
-          children: [
-            { path: 'installation', title: 'Installation', blurb: 'Installing on Confluence Cloud, and uninstalling.' },
-            { path: 'where-to-open', title: 'Where to open it', blurb: 'The three ways into the app, and what each one does.' }
+          path: 'before-you-start', title: 'Before you start',
+          blurb: 'Installing it, where to open it, and what the app does.',
+          sections: [
+            { hash: 'installation', title: 'Installation', blurb: 'Installing on Confluence Cloud, and uninstalling.' },
+            { hash: 'where-to-open', title: 'Where to open it', blurb: 'The three ways into the app, and what each one does.' },
+            { hash: 'about-the-app', title: 'About the app', blurb: 'What it does, what carries over to a copy, and a quick video guide.' }
           ]
         },
         {
-          path: 'guide', title: 'User guide',
+          path: 'guide', title: 'Get started',
           blurb: 'Pick a source page, name the copies, choose where they land.',
           children: [
-            { path: 'guide/about-the-app', title: 'About the app', blurb: 'Light and dark mode, and a quick video guide.' },
             { path: 'guide/step-1-source', title: 'Step 1 \u2014 Source', blurb: 'Pick the one page every copy is made from.' },
             { path: 'guide/step-2-copies', title: 'Step 2 \u2014 Copies', blurb: 'How many copies, and what each one is called.' },
             { path: 'guide/step-3-location', title: 'Step 3 \u2014 Location', blurb: 'Which space they land in, and where they sit in the tree.' },
@@ -99,9 +110,10 @@
         {
           path: 'technical', title: 'App technical information',
           blurb: 'Scopes, data handling, where it runs, and every ceiling it enforces.',
-          children: [
-            { path: 'limits', title: 'Limits', blurb: 'Every ceiling in one place, and what happens at each.' },
-            { path: 'specs', title: 'Specs & security', blurb: 'Scopes, data handling, and where everything runs.' }
+          sections: [
+            { hash: 'how-it-works', title: 'How it works', blurb: 'Where it runs, and what it connects to.' },
+            { hash: 'limits', title: 'Limits', blurb: 'Every ceiling in one place, and what happens at each.' },
+            { hash: 'specs', title: 'Specs & security', blurb: 'Scopes, data handling, and where everything runs.' }
           ]
         },
         { path: 'faq', title: 'FAQ', blurb: 'The questions that come up before, during and after cloning.' },
@@ -126,18 +138,20 @@
       product: 'Page Order for Confluence',
       root: DOCS_ROOT + '/pageorder',
       pages: [
+        { path: '', title: 'Documentation home', hidden: true },
         {
-          path: '', title: 'Get started',
-          children: [
-            { path: "installation", title: "Installation", blurb: "Installing on Confluence Cloud, the free tier, and uninstalling." },
-            { path: "where-to-open", title: "Where to open it", blurb: "The three ways into the app, and where each one starts." }
+          path: 'before-you-start', title: 'Before you start',
+          blurb: 'Installing it, where to open it, and what the app does.',
+          sections: [
+            { hash: 'installation', title: "Installation", blurb: "Installing on Confluence Cloud, the free tier, and uninstalling." },
+            { hash: 'where-to-open', title: "Where to open it", blurb: "The three ways into the app, and where each one starts." },
+            { hash: 'about-the-app', title: "About the app", blurb: "What it does, the layout, the words this guide uses, keyboard support, and what the app stores." }
           ]
         },
         {
-          path: 'guide', title: 'User guide',
+          path: 'guide', title: 'Get started',
           blurb: "How the organizer works: arrange pages, review every change, then save. Or keep a list sorted.",
           children: [
-            { path: "guide/about-the-app", title: "About the app", blurb: "The layout, the words this guide uses, keyboard support, light and dark, and what the app stores." },
             { path: "guide/open-and-navigate", title: "Open a list of pages", blurb: "Choose a space, then open any page or folder to see its child pages." },
             { path: "guide/sort", title: "Sort pages", blurb: "Sort all or a selection: five orders, numbers by value, and every level below." },
             { path: "guide/select-and-drag", title: "Select and drag pages", blurb: "Tick pages by clicking or sweeping across them, then drag them as one: between pages, or into one." },
@@ -150,9 +164,10 @@
         {
           path: 'technical', title: 'App technical information',
           blurb: "Where it runs, who acts, what it stores, how Keep sorted works, and how a save works.",
-          children: [
-            { path: "limits", title: "Limits", blurb: "Every ceiling in one place, and what happens at each." },
-            { path: "specs", title: "Specs & security", blurb: "Scopes, data handling, and where everything runs." }
+          sections: [
+            { hash: 'how-it-works', title: 'How it works', blurb: 'Where it runs, who acts, what it stores, and how a save works.' },
+            { hash: 'limits', title: "Limits", blurb: "Every ceiling in one place, and what happens at each." },
+            { hash: 'specs', title: "Specs & security", blurb: "Scopes, data handling, and where everything runs." }
           ]
         },
         { path: "faq", title: "FAQ", blurb: "The questions that come up before, during and after a save." },
@@ -173,17 +188,19 @@
       product: 'Issue Order for Jira',
       root: DOCS_ROOT + '/issueorder',
       pages: [
+        { path: '', title: 'Documentation home', hidden: true },
         {
-          path: "", title: "Get started",
-          children: [
-            { path: "installation", title: "Installation", blurb: "Installing from the Marketplace, the free tier, and uninstalling." },
-            { path: "where-to-open", title: "Where to open it", blurb: "Reorder child issues on an issue, or the Apps page for a whole space." }
+          path: 'before-you-start', title: 'Before you start',
+          blurb: 'Installing it, where to open it, and what the app does.',
+          sections: [
+            { hash: 'installation', title: "Installation", blurb: "Installing from the Marketplace, the free tier, and uninstalling." },
+            { hash: 'where-to-open', title: "Where to open it", blurb: "Reorder child issues on an issue, or the Apps page for a whole space." },
+            { hash: 'about-the-app', title: "About the app", blurb: "What it does, the layout, numbering, the toolbar, the keyboard, and what stays in your browser." }
           ]
         },
         {
-          path: "guide", title: "User guide", blurb: "Arrange, review and save: drag, Move to, Sort, priority lanes and saving.",
+          path: "guide", title: "Get started", blurb: "Arrange, review and save: drag, Move to, Sort, priority lanes and saving.",
           children: [
-            { path: "guide/about-the-app", title: "About the app", blurb: "The layout, numbering, Show, Hide done, Find and the keyboard, and what the app keeps in your browser." },
             { path: "guide/select-and-drag", title: "Select and drag issues", blurb: "Tick issues, drag them into place or onto another epic, and use the row menu or the keyboard." },
             { path: "guide/move-to", title: "Move to another epic", blurb: "Give ticked issues a new epic, in this space or another, or a new parent for sub-tasks." },
             { path: "guide/sort", title: "Sort issues", blurb: "Sort what\u2019s ticked by up to three levels, with a live preview, kept as a draft until you save." },
@@ -194,9 +211,10 @@
         { path: "admin", title: "Admin guide", blurb: "Permissions, where it appears, space types, the Rank field, licensing and uninstalling." },
         {
           path: "technical", title: "App technical information", blurb: "Where it runs, what it stores, and how loading and saving work.",
-          children: [
-            { path: "limits", title: "Limits", blurb: "Every ceiling in one place, and what happens at each." },
-            { path: "specs", title: "Specs & security", blurb: "Scopes, data handling, hosting and authentication." }
+          sections: [
+            { hash: 'how-it-works', title: 'How it works', blurb: 'Where it runs, what it stores, and how loading and saving work.' },
+            { hash: 'limits', title: "Limits", blurb: "Every ceiling in one place, and what happens at each." },
+            { hash: 'specs', title: "Specs & security", blurb: "Scopes, data handling, hosting and authentication." }
           ]
         },
         { path: "faq", title: "FAQ", blurb: "Boards and backlogs, teammates, sub-tasks, team-managed spaces, permissions and data, in short answers." },
@@ -222,6 +240,10 @@
   const here = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
   const isHere = (p) => href(p).replace(/\/$/, '') === here;
 
+  // A section entry is a jump within its page, not a page of its own.
+  const kidsOf = (p) => p.children || p.sections || [];
+  const kidHref = (p, c) => (c.hash ? href(p) + '#' + c.hash : href(c));
+
   // Flat, depth-first — the reading order, which is what prev/next means.
   const flat = [];
   tree.pages.forEach((p) => {
@@ -246,8 +268,10 @@
   if (nav) {
     nav.textContent = '';
     tree.pages.forEach((p) => {
-      const kids = p.children || [];
-      const onBranch = isHere(p) || p === parent;
+      if (p.hidden) return;                                // the docs home: reached from the breadcrumb
+      const kids = kidsOf(p);
+      const onBranch = isHere(p) || p === parent
+        || (p.path === 'before-you-start' && !!current && current.path === '');
 
       const row = el('div', 'doc-tree-row');
       const a = el('a', null, p.title);
@@ -286,8 +310,9 @@
             ca.prepend(el('span', 'doc-tree-num', step[1]));
           }
           ca.dataset.filter = c.title;
-          ca.href = href(c);
-          if (isHere(c)) { ca.className = 'is-current'; ca.setAttribute('aria-current', 'page'); }
+          ca.href = kidHref(p, c);
+          if (c.hash) { if (isHere(p)) ca.dataset.section = c.title; }
+          else if (isHere(c)) { ca.className = 'is-current'; ca.setAttribute('aria-current', 'page'); }
           sub.appendChild(ca);
         });
         if (isRN) {
@@ -312,6 +337,18 @@
     });
   }
 
+
+  // On a page made of sections, mark the one being read. docs-toc.js watches the
+  // scroll position and announces each section by its heading.
+  if (nav) {
+    document.addEventListener('docs:section', (e) => {
+      nav.querySelectorAll('a[data-section]').forEach((a) => {
+        const on = a.dataset.section === e.detail;
+        a.classList.toggle('is-current', on);
+        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+    });
+  }
 
   // ── 2. Breadcrumbs ────────────────────────────────────────────────────────
   // The header eyebrow used to be the product name in capitals on every page.
@@ -344,29 +381,61 @@
   }
 
   // ── 3. Child cards on a parent page ───────────────────────────────────────
-  const childHost = document.querySelector('[data-doc-children]');
-  // On the space root there are no children to list, so the cards become the
-  // top-level sections — one more hand-maintained copy of the page list gone.
-  // The space root lists its own children first (Installation, which belongs to
-  // Get started) and then every section, so the landing page routes to all of it.
-  const cards = current
-    ? (current.path === ''
-       ? (current.children || []).concat(tree.pages.filter((x) => x.path !== ''))
-       : (current.children || []))
-    : [];
-  if (childHost && cards.length) {
-    const grid = el('div', 'doc-hub');
-    cards.forEach((c) => {
+  // A parent page has one host, [data-doc-children], filled with its children.
+  // An app's docs home has three, one per group, in the same order as the tree:
+  //   "before" the sections of Before you start
+  //   "start"  two ways in: Get started with its pages listed under the card,
+  //            then the Admin guide (Eric, 2026-12-29)
+  //   "more"   every other section
+  // Pages ship the same markup as static HTML (scripts/build-docs-static-nav.mjs)
+  // for crawlers that skip JavaScript; the manifest wins whenever JS runs.
+  const grid = (list, owner) => {
+    const g = el('div', 'doc-hub');
+    list.forEach((c) => {
       const card = el('a', 'doc-hub-card');
-      card.href = href(c);
+      card.href = owner ? kidHref(owner, c) : href(c);
       card.appendChild(el('span', 'doc-hub-card-title', c.title));
       if (c.blurb) card.appendChild(el('span', 'doc-hub-card-sub', c.blurb));
-      grid.appendChild(card);
+      g.appendChild(card);
     });
-    // Pages ship these cards as static HTML too, so crawlers that skip
-    // JavaScript still get the links; the manifest wins whenever JS runs.
-    childHost.replaceChildren(grid);
-  }
+    return g;
+  };
+  const startCards = (p, admin) => {
+    const box = el('div', 'doc-start');
+    const a = el('a', 'doc-start-card');
+    a.href = href(p);
+    a.appendChild(el('span', 'doc-start-text', p.blurb));
+    a.appendChild(el('span', 'doc-start-go', 'Start here \u2192'));
+    box.appendChild(a);
+    const list = el('ul', 'doc-start-links');
+    (p.children || []).forEach((c) => {
+      const step = c.title.match(/^Step (\d+)\s*[\u2014-]\s*(.*)$/);
+      const li = el('li');
+      const l = el('a', null, step ? step[1] + '. ' + step[2] : c.title);
+      l.href = href(c);
+      li.appendChild(l);
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+    const second = el('a', 'doc-start-card doc-start-card--second');
+    second.href = href(admin);
+    const text = el('span', 'doc-start-text', admin.title);
+    text.appendChild(el('span', 'doc-start-sub', admin.blurb));
+    second.appendChild(text);
+    second.appendChild(el('span', 'doc-start-go', '\u2192'));
+    return [box, second];
+  };
+  document.querySelectorAll('[data-doc-children]').forEach((host) => {
+    if (!current) return;
+    const group = host.dataset.docChildren;
+    const guide = tree.pages.find((x) => x.path === 'guide');
+    const admin = tree.pages.find((x) => x.path === 'admin');
+    if (group === 'start') { host.replaceChildren(...startCards(guide, admin)); return; }
+    const before = tree.pages.find((x) => x.path === 'before-you-start');
+    const owner = group === 'more' ? null : group === 'before' ? before : current;
+    const list = owner ? kidsOf(owner) : tree.pages.filter((x) => !x.hidden && ![before, guide, admin].includes(x));
+    if (list.length) host.replaceChildren(grid(list, owner));
+  });
 
   // ── 4. Prev / next ────────────────────────────────────────────────────────
   const pnHost = document.querySelector('[data-doc-prevnext]');

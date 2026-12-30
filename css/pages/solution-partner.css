@@ -204,3 +204,8 @@
 .compare-table thead th.tier-th:hover .th-name,
 .compare-table thead th.col-active .th-name { color: #67E8F9; }
 .compare-table thead th.tier-th:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+
+@media (max-width: 680px) { .step-item { padding: 0 !important; } }
+@media (max-width: 600px) { .partner-cta-box { padding: 40px 20px; } }
+/* The table swipes sideways on phones; the row names stay put */
+@media (max-width: 767px) { .compare-table th:first-child { position: sticky; left: 0; z-index: 1; background: var(--black-3); } .compare-table tbody th { white-space: normal; padding-right: 10px; } }

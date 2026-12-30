@@ -91,6 +91,8 @@
 }
   </script>
   <link rel="stylesheet" href="/css/product-page.min.css">
+  <link rel="stylesheet" href="/css/app-figure.min.css">
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body class="product-page product-page--io">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -262,6 +264,10 @@
         </div>
       </div>
     </div>
+    <a href="#highlights-heading" class="hero-scroll" aria-label="Scroll down">
+      <span>Scroll</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
   </section>
 
   <!-- Collapsed section jump menu. -->
@@ -292,6 +298,16 @@
         <h2 class="section-title" id="highlights-heading">Rank an epic&rsquo;s child issues in one place.</h2>
         <p class="section-desc">Jira lets you drag sub-tasks into order, but not an epic&rsquo;s child issues in company-managed spaces. Issue Order fills that gap.</p>
       </header>
+      <div class="app-fig">
+      <div class="wv-fig" data-fig="order" role="img" aria-label="Six child issues of the epic Checkout redesign, first in the order they were created, then sorted by priority from highest to low.">
+        <canvas aria-hidden="true"></canvas>
+        <div class="wv-cols" aria-hidden="true">
+          <ul class="wv-from"><li data-i="story" data-to="1"><i>SHOP-9</i><span>Write checkout tests</span></li><li data-i="story" data-to="4"><i>SHOP-10</i><span>Ship to beta</span></li><li data-i="story" data-to="5"><i>SHOP-11</i><span>Plan the new checkout</span></li><li data-i="story" data-to="0"><i>SHOP-12</i><span>Build payment form</span></li><li data-i="story" data-to="3"><i>SHOP-13</i><span>Review with support</span></li><li data-i="story" data-to="2"><i>SHOP-14</i><span>Fix rounding bug</span></li></ul>
+          <div class="wv-mid"><span>Save<b> changes</b></span></div>
+          <ul class="wv-to"><li data-i="highest"><i>SHOP-12</i><span>Build payment form</span></li><li data-i="high"><i>SHOP-9</i><span>Write checkout tests</span></li><li data-i="high"><i>SHOP-14</i><span>Fix rounding bug</span></li><li data-i="medium"><i>SHOP-13</i><span>Review with support</span></li><li data-i="medium"><i>SHOP-10</i><span>Ship to beta</span></li><li data-i="low"><i>SHOP-11</i><span>Plan the new checkout</span></li></ul>
+        </div>
+      </div>
+      </div>
 
       <div class="highlight-stack">
         <div class="highlight-card reveal">
@@ -341,7 +357,7 @@
         <div class="pp-spec"><b>No database</b><span>Nothing is kept on a server. Unsaved changes wait in your browser until you save.</span></div>
         <div class="pp-spec"><b>Runs on Atlassian</b><span>Built on Forge &mdash; no external servers, no data leaving Jira.</span></div>
       </div>
-      <a class="pp-specs-link" href="/resources/documentation/issueorder/limits">Every limit, and what happens at each &rarr;</a>
+      <a class="pp-specs-link" href="/resources/documentation/issueorder/technical#limits">Every limit, and what happens at each &rarr;</a>
     </div>
   </section>
 
@@ -493,7 +509,7 @@
             <span class="faq-btn-text">Does it work in team-managed spaces?</span>
             <span class="faq-chevron">&#x25BE;</span>
           </button>
-          <div class="faq-answer">Yes, in company-managed and team-managed software and business spaces. Moving issues to an epic in another space works between company-managed spaces only, as in Jira. <a href="/resources/documentation/issueorder/limits">See every limit</a>.</div>
+          <div class="faq-answer">Yes, in company-managed and team-managed software and business spaces. Moving issues to an epic in another space works between company-managed spaces only, as in Jira. <a href="/resources/documentation/issueorder/technical#limits">See every limit</a>.</div>
         </div>
         <div class="faq-item reveal">
           <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
@@ -611,6 +627,7 @@
 </footer>
 
 <script src="/js/site.min.js"></script>
+<script src="/js/app-figure.min.js"></script>
 <script src="/js/pages/products-issue-order.min.js"></script>
 <script src="/js/pages/products-issue-order-2.min.js"></script>
 <script src="/js/hero-name-fit.min.js"></script>

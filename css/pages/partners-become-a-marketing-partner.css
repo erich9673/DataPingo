@@ -53,3 +53,6 @@
   .mkt-card { transition: none; }
   .mkt-card:hover { transform: none; }
 }
+
+@media (max-width: 680px) { .mkt-step { padding: 0 !important; } }
+@media (max-width: 600px) { .partner-cta-box { padding: 40px 20px; } }

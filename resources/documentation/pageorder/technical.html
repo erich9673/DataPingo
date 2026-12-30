@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Cz4_2mdDjQGA_qZgJaCvtsJ1oFeI4TT8K6Dh0HlA7eg" />
   <title>Page Order for Confluence — App technical information</title>
-  <meta name="description" content="Where Page Order for Confluence runs, whose permissions it uses, what Keep sorted stores in Atlassian&#x27;s own storage (IDs and settings only), and how a save works while your tab stays open.">
+  <meta name="description" content="Page Order for Confluence: how it works, every limit it enforces, the permissions it asks for, and how your data is handled. Runs entirely on Atlassian Forge.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://datapingo.com/resources/documentation/pageorder/technical">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://datapingo.com/resources/documentation/pageorder/technical">
   <meta property="og:title" content="Page Order for Confluence — App technical information">
-  <meta property="og:description" content="Where Page Order for Confluence runs, whose permissions it uses, what Keep sorted stores in Atlassian&#x27;s own storage (IDs and settings only), and how a save works while your tab stays open.">
+  <meta property="og:description" content="Page Order for Confluence: how it works, every limit it enforces, the permissions it asks for, and how your data is handled. Runs entirely on Atlassian Forge.">
   <meta property="og:site_name" content="DataPingo">
   <meta property="og:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Page Order for Confluence — documentation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Page Order for Confluence — App technical information">
-  <meta name="twitter:description" content="Where Page Order for Confluence runs, whose permissions it uses, what Keep sorted stores in Atlassian&#x27;s own storage (IDs and settings only), and how a save works while your tab stays open.">
+  <meta name="twitter:description" content="Page Order for Confluence: how it works, every limit it enforces, the permissions it asks for, and how your data is handled. Runs entirely on Atlassian Forge.">
   <meta name="twitter:image" content="https://datapingo.com/assets/img/og-page-order.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -184,7 +184,7 @@
         <img src="/assets/img/Page Order Assets/Page Order for Confluence (144 x 144 px).png" alt="Page Order for Confluence" style="width:64px;height:64px;border-radius:14px;box-shadow:0 0 32px rgba(59,106,232,0.25);" width="80" height="80">
       </div>
       <h1 style="text-align:center;">App technical information</h1>
-      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">Where it runs, whose permissions it uses, and how a save reaches Confluence.</p>
+      <p class="hero-sub" style="text-align:center;margin-left:auto;margin-right:auto;">How it works, every limit, and the permissions and security details.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
         <span class="doc-hero-badge" style="background:rgba(59,106,232,0.15);border-color:rgba(110,150,250,0.35);color:#93B4FF;">v4.1.0 &mdash; Latest</span>
         <span class="doc-hero-badge doc-hero-badge--roa" title="Verified by Atlassian: runs entirely on Atlassian infrastructure with no external data egress">
@@ -204,13 +204,13 @@
     <aside class="doc-sidebar">
       <p class="doc-toc-heading">Documentation</p>
       <nav class="doc-toc doc-toc--pages">
-        <div class="doc-tree-row"><a href="/resources/documentation/pageorder">Get started</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/installation">Installation</a><a href="/resources/documentation/pageorder/where-to-open">Where to open it</a></div>
-        <div class="doc-tree-row"><a href="/resources/documentation/pageorder/guide">User guide</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/guide/about-the-app">About the app</a><a href="/resources/documentation/pageorder/guide/open-and-navigate">Open a list of pages</a><a href="/resources/documentation/pageorder/guide/sort">Sort pages</a><a href="/resources/documentation/pageorder/guide/select-and-drag">Select and drag pages</a><a href="/resources/documentation/pageorder/guide/move-to">Move to another parent or space</a><a href="/resources/documentation/pageorder/guide/review-and-save">Review and save</a><a href="/resources/documentation/pageorder/guide/keep-sorted">Keep sorted</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/pageorder/before-you-start">Before you start</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/before-you-start#installation">Installation</a><a href="/resources/documentation/pageorder/before-you-start#where-to-open">Where to open it</a><a href="/resources/documentation/pageorder/before-you-start#about-the-app">About the app</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/pageorder/guide">Get started</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/pageorder/guide/open-and-navigate">Open a list of pages</a><a href="/resources/documentation/pageorder/guide/sort">Sort pages</a><a href="/resources/documentation/pageorder/guide/select-and-drag">Select and drag pages</a><a href="/resources/documentation/pageorder/guide/move-to">Move to another parent or space</a><a href="/resources/documentation/pageorder/guide/review-and-save">Review and save</a><a href="/resources/documentation/pageorder/guide/keep-sorted">Keep sorted</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/admin">Admin guide</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/technical" class="is-current" aria-current="page">App technical information</a></div>
-        <div class="doc-tree-children"><a href="/resources/documentation/pageorder/limits">Limits</a><a href="/resources/documentation/pageorder/specs">Specs &amp; security</a></div>
+        <div class="doc-tree-children"><a href="/resources/documentation/pageorder/technical#how-it-works">How it works</a><a href="/resources/documentation/pageorder/technical#limits">Limits</a><a href="/resources/documentation/pageorder/technical#specs">Specs &amp; security</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/pageorder/release-notes">Release notes</a></div>
@@ -221,27 +221,17 @@
     </aside>
 
     <div class="doc-content">
-<section id="technical" style="scroll-margin-top:100px;">
-<h2>App technical information</h2>
+      <section id="how-it-works" style="scroll-margin-top:100px;">
+        <h2>How it works</h2>
 <p>Where the app runs, who is acting when it works, what it keeps, and how a save reaches Confluence. Page Order runs entirely on Atlassian infrastructure &mdash; no external servers, and no data leaves your Confluence site.</p>
-<div data-doc-children>
-<div class="doc-hub">
-<a class="doc-hub-card" href="/resources/documentation/pageorder/limits"><span class="doc-hub-card-title">Limits</span><span class="doc-hub-card-sub">Every ceiling in one place, and what happens at each.</span></a>
-<a class="doc-hub-card" href="/resources/documentation/pageorder/specs"><span class="doc-hub-card-title">Specs &amp; security</span><span class="doc-hub-card-sub">Scopes, data handling, and where everything runs.</span></a>
-</div>
-</div>
-</section>
-<section id="where-it-runs" style="scroll-margin-top:100px;">
-<h2>Where it runs</h2>
+<h3 id="where-it-runs">Where it runs</h3>
 <p>Page Order is an Atlassian Forge app for Confluence Cloud. It has two parts, and both run on Atlassian&rsquo;s own infrastructure:</p>
 <ul>
-<li><strong>The organizer you work in.</strong> This is the screen Confluence shows when you open <span class="ui">Organize Child Pages</span> from a page&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu, <span class="ui">Page Order for Confluence</span> in a space&rsquo;s sidebar, or <span class="ui">Page Order for Confluence</span> under <span class="ui">Apps</span> (see <a href="/resources/documentation/pageorder/where-to-open">Where to open it</a>). It reads the page tree for you to browse and holds your changes in a Save bar under the list until you save.</li>
+<li><strong>The organizer you work in.</strong> This is the screen Confluence shows when you open <span class="ui">Organize Child Pages</span> from a page&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu, <span class="ui">Page Order for Confluence</span> in a space&rsquo;s sidebar, or <span class="ui">Page Order for Confluence</span> under <span class="ui">Apps</span> (see <a href="/resources/documentation/pageorder/before-you-start#where-to-open">Where to open it</a>). It reads the page tree for you to browse and holds your changes in a Save bar under the list until you save.</li>
 <li><strong>Functions on Forge.</strong> One moves the pages when you press <span class="ui">Save</span>. Each move goes from there straight to Confluence, instead of making a round trip through your browser. The others belong to Keep sorted: one hears when pages are created, renamed or moved, one does the sorting from a queue, and two scheduled ones run once an hour and once a day (see <a href="#keep-sorted">How Keep sorted works</a>).</li>
 </ul>
 <p>The app declares no external domains, so it has no way to send anything outside Atlassian: it is a <strong>Runs on Atlassian</strong> app. Even its icon is bundled with the app instead of being fetched from somewhere else. It follows your Confluence theme, light or dark.</p>
-</section>
-<section id="who-acts" style="scroll-margin-top:100px;">
-<h2>Who acts: you, or the app</h2>
+<h3 id="who-acts">Who acts: you, or the app</h3>
 <p>There are two kinds of work, and they run as different identities. There is no impersonation in either.</p>
 <ul>
 <li><strong>Organizer saves run as you.</strong> Sorting, dragging and <span class="ui">Move to&hellip;</span> are made as the person signed in: in the browser through Forge&rsquo;s <code>requestConfluence</code>, and during a save through <code>api.asUser()</code>, only while that person has the app open. Nothing is moved for someone who isn&rsquo;t at the screen.</li>
@@ -254,31 +244,27 @@
 <li><strong>Refusals are per page.</strong> A move Confluence turns down, such as a restricted page or a space where you can&rsquo;t move pages, fails on its own and is named in the result. The rest of the save goes ahead.</li>
 </ul>
 <p>Because Keep sorted runs as the app, page restrictions apply to the app too. A page the app can&rsquo;t move is left where it is, the rest of the list is sorted around it, and the list says so. The <a href="/resources/documentation/pageorder/admin">Admin guide</a> covers these permissions in detail, including who can change Keep sorted.</p>
-</section>
-<section id="what-it-stores" style="scroll-margin-top:100px;">
-<h2>What it stores</h2>
+<h3 id="what-it-stores">What it stores</h3>
 <p>Sorting, dragging and saving in the organizer store nothing. Only Keep sorted stores anything, and only what it needs to keep a list in order: IDs and settings, in Atlassian&rsquo;s own Forge storage, inside Atlassian. Page Order has no database and no server of its own.</p>
-<h3 id="stored-by-keep-sorted" style="scroll-margin-top:100px;">What Keep sorted stores</h3>
+<h4 id="stored-by-keep-sorted" style="scroll-margin-top:100px;">What Keep sorted stores</h4>
 <ul>
 <li><strong>IDs.</strong> The page, folder and space IDs of the lists you keep sorted, and of pages placed by hand.</li>
 <li><strong>Settings.</strong> The order each list is kept in (A to Z, Z to A, newest, oldest or recently updated), whether it covers every level below, whether <span class="ui">Show Kept sorted labels on pages</span> is on for the space, and the notes Keep sorted needs to do its job, such as which pages it couldn&rsquo;t move and a list&rsquo;s order from before Keep sorted first moved anything.</li>
 <li><strong>Timestamps and counts.</strong> When a list was last sorted and how many pages moved, and short-lived markers that stop two sorts of the same list running at once.</li>
 </ul>
 <p>It never stores page titles, names, account IDs, emails or page content. The code that writes to storage checks every value before it is saved and refuses anything that is not an ID, a time, a number or a fixed code, so a title can&rsquo;t slip in. The event Confluence sends when a page changes does include who made the change, and the app doesn&rsquo;t read, store or log that. A page&rsquo;s title is looked at in memory once, to tell a rename from an ordinary edit, and then dropped.</p>
-<h3 id="stored-elsewhere" style="scroll-margin-top:100px;">What lives elsewhere</h3>
+<h4 id="stored-elsewhere" style="scroll-margin-top:100px;">What lives elsewhere</h4>
 <ul>
 <li><strong>Unsaved changes live in the open tab.</strong> Until you press <span class="ui">Save</span> in the Save bar, every sort, drag and move exists only on your screen. <span class="ui">Discard</span>, a reload or closing the tab drops them, and Confluence is untouched.</li>
 <li><strong>The order lives in Confluence.</strong> Saves and Keep sorted both move pages in Confluence&rsquo;s own page tree. The app keeps no copy of the titles or the page tree.</li>
 <li><strong>Labels are page properties.</strong> If you switch on <span class="ui">Show Kept sorted labels on pages</span> for a space (it is off by default), Keep sorted adds a small property to kept pages, which Confluence draws as a &ldquo;Kept sorted&rdquo; note under the title. A page with its own rule gets its own note, such as &ldquo;Child pages kept sorted&rdquo;. The notes name the order, such as &ldquo;A to Z&rdquo;, or say that a page was placed by hand, never a title. It is kept in Confluence, not in the app&rsquo;s storage.</li>
 <li><strong>Nothing in your browser&rsquo;s storage.</strong> The app doesn&rsquo;t use your browser&rsquo;s local storage. Your unsaved changes exist only in the open tab.</li>
 </ul>
-<h3 id="logs-and-counts" style="scroll-margin-top:100px;">Logs and usage counts</h3>
+<h4 id="logs-and-counts" style="scroll-margin-top:100px;">Logs and usage counts</h4>
 <p>Keep sorted writes short log lines made of a code, IDs and counts, never titles, names or Confluence&rsquo;s own error text. It also adds up a few usage counts for DataPingo, which Atlassian&rsquo;s runtime carries: how many sections are kept sorted, how many spaces have one, how many pages are placed by hand, and how often Keep sorted is turned on or off. They are numbers only, with no IDs or titles.</p>
-<h3 id="turning-off-and-uninstalling" style="scroll-margin-top:100px;">Turning off and uninstalling</h3>
-<p>Turning off the last kept list in a space deletes that space&rsquo;s stored record, unless pages placed by hand are still pinned there (unpin them on the <span class="ui">Keep sorted</span> tab), or <span class="ui">Show Kept sorted labels on pages</span> is on, which is kept as a space setting. If you uninstall the app, Atlassian keeps Forge storage for 28 days and then deletes it. Pages stay where Keep sorted last put them, because the order belongs to Confluence. The <a href="/resources/documentation/pageorder/installation#uninstalling">Installation</a> page covers what an uninstall leaves behind.</p>
-</section>
-<section id="keep-sorted" style="scroll-margin-top:100px;">
-<h2>How Keep sorted works</h2>
+<h4 id="turning-off-and-uninstalling" style="scroll-margin-top:100px;">Turning off and uninstalling</h4>
+<p>Turning off the last kept list in a space deletes that space&rsquo;s stored record, unless pages placed by hand are still pinned there (unpin them on the <span class="ui">Keep sorted</span> tab), or <span class="ui">Show Kept sorted labels on pages</span> is on, which is kept as a space setting. If you uninstall the app, Atlassian keeps Forge storage for 28 days and then deletes it. Pages stay where Keep sorted last put them, because the order belongs to Confluence. <a href="/resources/documentation/pageorder/before-you-start#uninstalling">Installation</a> covers what an uninstall leaves behind.</p>
+<h3 id="keep-sorted">How Keep sorted works</h3>
 <p>Keep sorted is the one part of Page Order that runs without anyone at the screen. Four things make it work:</p>
 <ul>
 <li><strong>Events.</strong> Confluence tells the app when a page or folder is created, renamed, moved, copied, restored, trashed or archived, or when its children are reordered. In a space where nothing is kept sorted, that costs one storage read and no call to Confluence.</li>
@@ -287,34 +273,176 @@
 <li><strong>Two scheduled jobs.</strong> Once an hour, lists that hold folders are checked again, because Confluence sends no event when a folder is renamed. Once a day, the usage counts above are updated.</li>
 </ul>
 <p>A sort that finds the list already in order moves nothing. That is how the app&rsquo;s own moves, which come back to it as events, don&rsquo;t start more sorts.</p>
-<p>While someone&rsquo;s organizer save is running in a space, Keep sorted waits in that space so the two don&rsquo;t move pages under the same parent together. When Atlassian&rsquo;s shared request limit is running low, or a site has used its hourly allowance for background work, Keep sorted steps back and catches up later. <a href="/resources/documentation/pageorder/limits#keep-sorted-limits">Limits</a> has the numbers.</p>
+<p>While someone&rsquo;s organizer save is running in a space, Keep sorted waits in that space so the two don&rsquo;t move pages under the same parent together. When Atlassian&rsquo;s shared request limit is running low, or a site has used its hourly allowance for background work, Keep sorted steps back and catches up later. <a href="#keep-sorted-limits">Limits</a> has the numbers.</p>
 <p>If something keeps rearranging a list, by hand or by another app, Keep sorted pauses that list instead of fighting it, and says so in Page Order: <span class="ui">Keep sorted is paused.</span> Turn it back on once the cause is dealt with. If the app loses access to a space, it can&rsquo;t sort anything there until a space admin gives it access again.</p>
 <p>If the site&rsquo;s subscription isn&rsquo;t active, Keep sorted does nothing until it is.</p>
-</section>
-<section id="how-a-save-works" style="scroll-margin-top:100px;">
-<h2>How a save works</h2>
+<h3 id="how-a-save-works">How a save works</h3>
 <p>Confluence moves one page per call and has no batch move, so a save is a sequence of single moves, made in an order that keeps the result exact.</p>
-<h3 id="checked-as-you-work" style="scroll-margin-top:100px;">Checked as you work</h3>
-<p>Before a move to another parent is added to the Save bar, the app checks for what Confluence would refuse: a page with more than 1,000 items beneath it, a title already used in the other space, and a destination inside one of the pages being moved. Pages that can&rsquo;t go are left out (for a title that is already taken, the app first offers to rename the page), and the bar says so under the move (for example &ldquo;1 left out (too big to move)&rdquo;), with <span class="ui">Show</span> naming each page and why, so a refusal doesn&rsquo;t first surface halfway through a save. <a href="/resources/documentation/pageorder/limits">Limits</a> covers each one.</p>
-<h3 id="save-steps" style="scroll-margin-top:100px;">The steps of a save</h3>
+<h4 id="checked-as-you-work" style="scroll-margin-top:100px;">Checked as you work</h4>
+<p>Before a move to another parent is added to the Save bar, the app checks for what Confluence would refuse: a page with more than 1,000 items beneath it, a title already used in the other space, and a destination inside one of the pages being moved. Pages that can&rsquo;t go are left out (for a title that is already taken, the app first offers to rename the page), and the bar says so under the move (for example &ldquo;1 left out (too big to move)&rdquo;), with <span class="ui">Show</span> naming each page and why, so a refusal doesn&rsquo;t first surface halfway through a save. <a href="#limits">Limits</a> covers each one.</p>
+<h4 id="save-steps" style="scroll-margin-top:100px;">The steps of a save</h4>
 <ol>
 <li><strong>Check the order first.</strong> The app reads again every parent you rearranged or moved pages out of, and compares it with what you were shown when you made your changes. If someone has changed the order of those pages since, or a page you are moving out is no longer there, nothing is saved and a banner says &ldquo;Nothing was saved:&rdquo; and names the lists that &ldquo;have changed in Confluence since you opened them&rdquo;. <span class="ui">Load the latest order</span> drops your changes to those lists and starts you again from what Confluence has now; your changes to other lists stay. Lists that are kept sorted are left out of this check, because Keep sorted may have sorted them since.</li>
 <li><strong>Move pages to their new parents.</strong> Pages you chose to rename, because their title is already used in the space they are going to, are renamed first. Then each page moves, lining up after the one before it so the group lands together, at the top or the bottom as you chose. In a kept-sorted list, pages go to their sorted place instead, and in a list you arranged in the same save, to the spots you gave them. Their child pages move with them.</li>
 <li><strong>Apply each parent&rsquo;s new order.</strong> The app keeps the longest run of pages already in the right order relative to each other and moves only the rest, so the count in the Save bar (&ldquo;4 pages change place under Policies&rdquo;) is the number of pages that really move. Within one parent the moves run one after another, because Confluence loses track of sibling positions when several move at once; up to three different parents are worked on at the same time. Afterwards the app reads the order back from Confluence, and if anything landed out of place (a page couldn&rsquo;t move, or someone moved one meanwhile), it plans again from what Confluence actually has and puts it right once.</li>
 <li><strong>Sort every level below.</strong> If you sorted with <span class="ui">Include every level below</span>, each parent beneath the one you sorted is sorted the same way, working down a level at a time, up to three parents at once.</li>
 </ol>
-<h3 id="stretches" style="scroll-margin-top:100px;">In stretches, driven by your tab</h3>
+<h4 id="stretches" style="scroll-margin-top:100px;">In stretches, driven by your tab</h4>
 <p>Forge gives one call of an app&rsquo;s function 25 seconds, and a big save takes far longer. So a save runs in stretches: your tab asks the function to carry on, the function works for about 10 seconds (it starts no new move after that) and replies with how far it got, and your tab asks again, until every step is done. Each stretch acts as you, just like the first.</p>
 <p>While it runs, the Save bar turns to <span class="ui">Saving</span> and shows the step under way (&ldquo;Moving pages&hellip; 40 of 120&rdquo;) with a progress bar, together with: &ldquo;Moving a lot of pages can take a few minutes. Keep this tab open until it&rsquo;s done; closing it stops the save.&rdquo; When it finishes, the bar says how many pages moved: under <span class="ui">Saved</span>, or under <span class="ui">Note</span> when some pages couldn&rsquo;t be moved, which it names along with the reason.</p>
-<h3 id="if-the-tab-closes" style="scroll-margin-top:100px;">If the tab closes</h3>
+<h4 id="if-the-tab-closes" style="scroll-margin-top:100px;">If the tab closes</h4>
 <p>A save made in the organizer has nothing to carry it on once your tab is gone, because it runs as you and only while you have the app open. Closing or reloading the tab stops it: no new stretch starts, and pages already moved stay moved. Open the parent again and the list shows the order as it is now; sorting or dragging again plans only what is still out of place.</p>
 <p>While there are unsaved changes or a save is running, the app asks your browser to warn you before the tab reloads or closes. Some browsers skip that warning inside an app&rsquo;s frame, so don&rsquo;t rely on it. The app&rsquo;s own ways out, <span class="ui">Close</span> and the <span class="ui">Space</span> box in the header, ask before dropping unsaved changes, and <span class="ui">Close</span> is unavailable while a save runs.</p>
-<p>If Confluence is busy, the app waits and tries again instead of failing; <a href="/resources/documentation/pageorder/limits#rate-limits">Limits</a> has the details.</p>
+<p>If Confluence is busy, the app waits and tries again instead of failing; <a href="#rate-limits">Limits</a> has the details.</p>
 <div class="doc-warning">
 <p><strong>There is no undo for a save</strong>, as in Confluence itself. The Save bar lists every change before you save, and says <span class="ui">Can&rsquo;t be undone</span> beside <span class="ui">Discard</span> and <span class="ui">Save</span> whenever the save moves pages. To reverse a save, sort or move the pages back.</p>
 </div>
-</section>
-      <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/pageorder/admin"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Admin guide</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/pageorder/limits"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Limits</span></a></nav>
+      </section>
+      <section id="limits" style="scroll-margin-top:100px;">
+        <h2>Limits</h2>
+<p>A few numbers are the app&rsquo;s own, chosen so a save stays short enough to sit through with the tab open, and so Keep sorted stays small and calm. The rest belong to Confluence: the app works within them and, where it can, tells you before you save that a change would run into one.</p>
+<table class="spec-table" style="margin-top:20px;">
+<thead>
+<tr><th>Limit</th><th>Value</th><th>Counted how</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Page moves per save</strong></td><td>500</td><td>One per page that changes place. A page moving to a new parent counts once, because its child pages go with it. A sort or drag counts only the pages that actually have to move.</td></tr>
+<tr><td><strong>Parents changed per save</strong></td><td>100</td><td>One per parent you rearranged, one per destination (pages put <span class="ui">First</span> and pages put <span class="ui">Last</span> count separately), and one per <span class="ui">Include every level below</span> sort.</td></tr>
+<tr><td><strong>Every level below</strong></td><td>500 parents per sort</td><td>Pages and folders that have child pages. Not counted against the 500 moves.</td></tr>
+<tr><td><strong>Items beneath a page you move</strong></td><td>1,000</td><td>Confluence&rsquo;s limit, not the app&rsquo;s. Every level counts, and so do whiteboards, databases and other content.</td></tr>
+<tr><td><strong>Page titles</strong></td><td>Unique in each space; up to 255 characters</td><td>Confluence&rsquo;s rules. Capitals don&rsquo;t make two titles different.</td></tr>
+<tr><td><strong>Pages placed by hand</strong></td><td>20 per list</td><td>Pages you drag between two others in a kept list stay in that spot. A list can hold up to 20 of them.</td></tr>
+<tr><td><strong>Kept lists per space</strong></td><td>100</td><td>Counts kept sections and sections with pages placed by hand, together. Turn some off, or unpin pages, to make room.</td></tr>
+<tr><td><strong>Keep sorted waits before sorting</strong></td><td>About 15 seconds</td><td>A burst of edits becomes one sort. A small sort, up to 20 moves, is done at once. It is &ldquo;usually within seconds&rdquo;, not instant.</td></tr>
+<tr><td><strong>Pause when a list is rearranged again and again</strong></td><td>6 re-sorts in an hour</td><td>Only re-sorts caused by pages being reordered count. Past that, Keep sorted pauses the list instead of fighting.</td></tr>
+<tr><td><strong>Permission to move pages</strong></td><td>Space admin, or Manage all content</td><td>Confluence&rsquo;s rule for its own Move, applied to you. Without it, the list is read-only.</td></tr>
+<tr><td><strong>Pages and spaces listed</strong></td><td>No cap</td><td>Every list is read to the end, 250 at a time: a parent&rsquo;s child pages, the page tree, the spaces.</td></tr>
+<tr><td><strong>Move to&hellip; search results</strong></td><td>50 at a time</td><td><span class="ui">Show more</span> adds the next 50.</td></tr>
+<tr><td><strong>Pages under one parent, for a new order</strong></td><td>50,000</td><td>A safety stop far above any real parent. A new order for a parent with more child pages than that isn&rsquo;t applied, and the save stops: &ldquo;That parent has too many pages to sort at once.&rdquo;</td></tr>
+<tr><td><strong>Undo</strong></td><td>None</td><td>As in Confluence. Every change is listed in the Save bar before you save.</td></tr>
+</tbody>
+</table>
+<h3 id="moves-per-save" style="scroll-margin-top:100px;">500 page moves per save</h3>
+<p>The limit treats the two kinds of change differently:</p>
+<ul>
+<li><strong>Rearranging past 500 doesn&rsquo;t block the save.</strong> The Save bar says so before you press <span class="ui">Save</span>: &ldquo;This save makes the first 500 of <em>n</em> page moves. Sort again afterwards to finish.&rdquo; Pages moving to a new parent are always saved in full; the parents you rearranged share what is left, and the one that crosses the line gets part of its new order. Afterwards the bar reads &ldquo;That was the first 500 moves: about <em>n</em> more are still to do. Sort again and save to finish.&rdquo; Sorting again plans only what is still out of place.</li>
+<li><strong>Moving more than 500 pages to new parents does block it.</strong> The Save bar says &ldquo;That&rsquo;s <em>n</em> pages moving to new parents. One save can move up to 500: choose Show, cancel some with &times; and move them in a second save.&rdquo; With only one change in the bar it says &ldquo;choose Discard, then move them in two saves&rdquo; instead. <span class="ui">Save</span> stays unavailable until you do.</li>
+</ul>
+<p>Why 500: a save runs only while your tab is open, and in our testing 500 moves took about 3&frac12; minutes. With no undo, the same number bounds what a mistaken save can change. And every site using the app shares one hourly request budget from Atlassian, which Keep sorted also draws on; a 500-move save uses about 3% of it.</p>
+<h3 id="parents-per-save" style="scroll-margin-top:100px;">100 parents per save</h3>
+<p>A save is planned as steps: one per destination, one per rearranged parent, one per kept list that pages land in or that holds pages you placed, and one per every-level-below sort. With more than 100, nothing starts, and the bar says &ldquo;This save changes <em>n</em> parents; one save can change up to 100. Save some of the changes first, then the rest.&rdquo; Choose <span class="ui">Show</span> in the Save bar and cancel some changes with &times;, or <span class="ui">Discard</span> and work through the parents over two saves.</p>
+<h3 id="every-level-below" style="scroll-margin-top:100px;">Every level below: 500 parents per sort</h3>
+<p><span class="ui">Include every level below</span> sorts each parent beneath the one you sorted the same way, working down a level at a time. How many pages that moves is only known while it runs, so it isn&rsquo;t counted against the 500. Each such sort stops after 500 parents instead, and says where to pick up: &ldquo;Stopped after 500 parents; open a page further down and sort from there for the rest.&rdquo;</p>
+<h3 id="keep-sorted-limits">Keep sorted limits</h3>
+<p>Keep sorted works in the background, so its limits are about how much it takes on and when it steps back. Confluence&rsquo;s 1,000-items-beneath rule, below, applies to it as well.</p>
+<h4 id="keep-sorted-timing" style="scroll-margin-top:100px;">How fast it is</h4>
+<p>Keep sorted waits about 15 seconds after a change so that a burst of edits, or the echoes of its own moves, becomes one sort. When the sort is small, up to 20 moves, it is done straight away instead. Larger sorts go to a queue. A page usually lands in place within seconds, and it can take longer on a busy site. Nothing about it is instant.</p>
+<h4 id="keep-sorted-room" style="scroll-margin-top:100px;">How much it can hold</h4>
+<ul>
+<li><strong>Up to 20 pages placed by hand in one list.</strong> Past that, Page Order says &ldquo;A section can have at most 20 pages placed by hand. Unpin some first.&rdquo;</li>
+<li><strong>Up to 100 kept lists in a space</strong>, counting sections with pages placed by hand. Past that, it says &ldquo;A space can have at most 100 kept sections and sections with pages placed by hand, in all. Turn some off or unpin pages first.&rdquo;</li>
+<li><strong>Pages it can&rsquo;t move don&rsquo;t block the list.</strong> A restricted page, or a page with more than 1,000 items beneath it, stays where it is and the other pages are sorted around it.</li>
+</ul>
+<h4 id="keep-sorted-fight" style="scroll-margin-top:100px;">When it pauses</h4>
+<p>If a list has been sorted six times in an hour, and each time only because pages were reordered, Keep sorted stops instead of fighting whatever keeps rearranging it, whether that is people or another app. The list shows <span class="ui">Keep sorted is paused.</span> and a <span class="ui">Turn back on</span> button.</p>
+<h4 id="keep-sorted-pacing" style="scroll-margin-top:100px;">Sharing Atlassian&rsquo;s request budget</h4>
+<p>Every site using Page Order shares one request budget from Atlassian, and a person&rsquo;s save uses it too. So Keep sorted steps back early. Catch-ups of whole lists wait once half the budget is gone, and sorts started by page changes wait once three quarters is gone. Each has an hourly allowance per site as well. What it can&rsquo;t do now is picked up later rather than dropped. If Atlassian refuses a request and keeps refusing, Keep sorted rests until the limit lifts, for up to an hour. A refused call to Forge storage is retried twice before it counts as a failure.</p>
+<p>While someone&rsquo;s save is running in a space, Keep sorted waits in that space, so the two don&rsquo;t move pages under the same parent together. At most three parents are moved at once in a space, and one sort at a time under each parent.</p>
+<h3 id="confluence-limits">Confluence&rsquo;s own limits</h3>
+<p>These come from Confluence and apply to its own <span class="ui">Move</span> just the same. The app can&rsquo;t lift them. It checks for the 1,000-item rule and for title clashes as you work, so those refusals don&rsquo;t first surface halfway through a save.</p>
+<h4 id="items-beneath" style="scroll-margin-top:100px;">More than 1,000 items beneath a page</h4>
+<p>Confluence won&rsquo;t move a page that has more than 1,000 items beneath it, through its API or with its own Move. Every level counts, and so do whiteboards, databases and other content, not just pages. A page with exactly 1,000 beneath it still moves.</p>
+<p>When you open a parent, the app counts what is beneath each of its child pages in the background, and marks any page over the limit <span class="ui">Too big to move out</span>. Such a page:</p>
+<ul>
+<li><strong>Can&rsquo;t go into another page or space.</strong> It can&rsquo;t be dropped into a page on its own, and with only such pages selected <span class="ui">Move to&hellip;</span> is unavailable. In a group dropped into a page, onto the page tree or sent with <span class="ui">Move to&hellip;</span>, it is left out and the move says why: &ldquo;it has <em>n</em> pages beneath it. Confluence can&rsquo;t move a page with more than 1,000 pages beneath it, not even with its own Move. Move some of its child pages out first.&rdquo;</li>
+<li><strong>Can still be dragged up or down in its parent.</strong> The app reaches the order you want by moving the pages around it instead. While you drag it, the card reads &ldquo;Too big to move inside a page: reorder only&rdquo;.</li>
+<li><strong>Can&rsquo;t swap places with another like it.</strong> Two such pages keep their current order, and everything else is arranged around them: &ldquo;&hellip; can&rsquo;t swap places: each has more than 1,000 pages beneath it, and Confluence can&rsquo;t move a page like that, not even with its own Move. They keep their current order and everything else is arranged around them.&rdquo;</li>
+</ul>
+<p>The count comes from Confluence search, which can trail very recent changes by a few seconds, so a page that crossed the line moments ago may not be marked yet. Confluence then refuses it at save, and the result names it.</p>
+<h4 id="titles" style="scroll-margin-top:100px;">Titles are unique in each space</h4>
+<p>No two pages in a space can share a title, and capitals make no difference: &ldquo;EXPENSES&rdquo; clashes with &ldquo;Expenses&rdquo;. Moving within a space never clashes. Moving to another space can, so before the move is added to the Save bar the app looks up each page&rsquo;s title there, and if any is taken, asks whether to rename or leave out:</p>
+<ul>
+<li><span class="ui">Rename and move</span> gives each clashing page the first free title of &ldquo;Expenses (1)&rdquo;, &ldquo;Expenses (2)&rdquo; and so on, free in both spaces, as Confluence&rsquo;s own Move suggests. The app tries up to &ldquo;(100)&rdquo;; a page with no free title among those is left out.</li>
+<li><span class="ui">Leave it out</span> (or <span class="ui">Leave them out</span>) keeps the clashing pages where they are, and the rest move.</li>
+</ul>
+<p>A title can be at most 255 characters, so a long one is shortened to make room for the number. The rename happens during the save, before the pages move, and adds a new version to the page like any rename in Confluence. If the move itself then fails, the page keeps its new title where it was.</p>
+<h4 id="who-can-move" style="scroll-margin-top:100px;">Who can move pages</h4>
+<p>Confluence lets a person move pages in a space if they are a space admin there, or have <span class="ui">Manage all content</span> where space roles are on. The app checks this for the space you have open; without it, you can browse but not change anything, and a banner says so. The same check decides who can change Keep sorted. Restricted pages, and moves into a space where you lack the permission, are refused by Confluence at save. Each one is named in the result, and the rest still save.</p>
+<h4 id="rate-limits" style="scroll-margin-top:100px;">Rate limits and a busy Confluence</h4>
+<p>Confluence answers with a rate-limit error (HTTP 429) when the app is over Atlassian&rsquo;s rate limit, which is one budget shared by every site using the app, and now and then with a server error. Instead of failing on one busy moment, the app waits as long as Confluence asks, or backs off, and tries again:</p>
+<ul>
+<li><strong>Reads</strong> are retried up to five times on a rate limit, and twice on a server error.</li>
+<li><strong>Moves</strong> are retried up to five times on a rate limit, and once on a server error.</li>
+<li><strong>During a save</strong>, each wait is kept to 3 seconds so a stretch stays inside Forge&rsquo;s time limit. If Confluence still answers with a rate limit after those tries, the save waits 5 to 60 seconds and carries on where it was. After about five minutes of waiting it stops: &ldquo;Confluence is too busy right now, so the save stopped. Save again in a few minutes to finish.&rdquo; In an Include every level below sort, a page still rate-limited after its tries is reported as not moved instead, and the sort carries on.</li>
+<li><strong>A stretch that fails outright</strong> is tried twice more, 2 and then 4 seconds later; if it still fails, the save stops and shows the error. <strong>Three stretches in a row that make no progress</strong> stop it too: &ldquo;Confluence is responding too slowly, so the save stopped.&rdquo; Either way, pages already moved stay moved.</li>
+</ul>
+<p>A read that is still rate-limited after its retries says &ldquo;Confluence is busy. Wait a minute and try again.&rdquo;</p>
+      </section>
+      <section id="specs" style="scroll-margin-top:100px;">
+        <h2>Specs &amp; security</h2>
+<table class="spec-table">
+<thead>
+<tr><th>Detail</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Platform</strong></td><td>Atlassian Forge (Cloud only)</td></tr>
+<tr><td><strong>Product</strong></td><td>Confluence Cloud</td></tr>
+<tr><td><strong>Installation</strong></td><td>Atlassian Marketplace</td></tr>
+<tr><td><strong>Where it opens</strong></td><td><span class="ui">Organize Child Pages</span> in any page&rsquo;s <span class="ui">&bull;&bull;&bull;</span> menu, <span class="ui">Page Order for Confluence</span> in each space&rsquo;s sidebar, and <span class="ui">Page Order for Confluence</span> under <span class="ui">Apps</span>. See <a href="/resources/documentation/pageorder/before-you-start#where-to-open">Where to open it</a>.</td></tr>
+<tr><td><strong>Licensing</strong></td><td>Free for teams of 10 or fewer users; paid tiers above, billed through the Atlassian Marketplace. See the <a href="/products/page-order#pricing-heading">pricing calculator</a> for current rates.</td></tr>
+<tr><td><strong>Page moves per save</strong></td><td>Up to 500. See <a href="#limits">Limits</a>.</td></tr>
+<tr><td><strong>Runs on Atlassian</strong></td><td>Yes. The app runs entirely on Atlassian infrastructure and declares no external domains, so no data leaves your Confluence site.</td></tr>
+<tr><td><strong>Data storage</strong></td><td>Only Keep sorted stores anything: IDs, sort settings, pins, timestamps and counts, in Atlassian&rsquo;s own Forge storage. No database, no external server. Nothing is kept in your browser.</td></tr>
+<tr><td><strong>Authentication</strong></td><td>Organizer saves run as the signed-in person, through Forge. Keep sorted runs as the app, after checking your permission when you set it up. No impersonation. No API keys, tokens or other secrets.</td></tr>
+<tr><td><strong>Themes</strong></td><td>Light &amp; dark, matched to your Confluence theme</td></tr>
+<tr><td><strong>Personal data</strong></td><td>None stored. Keep sorted never stores page titles, names, account IDs, emails or page content. While you use the organizer, the app reads page titles, parents, positions and dates, and the spaces you can see, as you. It doesn&rsquo;t read what is written on a page. No external egress is declared, so nothing reaches a DataPingo server.</td></tr>
+<tr><td><strong>Current Version</strong></td><td>4.1.0</td></tr>
+<tr><td><strong>Last Updated</strong></td><td>December 2026</td></tr>
+</tbody>
+</table>
+<h3 id="system-requirements" style="scroll-margin-top:100px;">System requirements</h3>
+<ul>
+<li>Active Confluence Cloud site</li>
+<li>Modern web browser</li>
+<li>Active internet connection</li>
+<li>To change an order: Space admin, or <span class="ui">Manage all content</span>, in that space &mdash; the same permission Confluence&rsquo;s own Move needs</li>
+</ul>
+<h3 id="permissions" style="scroll-margin-top:100px;">Permissions required</h3>
+<p>Nine scopes, and no others:</p>
+<ul>
+<li><code>write:confluence-content</code> &mdash; move pages. The app uses Confluence&rsquo;s v1 move call, which needs this scope; the granular <code>write:page:confluence</code> is still in beta for that call.</li>
+<li><code>write:page:confluence</code> &mdash; rename a page whose title is already used in the space it is moving to, when you choose <span class="ui">Rename and move</span>. Also add and remove the Kept sorted labels, which are page properties, for spaces where <span class="ui">Show Kept sorted labels on pages</span> is used.</li>
+<li><code>read:hierarchical-content:confluence</code> &mdash; read the child pages of a page or folder in page tree order, which is the order the list shows and the order a save changes.</li>
+<li><code>read:page:confluence</code> &mdash; read a page&rsquo;s title, parent and dates (created and last updated, for the date sorts).</li>
+<li><code>read:folder:confluence</code> &mdash; the same for folders, which sit in the page tree alongside pages.</li>
+<li><code>read:space:confluence</code> &mdash; list the spaces you can see, find each space&rsquo;s home page (its top level), and check whether you can move pages in a space (Space admin or <span class="ui">Manage all content</span>).</li>
+<li><code>search:confluence</code> &mdash; find a page by title in <span class="ui">Move to&hellip;</span>, count what is beneath a page (Confluence won&rsquo;t move one with more than 1,000 items beneath it), and fill in <span class="ui">Last updated</span> in the space list.</li>
+<li><code>storage:app</code> &mdash; Keep sorted&rsquo;s settings, in Atlassian&rsquo;s own Forge storage: IDs, sort settings, pins, timestamps and counts, never titles or names. New in 4.0.0.</li>
+<li><code>read:confluence-content.summary</code> &mdash; hear when a page or folder is created, renamed, moved or otherwise changed, so Keep sorted knows when a kept list needs sorting. New in 4.0.0.</li>
+</ul>
+<p>An existing install has to accept these two when it updates to 4.0.0 or later. A site administrator does that from <strong>Apps &rarr; Manage apps</strong>; the <a href="/resources/documentation/pageorder/admin#accept-update">Admin guide</a> has the steps.</p>
+<div class="doc-tip">
+<p><strong>No admin rights, no impersonation, no external storage.</strong> Organizer saves run as you and can only see and move what you could by hand. Keep sorted runs as the app, and only for lists someone with permission to move pages there has turned on. The app requests no space or site administration permissions, and no way to act as a named person. Its one storage scope is Atlassian&rsquo;s own Forge storage.</p>
+</div>
+<div class="doc-warning">
+<p><strong>Cloud only:</strong> Page Order is built on Atlassian Forge and runs exclusively on Confluence Cloud. Confluence Server and Data Center are not supported.</p>
+</div>
+<h3 id="privacy-security">Privacy &amp; security</h3>
+<ul>
+<li><strong>Data Privacy:</strong> <a href="/privacy">DataPingo Privacy Policy</a></li>
+<li><strong>Security:</strong> <a href="/security">DataPingo Security Policy</a></li>
+<li><strong>Data Storage:</strong> Keep sorted stores IDs and settings in Atlassian&rsquo;s own Forge storage: page, folder and space IDs, sort settings, pins, timestamps and counts. It never stores page titles, names, account IDs, emails or page content, and the code refuses to write anything that isn&rsquo;t an ID, a time, a number or a fixed code. Unsaved changes in the organizer exist only in your open tab, and the order itself lives in Confluence&rsquo;s page tree.</li>
+<li><strong>Browser setting:</strong> None. The organizer does not use your browser&rsquo;s local storage, and your unsaved changes exist only in the open tab.</li>
+<li><strong>Authentication:</strong> Organizer saves are made as you &mdash; through <code>requestConfluence</code> in your browser, and <code>api.asUser()</code> on Forge while a save runs. Keep sorted runs in the background as the app (<code>api.asApp()</code>), and your permission is checked as you when you set it up or change it. There is no impersonation, and the app holds no secrets, API keys or personal access tokens.</li>
+<li><strong>Saving:</strong> An organizer save runs only while your tab is open, in short stretches your tab starts. Keep sorted works in the background without a tab. See <a href="/resources/documentation/pageorder/technical">App technical information</a>.</li>
+<li><strong>Egress:</strong> None. No external domains are declared, nothing is sent outside Atlassian, and the app has no web triggers or API of its own for anything outside Confluence to call. Everything it stores stays in Atlassian&rsquo;s Forge storage.</li>
+<li><strong>Logs and counts:</strong> Keep sorted writes short log lines made of a code, IDs and counts, never titles, names or Confluence&rsquo;s own error text. It also adds up a few usage counts (for example, how many sections are kept sorted), as numbers only. If the organizer&rsquo;s screen ever fails, the error is shown to you and written to your own browser&rsquo;s console.</li>
+<li><strong>Customer information:</strong> We receive customer details only through the Atlassian Marketplace. We do not sell, distribute or share that information.</li>
+<li><strong>Reporting a security issue:</strong> <a href="mailto:security@datapingo.com">security@datapingo.com</a></li>
+<li><strong>Uninstalling:</strong> Pages stay exactly where they are, because the order belongs to Confluence&rsquo;s page tree, not to the app. Atlassian keeps the app&rsquo;s Forge storage for 28 days after an uninstall and then deletes it. If <span class="ui">Show Kept sorted labels on pages</span> was on, the labels are page properties in Confluence, and an uninstall does not remove them.</li>
+</ul>
+      </section>
+    <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/pageorder/admin"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Admin guide</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/pageorder/faq"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">FAQ</span></a></nav>
     </div>
   </div>
   </main>

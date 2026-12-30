@@ -1,5 +1,5 @@
 /* Loaded only by the page that has the tutorial video
-   (bulkpagecloner/guide/about-the-app). */
+   (bulkpagecloner/before-you-start). */
 // Tutorial video: swap the poster for the real embed on click.
 //
 // Building the iframe here rather than leaving it in the HTML keeps YouTube

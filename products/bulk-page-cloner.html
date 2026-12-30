@@ -91,6 +91,8 @@
 }
   </script>
   <link rel="stylesheet" href="/css/product-page.min.css">
+  <link rel="stylesheet" href="/css/app-figure.min.css">
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body class="product-page product-page--bpc">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -308,6 +310,10 @@
         </div>
       </div>
     </div>
+    <a href="#highlights-heading" class="hero-scroll" aria-label="Scroll down">
+      <span>Scroll</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
   </section>
 
   <!-- Collapsed section jump menu. Anchors point at the heading ids the sections
@@ -339,6 +345,16 @@
         <h2 class="section-title" id="highlights-heading">One page in. Twenty-five out.</h2>
         <p class="section-desc">Copying pages one at a time is the part everyone quietly dreads. Do the whole batch in one run.</p>
       </header>
+      <div class="app-fig">
+      <div class="wv-fig" data-fig="fan" role="img" aria-label="One page, Monthly Performance Report - July 2026, becomes eight named copies, from August 2026 to March 2027.">
+        <canvas aria-hidden="true"></canvas>
+        <div class="wv-cols" aria-hidden="true">
+          <ul class="wv-from"><li data-i="page"><span><b>Monthly Performance Report - </b>July 2026</span></li></ul>
+          <div class="wv-mid"><span>Create<b> 8 pages</b></span></div>
+          <ul class="wv-to"><li data-i="page"><span><b>Monthly Performance Report - </b>August 2026</span></li><li data-i="page"><span><b>Monthly Performance Report - </b>September 2026</span></li><li data-i="page"><span><b>Monthly Performance Report - </b>October 2026</span></li><li data-i="page"><span><b>Monthly Performance Report - </b>November 2026</span></li><li data-i="page"><span><b>Monthly Performance Report - </b>December 2026</span></li><li data-i="page"><span><b>Monthly Performance Report - </b>January 2027</span></li><li data-i="page"><span><b>Monthly Performance Report - </b>February 2027</span></li><li data-i="page"><span><b>Monthly Performance Report - </b>March 2027</span></li></ul>
+        </div>
+      </div>
+      </div>
 
       <div class="highlight-stack">
         <div class="highlight-card reveal">
@@ -541,7 +557,7 @@
         <div class="pp-spec"><b>Live summary</b><span>Source, copy count and destination, shown before you create.</span></div>
         <div class="pp-spec"><b>Runs on Atlassian</b><span>Built on Forge &mdash; no external servers, no data leaving Confluence.</span></div>
       </div>
-      <a class="pp-specs-link" href="/resources/documentation/bulkpagecloner/limits">Every limit, and what happens at each &rarr;</a>
+      <a class="pp-specs-link" href="/resources/documentation/bulkpagecloner/technical#limits">Every limit, and what happens at each &rarr;</a>
     </div>
   </section>
 
@@ -682,7 +698,7 @@
             <span class="faq-btn-text">How do I clone a Confluence page multiple times?</span>
             <span class="faq-chevron">&#x25BE;</span>
           </button>
-          <div class="faq-answer">Pick the source page, set how many copies you need (up to <b>25</b> per run), give each one a title, and choose where they land: under a parent you pick, at the space root, or under a new parent. One run clones them all, with content, formatting, macros, labels and attachments carried over. A full 25 can take up to a minute; smaller batches take seconds. <a href="/resources/documentation/bulkpagecloner/guide">See the user guide</a>, or the <a href="/resources/blog/bulk-copy-confluence-pages-guide">step-by-step walkthrough</a>. Cloning the same report every month? See <a href="/resources/use-cases/recurring-confluence-pages">recurring Confluence pages</a>.</div>
+          <div class="faq-answer">Pick the source page, set how many copies you need (up to <b>25</b> per run), give each one a title, and choose where they land: under a parent you pick, at the space root, or under a new parent. One run clones them all, with content, formatting, macros, labels and attachments carried over. A full 25 can take up to a minute; smaller batches take seconds. <a href="/resources/documentation/bulkpagecloner/guide">See how to get started</a>, or the <a href="/resources/blog/bulk-copy-confluence-pages-guide">step-by-step walkthrough</a>. Cloning the same report every month? See <a href="/resources/use-cases/recurring-confluence-pages">recurring Confluence pages</a>.</div>
         </div>
         <div class="faq-item reveal">
           <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
@@ -814,6 +830,7 @@
 </footer>
 
 <script src="/js/site.min.js"></script>
+<script src="/js/app-figure.min.js"></script>
 <script src="/js/pages/products-bulk-page-cloner.min.js"></script>
 <script src="/js/pages/products-bulk-comments-2.min.js"></script>
 <script src="/js/hero-name-fit.min.js"></script>

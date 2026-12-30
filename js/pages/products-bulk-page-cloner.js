@@ -48,10 +48,14 @@
       rows.forEach((r, i) => r.classList.toggle('hid', i >= n));
     }
     const dest = v => $$('.js-dest').forEach(e => { e.textContent = v; });
+    // Large screens enlarge the demo with CSS zoom (product-page.css). Positions are
+    // measured on screen but set inside the demo, so divide by how much it grew.
+    const grew = () => (bd.getBoundingClientRect().width / bd.offsetWidth) || 1;
     function cursorTo(el, fx, dy) {
+      const k = grew();
       const a = bd.getBoundingClientRect(), b = el.getBoundingClientRect();
       cursor.classList.add('on');
-      cursor.style.transform = 'translate(' + (b.left - a.left + b.width * fx) + 'px,' + (b.top - a.top + dy) + 'px)';
+      cursor.style.transform = 'translate(' + ((b.left - a.left + b.width * fx) / k) + 'px,' + ((b.top - a.top) / k + dy) + 'px)';
     }
     function tap() { cursor.classList.add('tap'); setTimeout(() => cursor.classList.remove('tap'), 140); }
     function press(el) { tap(); el.classList.add('pressed'); setTimeout(() => el.classList.remove('pressed'), 150); }
@@ -148,6 +152,7 @@
 
     create.addEventListener('click', play);
     again.addEventListener('click', play);
+    settle();
     if (reduce) play(); else { settle(); play(); }
   })();
 
@@ -382,7 +387,7 @@
       lb.classList.add('open');
       // Only a capture can go to actual size; a drawn figure is vector and has
       // no actual size to go to, so it must not advertise the tap.
-      lb.classList.toggle('can-zoom', !lbImg.hidden);
+      lb.classList.toggle('can-zoom', !lbImg.hidden || matchMedia('(max-width: 700px)').matches);
       lb.classList.remove('zoomed');
       lbFig.scrollLeft = 0;
       window.__scrollLock.on();
@@ -463,6 +468,10 @@
     // on the right — measured as a blank screen on a 375px viewport. These are
     // interfaces, and an interface reads from its top-left corner, so start
     // where the stepper and the first rows are and let the reader pan on.
+    // Phones: the drawings are fitted to the screen, so a second tap enlarges them too.
+    tapOnly(lbFig, () => {
+      if (matchMedia('(max-width: 700px)').matches && lb.classList.toggle('zoomed')) { lb.scrollLeft = 0; lb.scrollTop = 0; }
+    });
     tapOnly(lbImg, () => {
       if (lb.classList.toggle('zoomed')) { lb.scrollLeft = 0; lb.scrollTop = 0; }
     });

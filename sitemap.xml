@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://datapingo.com/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -44,13 +44,13 @@
   </url>
   <url>
     <loc>https://datapingo.com/resources/documentation/bulkcomments</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://datapingo.com/resources/documentation/bulkpagecloner</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -241,20 +241,8 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://datapingo.com/resources/documentation/bulkcomments/specs</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://datapingo.com/resources/documentation/bulkcomments/guide</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/bulkcomments/guide/about-the-app</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -289,14 +277,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://datapingo.com/resources/documentation/bulkcomments/limits</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/bulkcomments/installation</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://datapingo.com/resources/documentation/bulkcomments/before-you-start</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -314,25 +296,13 @@
   </url>
   <url>
     <loc>https://datapingo.com/resources/documentation/bulkcomments/technical</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/bulkcomments/where-to-open</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://datapingo.com/resources/documentation/bulkpagecloner/guide</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/bulkpagecloner/guide/about-the-app</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -361,14 +331,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://datapingo.com/resources/documentation/bulkpagecloner/limits</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/bulkpagecloner/installation</loc>
-    <lastmod>2026-09-29</lastmod>
+    <loc>https://datapingo.com/resources/documentation/bulkpagecloner/before-you-start</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -427,12 +391,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://datapingo.com/resources/documentation/bulkpagecloner/specs</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://datapingo.com/resources/documentation/bulkpagecloner/admin</loc>
     <lastmod>2026-09-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -446,13 +404,7 @@
   </url>
   <url>
     <loc>https://datapingo.com/resources/documentation/bulkpagecloner/technical</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/bulkpagecloner/where-to-open</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -464,19 +416,13 @@
   </url>
   <url>
     <loc>https://datapingo.com/resources/documentation/pageorder</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://datapingo.com/resources/documentation/pageorder/installation</loc>
-    <lastmod>2026-10-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/pageorder/where-to-open</loc>
-    <lastmod>2026-10-20</lastmod>
+    <loc>https://datapingo.com/resources/documentation/pageorder/before-you-start</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -494,13 +440,7 @@
   </url>
   <url>
     <loc>https://datapingo.com/resources/documentation/pageorder/guide</loc>
-    <lastmod>2026-10-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/pageorder/guide/about-the-app</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -542,19 +482,7 @@
   </url>
   <url>
     <loc>https://datapingo.com/resources/documentation/pageorder/technical</loc>
-    <lastmod>2026-10-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/pageorder/limits</loc>
-    <lastmod>2026-10-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/pageorder/specs</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -596,31 +524,19 @@
   </url>
   <url>
     <loc>https://datapingo.com/resources/documentation/issueorder</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://datapingo.com/resources/documentation/issueorder/installation</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/issueorder/where-to-open</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>https://datapingo.com/resources/documentation/issueorder/before-you-start</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://datapingo.com/resources/documentation/issueorder/guide</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/issueorder/guide/about-the-app</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -662,19 +578,7 @@
   </url>
   <url>
     <loc>https://datapingo.com/resources/documentation/issueorder/technical</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/issueorder/limits</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://datapingo.com/resources/documentation/issueorder/specs</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

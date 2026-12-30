@@ -52,7 +52,7 @@ mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeM
 document.addEventListener('keydown', e => { if (e.key==='Escape' && mobileMenu.classList.contains('open')) closeMenu(); });
 mobileMenu.addEventListener('click', e => { if (e.target === mobileMenu) closeMenu(); });
 
-const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: 0.1, rootMargin:'0px 0px -36px 0px' });
+const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: 0, rootMargin:'0px 0px -36px 0px' });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 document.getElementById('footer-email-form').addEventListener('submit', function(e) {
@@ -95,7 +95,7 @@ document.getElementById('footer-email-form').addEventListener('submit', function
   });
   window.dpTurnstileReady = function () {
     slots.forEach(function (s) {
-      s.id = window.turnstile.render(s.el, { sitekey: SITE_KEY, appearance: 'interaction-only' });
+      s.id = window.turnstile.render(s.el, { sitekey: SITE_KEY, appearance: 'interaction-only', size: s.el.clientWidth && s.el.clientWidth < 300 ? 'compact' : 'normal' });
       // Tokens are single-use: fetch a fresh one shortly after each send.
       s.form.addEventListener('submit', function () {
         setTimeout(function () { if (s.id !== null) window.turnstile.reset(s.id); }, 2500);
@@ -196,3 +196,14 @@ document.getElementById('footer-email-form').addEventListener('submit', function
   header.parentNode.insertBefore(wrap, header.nextSibling);
   document.documentElement.classList.add('calc-fold');
 })();
+
+/* Pricing sliders: a finger that lands on the slider while scrolling the page
+   used to change the user count. The browser cancels the touch when it starts
+   scrolling; put the count back when that happens. */
+document.querySelectorAll('.calc-slider').forEach(s => {
+  const id = s.id.replace(/-user-slider$/, ''), field = document.getElementById(id + '-user-count');
+  if (!field) return;
+  let before = null;
+  s.addEventListener('pointerdown', () => { before = field.value; });
+  s.addEventListener('pointercancel', () => { if (before !== null && window.calcOnCount) { field.value = before; window.calcOnCount(id); } before = null; });
+});

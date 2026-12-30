@@ -65,7 +65,7 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "User guide",
+      "name": "Get started",
       "item": "https://datapingo.com/resources/documentation/issueorder/guide"
     },
     {
@@ -209,13 +209,13 @@
     <aside class="doc-sidebar">
       <p class="doc-toc-heading">Documentation</p>
       <nav class="doc-toc doc-toc--pages">
-        <div class="doc-tree-row"><a href="/resources/documentation/issueorder">Get started</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/installation">Installation</a><a href="/resources/documentation/issueorder/where-to-open">Where to open it</a></div>
-        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/guide">User guide</a></div>
-        <div class="doc-tree-children"><a href="/resources/documentation/issueorder/guide/about-the-app">About the app</a><a href="/resources/documentation/issueorder/guide/select-and-drag" class="is-current" aria-current="page">Select and drag issues</a><a href="/resources/documentation/issueorder/guide/move-to">Move to another epic</a><a href="/resources/documentation/issueorder/guide/sort">Sort issues</a><a href="/resources/documentation/issueorder/guide/priority-lanes">Priority lanes</a><a href="/resources/documentation/issueorder/guide/review-and-save">Review and save</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/before-you-start">Before you start</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/before-you-start#installation">Installation</a><a href="/resources/documentation/issueorder/before-you-start#where-to-open">Where to open it</a><a href="/resources/documentation/issueorder/before-you-start#about-the-app">About the app</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/guide">Get started</a></div>
+        <div class="doc-tree-children"><a href="/resources/documentation/issueorder/guide/select-and-drag" class="is-current" aria-current="page">Select and drag issues</a><a href="/resources/documentation/issueorder/guide/move-to">Move to another epic</a><a href="/resources/documentation/issueorder/guide/sort">Sort issues</a><a href="/resources/documentation/issueorder/guide/priority-lanes">Priority lanes</a><a href="/resources/documentation/issueorder/guide/review-and-save">Review and save</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/admin">Admin guide</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/technical">App technical information</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/limits">Limits</a><a href="/resources/documentation/issueorder/specs">Specs &amp; security</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/technical#how-it-works">How it works</a><a href="/resources/documentation/issueorder/technical#limits">Limits</a><a href="/resources/documentation/issueorder/technical#specs">Specs &amp; security</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/release-notes">Release notes</a></div>
@@ -298,7 +298,7 @@
 <tr><td>A new parent needs the Edit issues permission, and placing the issue there needs Schedule issues.</td><td><span class="ui">You can&rsquo;t change <em>key</em>&rsquo;s parent: it needs the Edit issues permission in <em>space</em>.</span> or <span class="ui"><em>key</em> can&rsquo;t be moved: placing it needs the Schedule issues permission in <em>space</em>.</span></td></tr>
 </tbody>
 </table>
-<p>Company-managed spaces share epics, so a child issue may go under an epic in another company-managed space. Such an epic isn&rsquo;t in this space&rsquo;s outline, so use <a href="/resources/documentation/issueorder/guide/move-to#other-spaces">Move to&hellip; with Other spaces</a>. <a href="/resources/documentation/issueorder/limits#parent-rules">Limits</a> lists every rule in one place.</p>
+<p>Company-managed spaces share epics, so a child issue may go under an epic in another company-managed space. Such an epic isn&rsquo;t in this space&rsquo;s outline, so use <a href="/resources/documentation/issueorder/guide/move-to#other-spaces">Move to&hellip; with Other spaces</a>. <a href="/resources/documentation/issueorder/technical#parent-rules">Limits</a> lists every rule in one place.</p>
 </section>
 
 <section id="refusals" style="scroll-margin-top:100px;">
@@ -306,7 +306,7 @@
 <ul>
 <li><strong>You see it before you let go.</strong> The card&rsquo;s title fades, the reason shows on it in red, and no line appears. Let go anyway and the same reason appears in the status line. Nothing changes.</li>
 <li><strong>Some can go, some can&rsquo;t.</strong> The card adds <span class="ui">1 issue can&rsquo;t go there</span>. Let go and the others move, while the status line names the ones that stayed: <span class="ui"><em>key</em> stayed where it was:</span> followed by the reason.</li>
-<li><strong>The end of a very long list.</strong> A list with more than 1,000 issues shows only its first 1,000, so its end isn&rsquo;t on screen, and a drop onto its parent, which would put the issues at the end, is refused: <span class="ui">This list has more than 1,000 issues and only the first 1,000 are shown, so its end isn&rsquo;t here. Drop them next to one you can see instead.</span> See <a href="/resources/documentation/issueorder/limits#issues-per-list">Limits</a>.</li>
+<li><strong>The end of a very long list.</strong> A list with more than 1,000 issues shows only its first 1,000, so its end isn&rsquo;t on screen, and a drop onto its parent, which would put the issues at the end, is refused: <span class="ui">This list has more than 1,000 issues and only the first 1,000 are shown, so its end isn&rsquo;t here. Drop them next to one you can see instead.</span> See <a href="/resources/documentation/issueorder/technical#issues-per-list">Limits</a>.</li>
 <li><strong>Dragging is off for a moment</strong> while Review is showing (<span class="ui">Show everything to drag issues again. In Review you can undo changes or save.</span>), while the Sort bar is open (<span class="ui">Sort or cancel the sort first.</span>), and during a save or a refresh. It&rsquo;s also off while the banner <span class="ui">The order changed in Jira while you were editing&hellip;</span> is showing (press <span class="ui">Refresh</span> first), and on a site where Jira&rsquo;s ranking isn&rsquo;t available to you. In those cases a drag just doesn&rsquo;t start, and the <span class="ui">&bull;&bull;&bull;</span> menu offers only <span class="ui">Open in a new tab</span> and any undo items.</li>
 </ul>
 </section>
@@ -349,7 +349,7 @@
 <li>Press <kbd>Shift</kbd> + <kbd>F10</kbd>, or the menu key, to open the row&rsquo;s menu.</li>
 <li>Choose <span class="ui">Move up</span>, <span class="ui">Move down</span>, <span class="ui">Move to top</span>, <span class="ui">Move to bottom</span> or <span class="ui">Move to&hellip;</span> with the arrow keys, and press <kbd>Enter</kbd>.</li>
 </ol>
-<p>Focus goes back to the outline, and a screen reader hears where the issues went, ending <span class="ui">Not saved yet.</span> The other keys are in <a href="/resources/documentation/issueorder/guide/about-the-app#keyboard">About the app</a>.</p>
+<p>Focus goes back to the outline, and a screen reader hears where the issues went, ending <span class="ui">Not saved yet.</span> The other keys are in <a href="/resources/documentation/issueorder/before-you-start#keyboard">About the app</a>.</p>
 </section>
 
 <section id="change-your-mind" style="scroll-margin-top:100px;">
@@ -361,7 +361,7 @@
 </ul>
 <p><a href="/resources/documentation/issueorder/guide/review-and-save">Review and save</a> covers Review, Discard and what a save writes.</p>
 </section>
-      <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/issueorder/guide/about-the-app"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">About the app</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/issueorder/guide/move-to"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Move to another epic</span></a></nav>
+      <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/issueorder/guide"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Get started</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/issueorder/guide/move-to"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Move to another epic</span></a></nav>
     </div>
   </div>
   </main>

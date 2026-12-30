@@ -204,13 +204,13 @@
     <aside class="doc-sidebar">
       <p class="doc-toc-heading">Documentation</p>
       <nav class="doc-toc doc-toc--pages">
-        <div class="doc-tree-row"><a href="/resources/documentation/bulkpagecloner">Get started</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkpagecloner/installation">Installation</a><a href="/resources/documentation/bulkpagecloner/where-to-open">Where to open it</a></div>
-        <div class="doc-tree-row"><a href="/resources/documentation/bulkpagecloner/guide">User guide</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkpagecloner/guide/about-the-app">About the app</a><a href="/resources/documentation/bulkpagecloner/guide/step-1-source"><span class="doc-tree-num">1</span>Source</a><a href="/resources/documentation/bulkpagecloner/guide/step-2-copies"><span class="doc-tree-num">2</span>Copies</a><a href="/resources/documentation/bulkpagecloner/guide/step-3-location"><span class="doc-tree-num">3</span>Location</a><a href="/resources/documentation/bulkpagecloner/guide/step-4-done"><span class="doc-tree-num">4</span>Done</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/bulkpagecloner/before-you-start">Before you start</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkpagecloner/before-you-start#installation">Installation</a><a href="/resources/documentation/bulkpagecloner/before-you-start#where-to-open">Where to open it</a><a href="/resources/documentation/bulkpagecloner/before-you-start#about-the-app">About the app</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/bulkpagecloner/guide">Get started</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkpagecloner/guide/step-1-source"><span class="doc-tree-num">1</span>Source</a><a href="/resources/documentation/bulkpagecloner/guide/step-2-copies"><span class="doc-tree-num">2</span>Copies</a><a href="/resources/documentation/bulkpagecloner/guide/step-3-location"><span class="doc-tree-num">3</span>Location</a><a href="/resources/documentation/bulkpagecloner/guide/step-4-done"><span class="doc-tree-num">4</span>Done</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkpagecloner/admin">Admin guide</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkpagecloner/technical">App technical information</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkpagecloner/limits">Limits</a><a href="/resources/documentation/bulkpagecloner/specs">Specs &amp; security</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkpagecloner/technical#how-it-works">How it works</a><a href="/resources/documentation/bulkpagecloner/technical#limits">Limits</a><a href="/resources/documentation/bulkpagecloner/technical#specs">Specs &amp; security</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkpagecloner/faq" class="is-current" aria-current="page">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkpagecloner/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkpagecloner/release-notes">Release notes</a></div>
@@ -234,7 +234,7 @@
         <h3 id="server-dc" style="scroll-margin-top:100px;">Does it work on Confluence Server or Data Center?</h3>
         <p>No. It is built on Atlassian Forge, which is Cloud only.</p>
         <h3 id="where-open" style="scroll-margin-top:100px;">Where do I open it from?</h3>
-        <p>Three places: the <strong>Apps</strong> menu in the left sidebar, an existing page&rsquo;s <strong>&bull;&bull;&bull;</strong> menu, or by typing <strong>/bulkpage</strong> in the editor &mdash; see <a href="/resources/documentation/bulkpagecloner/where-to-open">Where to open it</a>.</p>
+        <p>Three places: the <strong>Apps</strong> menu in the left sidebar, an existing page&rsquo;s <strong>&bull;&bull;&bull;</strong> menu, or by typing <strong>/bulkpage</strong> in the editor &mdash; see <a href="/resources/documentation/bulkpagecloner/before-you-start#where-to-open">Where to open it</a>.</p>
       </section>
 
       <section id="cloning" style="scroll-margin-top:100px;">
@@ -247,7 +247,7 @@
         <p>Content, formatting, images, video, macros, labels and attachments. A copy is a real page, not a link to the original, which is why embedded media renders on the copy instead of breaking.</p>
         <p><strong>Not copied:</strong> comments, restrictions, page history and child pages. If the source page was restricted, add the restrictions to each copy yourself.</p>
         <h3 id="storage" style="scroll-margin-top:100px;">Does cloning use storage?</h3>
-        <p>Yes, and more than you might expect &mdash; attachments are written again for every page you create. Clone a page carrying a 50&nbsp;MB video 25 times and Confluence stores roughly <strong>1.25&nbsp;GB</strong>, not 50&nbsp;MB. Confluence enforces its own quota and the app cannot see it &mdash; see <a href="/resources/documentation/bulkpagecloner/limits">Limits</a>.</p>
+        <p>Yes, and more than you might expect &mdash; attachments are written again for every page you create. Clone a page carrying a 50&nbsp;MB video 25 times and Confluence stores roughly <strong>1.25&nbsp;GB</strong>, not 50&nbsp;MB. Confluence enforces its own quota and the app cannot see it &mdash; see <a href="/resources/documentation/bulkpagecloner/technical#limits">Limits</a>.</p>
         <h3 id="duplicate-titles" style="scroll-margin-top:100px;">What if two copies end up with the same title?</h3>
         <p>Confluence requires page titles to be unique within a space. The app warns you before you continue, and <span class="ui">Auto-number</span> is the one-click fix. If you go ahead anyway, the app numbers exact repeats <code>(1)</code>, <code>(2)</code> and so on. A title already used by a page in the destination space isn&rsquo;t renamed, and that copy fails.</p>
       </section>
@@ -280,7 +280,7 @@
         <p>Everything the app stored is deleted. Pages you already created stay in Confluence as ordinary pages &mdash; nothing is removed.</p>
       </section>
 
-    <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkpagecloner/specs"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">Specs &amp; security</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkpagecloner/troubleshooting"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Help and support</span></a></nav>
+    <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--prev" href="/resources/documentation/bulkpagecloner/technical"><span class="doc-prevnext-dir">Previous</span><span class="doc-prevnext-title">App technical information</span></a><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkpagecloner/troubleshooting"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Help and support</span></a></nav>
     </div>
   </div>
   </main>

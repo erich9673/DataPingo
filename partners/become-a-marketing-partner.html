@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/css/aurora.min.css">
   <script type="text/javascript" src="https://embeds.iubenda.com/widgets/2c5853ca-02d6-4d0f-abc9-99800b8bbcb6.js"></script>
   <script src="/js/analytics.min.js"></script>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -275,10 +276,10 @@
         <h2>Let's co-market.</h2>
         <p>Tell us about your audience and what you're working on. We'll find a collaboration that's worth both our while.</p>
         <form id="partner-form" class="dp-partner-form">
-          <div class="dp-field"><label for="pf-name">Full name</label><input id="pf-name" name="name" type="text" required></div>
-          <div class="dp-field"><label for="pf-email">Email address</label><input id="pf-email" name="email" type="email" required placeholder="you@company.com"></div>
-          <div class="dp-field"><label for="pf-company">Company</label><input id="pf-company" name="company" type="text"></div>
-          <div class="dp-field"><label for="pf-phone">Phone number</label><input id="pf-phone" name="phone" type="text"></div>
+          <div class="dp-field"><label for="pf-name">Full name</label><input id="pf-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="dp-field"><label for="pf-email">Email address</label><input id="pf-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
+          <div class="dp-field"><label for="pf-company">Company</label><input id="pf-company" name="company" type="text" autocomplete="organization"></div>
+          <div class="dp-field"><label for="pf-phone">Phone number</label><input id="pf-phone" name="phone" type="tel" autocomplete="tel"></div>
           <div class="dp-field"><label for="pf-info">Products or additional information</label><textarea id="pf-info" name="info" rows="3"></textarea></div>
           <!-- Both partner forms POST to the same DPMT form id, with identical
                field sets, so an arriving application carried nothing saying which

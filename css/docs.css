@@ -33,6 +33,7 @@ body[data-doc-product="issueorder"] { --doc-accent: #C4B5FD; --doc-accent-rgb: 1
 .doc-content > section + section { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--border); }
 .doc-content h3 { color: var(--white); font-size: 1.2rem; font-weight: 700; margin: 44px 0 12px; }
 .doc-content h4 { color: var(--white); font-size: 1.02rem; font-weight: 700; margin: 32px 0 10px; }
+.doc-content h3[id], .doc-content h4[id] { scroll-margin-top: 100px; }
 .doc-content p { color: var(--slate); font-size: 0.93rem; line-height: 1.8; margin: 0 0 20px; max-width: 61ch; }
 .doc-content li { max-width: 59ch; }
 .doc-content ul, .doc-content ol { color: var(--slate); font-size: 0.93rem; line-height: 1.8; padding-left: 22px; margin: 0 0 16px; }
@@ -102,8 +103,8 @@ body[data-doc-product="issueorder"] { --doc-accent: #C4B5FD; --doc-accent-rgb: 1
 .doc-video-label { font-size: 0.92rem; font-weight: 600; }
 .doc-video-sub { font-size: 0.76rem; color: var(--slate); }
 .doc-video-gate { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; background: var(--black-3); }
-.doc-video-gate-title { font-size: 0.92rem; font-weight: 600; color: var(--white); margin: 0; }
-.doc-video-gate-sub { font-size: 0.78rem; color: var(--slate); margin: 0; max-width: 34ch; }
+.doc-content .doc-video-gate-title { font-size: 0.92rem; font-weight: 600; color: var(--white); margin: 0; }
+.doc-content .doc-video-gate-sub { font-size: 0.78rem; color: var(--slate); margin: 0; max-width: 34ch; }
 .doc-video-gate-btn { margin-top: 4px; min-height: 44px; padding: 10px 18px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: var(--black); background: var(--doc-accent); border: 0; border-radius: 9px; cursor: pointer; }
 .doc-video-gate-btn:hover { filter: brightness(1.08); }
 .doc-video-fallback { font-size: 0.86rem; }
@@ -149,6 +150,7 @@ body[data-doc-product="issueorder"] { --doc-accent: #C4B5FD; --doc-accent-rgb: 1
 .doc-hub-card-title { font-size: 0.95rem; font-weight: 700; color: var(--doc-accent); }
 .doc-hub-card-sub { font-size: 0.84rem; color: var(--slate); line-height: 1.55; }
 @media (max-width: 620px) { .doc-hub { grid-template-columns: 1fr; } }
+#user-guide .doc-hub, #full-guide .doc-hub { grid-template-columns: 1fr; gap: 10px; }   /* Get started: the steps read top to bottom, in order */
 
 /* A grid item will not shrink below its content unless told to, which let a
    long heading push the page sideways on a narrow phone. Belongs on the
@@ -201,7 +203,7 @@ body[data-doc-product="issueorder"] { --doc-accent: #C4B5FD; --doc-accent-rgb: 1
 .doc-prevnext-link:hover { background: rgba(var(--doc-fill-rgb),0.12); border-color: var(--doc-accent); text-decoration: none; }
 .doc-prevnext-link--next { text-align: right; }
 .doc-prevnext-link--next:only-child { margin-left: auto; flex: 0 1 50%; }
-.doc-prevnext-dir { font-size: 0.72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--slate); opacity: .8; }
+.doc-prevnext-dir { font-size: 0.72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--slate); }
 .doc-prevnext-title { font-size: 0.9rem; font-weight: 600; color: var(--doc-accent); overflow-wrap: break-word; }
 
 @media (max-width: 820px) {
@@ -266,6 +268,7 @@ body[data-doc-product="issueorder"] { --doc-nav-hover: #DDD6FE; }
 .doc-sidebar .doc-tree-children a { padding-left: 27px; font-size: 0.8rem; opacity: 1; color: var(--doc-nav-kid); font-weight: 500; }
 .doc-sidebar .doc-tree-children a:hover { color: var(--doc-nav-hover); }
 .doc-sidebar .doc-tree-children a.is-current { color: var(--white); }
+.doc-sidebar .doc-tree-children a[data-section].is-current { background: none; }   /* the page's own row already carries the fill */
 
 /* The step number is the marker; the title beside it is the label. */
 .doc-tree-num {
@@ -294,6 +297,10 @@ body[data-doc-product="issueorder"] { --doc-nav-hover: #DDD6FE; }
 .doc-sidebar .doc-tree-row { position: relative; display: block; }
 .doc-sidebar .doc-tree-row > a { padding-right: 26px; }
 .doc-sidebar .doc-tree-toggle { position: absolute; right: 2px; top: 4px; width: 22px; height: 22px; margin: 0; }
+@media (pointer: coarse) {
+  .doc-sidebar .doc-tree-toggle { width: 44px; height: 44px; top: 0; right: 0; }
+  .doc-sidebar .doc-tree-row > a { padding: 12px 48px 12px 12px; }
+}
 
 /* `hidden` is only display:none at specificity (0,1,0), so every explicit
    display rule above outranks it and the filter silently hid nothing.
@@ -321,6 +328,8 @@ body[data-doc-product="issueorder"] { --doc-nav-hover: #DDD6FE; }
    ────────────────────────────────────────────────────────────────────────── */
 :root { --doc-hue: 5,206,240;
         --doc-l: 232px; --doc-r: 208px; --doc-gap: 56px; --doc-pad: 40px; --doc-max: 1320px; }
+/* Large screens: the same width and edges as the menu bar. */
+@media (min-width: 1600px) and (min-height: 850px) { :root { --doc-l: 248px; --doc-r: 224px; --doc-gap: 64px; --doc-pad: 48px; --doc-max: var(--page-max); } }
 body[data-doc-product="bulkcomments"] { --doc-hue: 147,51,234; }
 body[data-doc-product="bulkpagecloner"] { --doc-hue: 14,116,210; }
 body[data-doc-product="pageorder"] { --doc-hue: 59,106,232; }
@@ -423,6 +432,8 @@ body[data-doc-product] .page-hero .doc-hero-badge { margin: 0; font-size: 0.72re
   .doc-onpage > .doc-toc, .doc-onpage > .doc-onpage-top { display: none; }
   .doc-onpage.is-open > .doc-toc { display: block; padding: 0 14px 14px; }
   .doc-onpage .doc-toc a { padding-top: 8px; padding-bottom: 8px; }
+  /* Below the site nav and the sticky "On this page" bar (inline styles say 100px) */
+  .doc-content [id] { scroll-margin-top: 142px !important; }
 }
 
 /* ── Phone: one column; navigation lives in the sticky bar (docs-nav.js) ─── */
@@ -586,28 +597,74 @@ body.doc-root .page-hero .section-wrap > h1 { grid-column: 2; margin-bottom: 12p
   body.doc-root .page-hero .section-wrap { column-gap: 14px; }
 }
 
-/* ── App docs home: one screen (Eric, 2026-10-30) ───────────────────────────
+/* ── App docs home: one screen (Eric, 2026-10-30; grouped 2026-12-29) ───────
    The home of each app's docs is a place to dive in from, not a page to read:
-   a shorter hero, a "Start with the User guide" pointer, and every top-level
-   page as a card, three across. The overview and the first-run walkthrough
-   live at the top of the User guide. */
+   a shorter hero, then three groups in the same order as the tree. "Get
+   started" is one wide card, so the way in is the first thing the eye lands on. */
 body.doc-root .page-hero { padding-bottom: 18px; }
 body.doc-root .page-hero .section-wrap > div:last-child { margin-top: 12px !important; }
 body.doc-root .doc-prevnext { display: none; }
-.doc-root-start { margin: 0 0 6px; font-size: 0.92rem; color: var(--slate); }
-.doc-root-start a { color: var(--doc-accent); font-weight: 600; text-decoration: none; }
-.doc-root-start a:hover { text-decoration: underline; }
-body.doc-root #all-pages h2 { margin-top: 14px; }
-body.doc-root .doc-hub { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+body.doc-root #all-pages h2 { margin: 0; font-size: 1.2rem; }
+body.doc-root #all-pages section + section { margin-top: 22px; }
+/* "Start here" is a bubble of its own; its pages are a plain list under it. */
+.doc-start { margin-top: 10px; }
+.doc-start-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 16px 18px; border-radius: 12px; text-decoration: none;
+  background: rgba(var(--doc-fill-rgb),0.2); border: 1px solid rgba(var(--doc-accent-rgb),0.6);
+  transition: background .15s, border-color .15s;
+}
+.doc-start-card:hover { background: rgba(var(--doc-fill-rgb),0.3); border-color: var(--doc-accent); }
+.doc-start-text { font-size: 0.95rem; font-weight: 600; color: var(--white, #fff); line-height: 1.5; }
+.doc-start-go { flex: none; font-size: 0.92rem; font-weight: 700; color: var(--doc-accent); }
+.doc-content ul.doc-start-links { list-style: none; margin: 10px 0 14px; padding: 0 19px; }
+.doc-content ul.doc-start-links li { margin: 0; padding: 0; }
+.doc-content ul.doc-start-links li::before { content: none; }
+.doc-start-links a { display: block; padding: 4px 0; font-size: 0.88rem; line-height: 1.5; color: #A9BDD3; text-decoration: none; }
+.doc-start-links a:hover { color: var(--doc-accent); text-decoration: underline; }
+/* The second way in: same shape as the first, quieter, like the page cards. */
+.doc-start-card--second { background: rgba(var(--doc-fill-rgb),0.06); border: 1px solid rgba(var(--doc-accent-rgb),0.22); }
+.doc-start-card--second:hover { background: rgba(var(--doc-fill-rgb),0.12); border-color: var(--doc-accent); }
+.doc-start-card--second .doc-start-text { color: var(--doc-accent); font-weight: 700; }
+.doc-start-sub { display: block; font-size: 0.84rem; font-weight: 400; color: var(--slate); line-height: 1.55; }
+body.doc-root .doc-hub { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0 0; }
+body.doc-root [data-doc-children="more"] .doc-hub { grid-template-columns: repeat(2, 1fr); }   /* four cards: two by two */
 body.doc-root .doc-hub-card { padding: 13px 15px; gap: 3px; }
 body.doc-root .doc-hub-card-sub { font-size: 0.8rem; line-height: 1.5; }
 @media (max-width: 1180px) { body.doc-root .doc-hub { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Phones: two columns of titles, so all eight pages show without scrolling. */
+/* Phones: two columns of titles, and the start card stacks. */
 @media (max-width: 620px) {
   body.doc-root .doc-hub { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   body.doc-root .doc-hub-card { padding: 12px 13px; min-height: 56px; justify-content: center; }
   body.doc-root .doc-hub-card-sub { display: none; }
   body.doc-root .doc-hub-card-title { font-size: 0.9rem; line-height: 1.3; }
-  body.doc-root #all-pages h2 { margin: 6px 0 0; font-size: 1.35rem; }
-  .doc-root-start { margin-bottom: 2px; }
+  .doc-start-card:not(.doc-start-card--second) { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .doc-start-links a { padding: 8px 0; }
+}
+
+/* ── Phone audit fixes (Dec 30, 2026) ──────────────────────────────────────── */
+@media (max-width: 480px) {
+  .doc-video-gate { padding: 10px; gap: 8px; }
+  .spec-table { overflow-wrap: break-word; }
+  .spec-table th, .spec-table td { padding: 10px 8px; }
+  .spec-table code { overflow-wrap: anywhere; }
+}
+/* Tables with three or more columns become a list on phones; as columns each one was a thin strip */
+@media (max-width: 620px) {
+  .spec-table td { vertical-align: top; }
+  .spec-table:has(tr > :nth-child(3)) thead { display: none; }
+  .spec-table:has(tr > :nth-child(3)) :is(tbody, tr, td) { display: block; width: auto; }
+  .spec-table:has(tr > :nth-child(3)) tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .spec-table:has(tr > :nth-child(3)) tr:last-child { border-bottom: 0; }
+  .spec-table:has(tr > :nth-child(3)) td { padding: 3px 14px; border: 0; }
+  .spec-table:has(tr > :nth-child(3)) td:first-child { color: var(--white); font-weight: 600; }
+}
+/* Phone on its side: the bars scroll away instead of filling a third of the screen */
+@media (max-height: 480px) and (max-width: 1023px) {
+  .doc-mbar, .doc-onpage { position: static; }
+  .doc-content [id] { scroll-margin-top: 86px !important; }
+}
+/* Taller tap area for the small links, without moving anything */
+@media (pointer: coarse) {
+  .page-hero-eyebrow a, .spec-table td:first-child > a { display: inline-block; padding: 12px 0; margin: -12px 0; }
 }

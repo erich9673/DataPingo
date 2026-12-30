@@ -1,0 +1,63 @@
+/* The before-and-after diagram under the Highlights heading on each product page.
+   Drawn by js/app-figure.js. */
+.app-fig { --ink: #E8F4FF; --soft: #9FB2C9; --dim: #7F94AE; --pitch: 38px; --left: 392px; --right: 400px; color: var(--ink); margin: 0 0 88px; overflow: clip; border-radius: 20px; border: 1px solid var(--edge); background: radial-gradient(60% 110% at 86% 60%, var(--tint), transparent 74%), #07121F; }
+.product-page--bpc .app-fig { --tint: rgba(28,136,221,0.24); --edge: rgba(92,170,240,0.24); }
+.product-page--po .app-fig { --tint: rgba(59,96,232,0.26); --edge: rgba(112,142,245,0.26); }
+.product-page--bcj .app-fig { --tint: rgba(157,51,234,0.22); --edge: rgba(178,112,240,0.26); }
+.product-page--io .app-fig { --tint: rgba(108,72,240,0.24); --edge: rgba(148,122,245,0.26); }
+.app-fig .wv-cols { position: relative; margin: 0 48px; }
+
+/* A figure: names on the left, names on the right, lines drawn between them */
+.wv-fig { position: relative; padding: 32px 0; }
+.wv-fig canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wv-cols { display: grid; grid-template-columns: minmax(max-content, var(--left)) minmax(0, 1fr) var(--right); height: calc(var(--rows, 8) * var(--pitch)); }
+.wv-cols ul { grid-row: 1; list-style: none; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.wv-cols .wv-to { grid-column: 3; }
+.wv-cols li { height: var(--pitch); display: flex; align-items: center; gap: 9px; white-space: nowrap; font-size: 0.875rem; line-height: 1.3; cursor: default; transition: opacity 0.45s ease, height 0.6s var(--ease-expo), color 0.2s ease; }
+.wv-cols li svg { flex: none; width: 15px; height: 15px; }
+.wv-cols b { font-weight: 400; }
+.wv-from li { color: var(--soft); }
+.wv-to li, .wv-from li.hot { color: var(--ink); }
+.wv-cols i { font-style: normal; color: var(--dim); }
+.wv-cols em { font-style: normal; font-size: 0.75rem; color: #7CE3F7; margin-left: 2px; }
+.wv-s { display: none; }
+.wv-mid { grid-row: 1; grid-column: 2; place-self: center; }
+.wv-mid b { font-weight: inherit; }
+.wv-mid span { display: block; background: #579DFF; color: #0B1B33; font-size: 0.875rem; line-height: 1.3; font-weight: 600; padding: 10px 16px; border-radius: 6px; }
+/* While a figure plays, what has not happened yet waits. Without script everything shows. */
+@media screen {
+  .wv-fig.is-set .wv-to li:not(.on), .wv-fig.is-set .wv-late:not(.on) { opacity: 0; }
+  .wv-fig.is-set .wv-to .wv-late:not(.on) { height: 0; }
+}
+
+@media (max-width: 1180px) {
+  .app-fig { --left: 290px; --right: 330px; }
+  .wv-fig[data-fig="pinch"] .wv-from span { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 1040px) {
+  .app-fig { margin-bottom: 56px; }
+  .app-fig .wv-cols { margin: 0 24px; grid-template-columns: max-content minmax(0, 1fr) max-content; }
+  .wv-cols li b, .wv-l, .wv-fig[data-fig="pinch"] .wv-to i { display: none; }
+  .wv-s { display: inline; }
+}
+@media (max-width: 640px) {
+  .app-fig { --pitch: 35px; margin-bottom: 44px; }
+  .app-fig .wv-cols { margin: 0 16px; }
+  .wv-fig { padding: 20px 0; }
+  .wv-cols li { font-size: 0.8125rem; gap: 7px; }
+  .wv-fig[data-fig="pinch"] .wv-from span, .wv-fig[data-fig="order"] .wv-from span, .wv-fig[data-fig="order"] .wv-to i, .wv-mid b { display: none; }
+  .wv-mid span { padding: 9px 13px; font-size: 0.8125rem; }
+}
+/* Small phones: nearly edge to edge and slightly smaller names, so nothing runs into the button */
+@media (max-width: 440px) {
+  .app-fig { margin-left: -12px; margin-right: -12px; }
+  .wv-cols em { display: none; }
+}
+@media (max-width: 380px) {
+  .app-fig .wv-cols { margin: 0 12px; }
+  .wv-cols li { font-size: 0.75rem; gap: 5px; }
+  .wv-cols li svg { width: 13px; height: 13px; }
+  .wv-mid span { padding: 8px 9px; font-size: 0.75rem; }
+}
+
+@media (max-width: 340px) { .wv-mid { justify-self: end; margin-right: 4px; } .wv-mid span { white-space: nowrap; padding: 8px 6px; } }

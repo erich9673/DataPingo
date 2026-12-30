@@ -193,13 +193,13 @@
     <aside class="doc-sidebar">
       <p class="doc-toc-heading">Documentation</p>
       <nav class="doc-toc doc-toc--pages">
-        <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments" class="is-current" aria-current="page">Get started</a></div>
-        <div class="doc-tree-children"><a href="/resources/documentation/bulkcomments/installation">Installation</a><a href="/resources/documentation/bulkcomments/where-to-open">Where to open it</a></div>
-        <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/guide">User guide</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/guide/about-the-app">About the app</a><a href="/resources/documentation/bulkcomments/guide/step-1-select-issues"><span class="doc-tree-num">1</span>Select</a><a href="/resources/documentation/bulkcomments/guide/step-2-write-comments"><span class="doc-tree-num">2</span>Comment</a><a href="/resources/documentation/bulkcomments/guide/comment-editor">The comment editor</a><a href="/resources/documentation/bulkcomments/guide/step-3-send-the-batch"><span class="doc-tree-num">3</span>Send</a><a href="/resources/documentation/bulkcomments/guide/service-management">Jira Service Management and Customer Service Management</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/before-you-start">Before you start</a></div>
+        <div class="doc-tree-children"><a href="/resources/documentation/bulkcomments/before-you-start#installation">Installation</a><a href="/resources/documentation/bulkcomments/before-you-start#where-to-open">Where to open it</a><a href="/resources/documentation/bulkcomments/before-you-start#about-the-app">About the app</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/guide">Get started</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/guide/step-1-select-issues"><span class="doc-tree-num">1</span>Select</a><a href="/resources/documentation/bulkcomments/guide/step-2-write-comments"><span class="doc-tree-num">2</span>Comment</a><a href="/resources/documentation/bulkcomments/guide/comment-editor">The comment editor</a><a href="/resources/documentation/bulkcomments/guide/step-3-send-the-batch"><span class="doc-tree-num">3</span>Send</a><a href="/resources/documentation/bulkcomments/guide/service-management">Jira Service Management and Customer Service Management</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/admin">Admin guide</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/technical">App technical information</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/limits">Limits</a><a href="/resources/documentation/bulkcomments/specs">Specs &amp; security</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/bulkcomments/technical#how-it-works">How it works</a><a href="/resources/documentation/bulkcomments/technical#limits">Limits</a><a href="/resources/documentation/bulkcomments/technical#specs">Specs &amp; security</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/bulkcomments/release-notes">Release notes</a></div>
@@ -210,23 +210,37 @@
     </aside>
 
     <div class="doc-content">
-<section id="all-pages" style="scroll-margin-top:100px;">
-        <p class="doc-root-start">New here? <a href="/resources/documentation/bulkcomments/guide">Start with the User guide &rarr;</a></p>
-        <h2>All documentation</h2>
-        <div data-doc-children>
+<div id="all-pages">
+        <section id="before-you-start" style="scroll-margin-top:100px;">
+        <h2>Before you start</h2>
+        <div data-doc-children="before">
           <div class="doc-hub">
-            <a class="doc-hub-card" href="/resources/documentation/bulkcomments/installation"><span class="doc-hub-card-title">Installation</span><span class="doc-hub-card-sub">Installing on Jira Cloud, and uninstalling.</span></a>
-            <a class="doc-hub-card" href="/resources/documentation/bulkcomments/where-to-open"><span class="doc-hub-card-title">Where to open it</span><span class="doc-hub-card-sub">The four ways into the app, and what each one does differently.</span></a>
-            <a class="doc-hub-card" href="/resources/documentation/bulkcomments/guide"><span class="doc-hub-card-title">User guide</span><span class="doc-hub-card-sub">Open the app, pick issues, write a comment on each, send the batch.</span></a>
-            <a class="doc-hub-card" href="/resources/documentation/bulkcomments/admin"><span class="doc-hub-card-title">Admin guide</span><span class="doc-hub-card-sub">The Jira settings and space permissions that govern what the app can do.</span></a>
+            <a class="doc-hub-card" href="/resources/documentation/bulkcomments/before-you-start#installation"><span class="doc-hub-card-title">Installation</span><span class="doc-hub-card-sub">Installing on Jira Cloud, and uninstalling.</span></a>
+            <a class="doc-hub-card" href="/resources/documentation/bulkcomments/before-you-start#where-to-open"><span class="doc-hub-card-title">Where to open it</span><span class="doc-hub-card-sub">The four ways into the app, and what each one does differently.</span></a>
+            <a class="doc-hub-card" href="/resources/documentation/bulkcomments/before-you-start#about-the-app"><span class="doc-hub-card-title">About the app</span><span class="doc-hub-card-sub">What it does, the words it uses, keyboard and screen readers, and what is remembered.</span></a>
+          </div>
+        </div>
+        </section>
+        <section id="get-started" style="scroll-margin-top:100px;">
+        <h2>Get started</h2>
+        <div data-doc-children="start">
+          <div class="doc-start"><a class="doc-start-card" href="/resources/documentation/bulkcomments/guide"><span class="doc-start-text">Open the app, pick issues, write a comment on each, send the batch.</span><span class="doc-start-go">Start here →</span></a><ul class="doc-start-links"><li><a href="/resources/documentation/bulkcomments/guide/step-1-select-issues">1. Select</a></li><li><a href="/resources/documentation/bulkcomments/guide/step-2-write-comments">2. Comment</a></li><li><a href="/resources/documentation/bulkcomments/guide/comment-editor">The comment editor</a></li><li><a href="/resources/documentation/bulkcomments/guide/step-3-send-the-batch">3. Send</a></li><li><a href="/resources/documentation/bulkcomments/guide/service-management">Jira Service Management and Customer Service Management</a></li></ul></div>
+          <a class="doc-start-card doc-start-card--second" href="/resources/documentation/bulkcomments/admin"><span class="doc-start-text">Admin guide<span class="doc-start-sub">The Jira settings and space permissions that govern what the app can do.</span></span><span class="doc-start-go">→</span></a>
+        </div>
+        </section>
+        <section id="more-help" style="scroll-margin-top:100px;">
+        <h2>Reference and help</h2>
+        <div data-doc-children="more">
+          <div class="doc-hub">
             <a class="doc-hub-card" href="/resources/documentation/bulkcomments/technical"><span class="doc-hub-card-title">App technical information</span><span class="doc-hub-card-sub">Scopes, data handling, where it runs, and every ceiling it enforces.</span></a>
             <a class="doc-hub-card" href="/resources/documentation/bulkcomments/faq"><span class="doc-hub-card-title">FAQ</span><span class="doc-hub-card-sub">The questions that come up before, during and after a batch.</span></a>
             <a class="doc-hub-card" href="/resources/documentation/bulkcomments/troubleshooting"><span class="doc-hub-card-title">Help and support</span><span class="doc-hub-card-sub">Errors the app can show, and what to do about each.</span></a>
             <a class="doc-hub-card" href="/resources/documentation/bulkcomments/release-notes"><span class="doc-hub-card-title">Release notes</span><span class="doc-hub-card-sub">Every version, newest first.</span></a>
           </div>
         </div>
-      </section>
-      <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/installation"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Installation</span></a></nav>
+        </section>
+      </div>
+      <nav class="doc-prevnext" data-doc-prevnext aria-label="Page navigation"><a class="doc-prevnext-link doc-prevnext-link--next" href="/resources/documentation/bulkcomments/before-you-start"><span class="doc-prevnext-dir">Next</span><span class="doc-prevnext-title">Before you start</span></a></nav>
     </div>
   </div>
   </main>

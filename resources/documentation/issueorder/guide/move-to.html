@@ -65,7 +65,7 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "User guide",
+      "name": "Get started",
       "item": "https://datapingo.com/resources/documentation/issueorder/guide"
     },
     {
@@ -209,13 +209,13 @@
     <aside class="doc-sidebar">
       <p class="doc-toc-heading">Documentation</p>
       <nav class="doc-toc doc-toc--pages">
-        <div class="doc-tree-row"><a href="/resources/documentation/issueorder">Get started</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/installation">Installation</a><a href="/resources/documentation/issueorder/where-to-open">Where to open it</a></div>
-        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/guide">User guide</a></div>
-        <div class="doc-tree-children"><a href="/resources/documentation/issueorder/guide/about-the-app">About the app</a><a href="/resources/documentation/issueorder/guide/select-and-drag">Select and drag issues</a><a href="/resources/documentation/issueorder/guide/move-to" class="is-current" aria-current="page">Move to another epic</a><a href="/resources/documentation/issueorder/guide/sort">Sort issues</a><a href="/resources/documentation/issueorder/guide/priority-lanes">Priority lanes</a><a href="/resources/documentation/issueorder/guide/review-and-save">Review and save</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/before-you-start">Before you start</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/before-you-start#installation">Installation</a><a href="/resources/documentation/issueorder/before-you-start#where-to-open">Where to open it</a><a href="/resources/documentation/issueorder/before-you-start#about-the-app">About the app</a></div>
+        <div class="doc-tree-row"><a href="/resources/documentation/issueorder/guide">Get started</a></div>
+        <div class="doc-tree-children"><a href="/resources/documentation/issueorder/guide/select-and-drag">Select and drag issues</a><a href="/resources/documentation/issueorder/guide/move-to" class="is-current" aria-current="page">Move to another epic</a><a href="/resources/documentation/issueorder/guide/sort">Sort issues</a><a href="/resources/documentation/issueorder/guide/priority-lanes">Priority lanes</a><a href="/resources/documentation/issueorder/guide/review-and-save">Review and save</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/admin">Admin guide</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/technical">App technical information</a></div>
-        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/limits">Limits</a><a href="/resources/documentation/issueorder/specs">Specs &amp; security</a></div>
+        <div class="doc-tree-children" hidden><a href="/resources/documentation/issueorder/technical#how-it-works">How it works</a><a href="/resources/documentation/issueorder/technical#limits">Limits</a><a href="/resources/documentation/issueorder/technical#specs">Specs &amp; security</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/faq">FAQ</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/troubleshooting">Help and support</a></div>
         <div class="doc-tree-row"><a href="/resources/documentation/issueorder/release-notes">Release notes</a></div>
@@ -261,7 +261,7 @@
 <ul>
 <li><strong>Child issues, nothing typed:</strong> the space&rsquo;s epics in the order the outline shows them, including any reorder you haven&rsquo;t saved yet. <span class="ui">Without an epic &middot; Shop</span> comes last: choose it to take the issues out of their epic. In the pop-up on an issue, where the space&rsquo;s epics aren&rsquo;t loaded, the epics come from Jira instead, most recently updated first.</li>
 <li><strong>An issue from another space</strong>, listed under one of this space&rsquo;s epics: the picker offers that issue&rsquo;s own space&rsquo;s epics, from Jira, most recently updated first, and <span class="ui">Without an epic</span> there. Tick <span class="ui">Other spaces</span> to choose another of this space&rsquo;s epics.</li>
-<li><strong>Typing asks Jira.</strong> The list reads <span class="ui">Searching&hellip;</span> for a moment. A full key, such as SHOP-4, finds that issue; other words match the start of words in the summary. Up to 50 results show, most recently updated first (see <a href="/resources/documentation/issueorder/limits#move-to-results">Limits</a>). <span class="ui">Without an epic</span> isn&rsquo;t listed while you search.</li>
+<li><strong>Typing asks Jira.</strong> The list reads <span class="ui">Searching&hellip;</span> for a moment. A full key, such as SHOP-4, finds that issue; other words match the start of words in the summary. Up to 50 results show, most recently updated first (see <a href="/resources/documentation/issueorder/technical#move-to-results">Limits</a>). <span class="ui">Without an epic</span> isn&rsquo;t listed while you search.</li>
 <li><strong>Sub-tasks and epics always ask Jira.</strong> With nothing typed, the list shows the 50 most recently updated choices.</li>
 <li><strong>Results from another space</strong> show that space&rsquo;s name at the right.</li>
 </ul>
@@ -272,7 +272,7 @@
 <h2>At the top or At the end</h2>
 <p><span class="ui">At the end</span>, the default, puts the issues after the last issue in the new parent&rsquo;s list; <span class="ui">At the top</span> puts them before the first. Several arrive together, in the order they had in the outline.</p>
 <p>To put them somewhere in between, move them, then drag them into place inside the new parent before you save. For an epic in this space, it opens in the outline to show them (see <a href="/resources/documentation/issueorder/guide/select-and-drag#drag">Drag</a>).</p>
-<p>A list with more than 1,000 issues shows only its first 1,000, so its end isn&rsquo;t on screen and <span class="ui">At the end</span> is refused there with <span class="ui">This list has more than 1,000 issues and only the first 1,000 are shown, so its end isn&rsquo;t here. Drop them next to one you can see instead.</span> Choose <span class="ui">At the top</span> instead, or see <a href="/resources/documentation/issueorder/limits#issues-per-list">Limits</a>.</p>
+<p>A list with more than 1,000 issues shows only its first 1,000, so its end isn&rsquo;t on screen and <span class="ui">At the end</span> is refused there with <span class="ui">This list has more than 1,000 issues and only the first 1,000 are shown, so its end isn&rsquo;t here. Drop them next to one you can see instead.</span> Choose <span class="ui">At the top</span> instead, or see <a href="/resources/documentation/issueorder/technical#issues-per-list">Limits</a>.</p>
 </section>
 
 <section id="greyed" style="scroll-margin-top:100px;">
@@ -296,7 +296,7 @@
 <li><strong>Sub-tasks</strong> never get <span class="ui">Other spaces</span>: Jira keeps them in their own space.</li>
 </ul>
 <p><strong>After the move</strong>, the issue leaves this space&rsquo;s outline, since its new epic isn&rsquo;t part of it, and a ghost line keeps its old place: <span class="ui">SHOP-33 Gift card balance check, moved to APP-170 Mobile payments</span>. When you save, it lands at the top or the end of that epic&rsquo;s child issues, as you chose. From then on it is listed in this space&rsquo;s <span class="ui">Under epics in other spaces</span> section whenever the outline reads it from Jira, for example after <span class="ui">Refresh from Jira</span>.</p>
-<p>To bring such an issue back, tick it under <span class="ui">Under epics in other spaces</span> and move it to one of this space&rsquo;s epics. Nothing can be moved into that section (see <a href="/resources/documentation/issueorder/guide/about-the-app#sections">About the app</a>).</p>
+<p>To bring such an issue back, tick it under <span class="ui">Under epics in other spaces</span> and move it to one of this space&rsquo;s epics. Nothing can be moved into that section (see <a href="/resources/documentation/issueorder/before-you-start#sections">About the app</a>).</p>
 </section>
 
 <section id="hide-done" style="scroll-margin-top:100px;">
@@ -316,7 +316,7 @@
 <h2>Epics</h2>
 <p>In the space&rsquo;s list of epics, epics can only be reordered. Their &bull;&bull;&bull; menu has no <span class="ui">Move to&hellip;</span>, and the toolbar button, with only epics ticked, says <span class="ui">Epics can only be reordered here.</span></p>
 <p>On a site with a level above epics, such as an initiative, the message goes on: <span class="ui">To put one under a different initiative, open its current initiative&rsquo;s &bull;&bull;&bull; &rsaquo; Reorder child issues and use Move to&hellip;</span> That pop-up lists the initiative&rsquo;s epics, and <span class="ui">Move to&hellip;</span> on them searches for another initiative, with <span class="ui">Other spaces</span> ticked to begin with, since initiatives usually span spaces. A site without a level above epics has no initiatives, so there epics can only be reordered.</p>
-<p><a href="/resources/documentation/issueorder/where-to-open#issue-menu">Where to open it</a> shows how to open the pop-up on an issue.</p>
+<p><a href="/resources/documentation/issueorder/before-you-start#issue-menu">Where to open it</a> shows how to open the pop-up on an issue.</p>
 </section>
 
 <section id="in-the-outline" style="scroll-margin-top:100px;">

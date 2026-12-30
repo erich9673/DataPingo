@@ -766,6 +766,38 @@
     {
       "source": "/resources/documentation/issueorder/release-notes/v2-1-0/",
       "destination": "/resources/documentation/issueorder/release-notes/v2-1-0.html"
+    },
+    {
+      "source": "/resources/documentation/bulkcomments/before-you-start",
+      "destination": "/resources/documentation/bulkcomments/before-you-start.html"
+    },
+    {
+      "source": "/resources/documentation/bulkcomments/before-you-start/",
+      "destination": "/resources/documentation/bulkcomments/before-you-start.html"
+    },
+    {
+      "source": "/resources/documentation/bulkpagecloner/before-you-start",
+      "destination": "/resources/documentation/bulkpagecloner/before-you-start.html"
+    },
+    {
+      "source": "/resources/documentation/bulkpagecloner/before-you-start/",
+      "destination": "/resources/documentation/bulkpagecloner/before-you-start.html"
+    },
+    {
+      "source": "/resources/documentation/pageorder/before-you-start",
+      "destination": "/resources/documentation/pageorder/before-you-start.html"
+    },
+    {
+      "source": "/resources/documentation/pageorder/before-you-start/",
+      "destination": "/resources/documentation/pageorder/before-you-start.html"
+    },
+    {
+      "source": "/resources/documentation/issueorder/before-you-start",
+      "destination": "/resources/documentation/issueorder/before-you-start.html"
+    },
+    {
+      "source": "/resources/documentation/issueorder/before-you-start/",
+      "destination": "/resources/documentation/issueorder/before-you-start.html"
     }
   ]
 }
