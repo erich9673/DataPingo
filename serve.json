@@ -96,6 +96,10 @@
       "destination": "/resources/documentation/pageorder/release-notes/v4-1-0.html"
     },
     {
+      "source": "/resources/documentation/pageorder/release-notes/v4-2-0",
+      "destination": "/resources/documentation/pageorder/release-notes/v4-2-0.html"
+    },
+    {
       "source": "/lp/bulk-page-cloner",
       "destination": "/lp/bulk-page-cloner.html"
     },
@@ -614,6 +618,10 @@
     {
       "source": "/resources/documentation/pageorder/release-notes/v4-1-0",
       "destination": "/resources/documentation/pageorder/release-notes/v4-1-0.html"
+    },
+    {
+      "source": "/resources/documentation/pageorder/release-notes/v4-2-0",
+      "destination": "/resources/documentation/pageorder/release-notes/v4-2-0.html"
     },
     {
       "source": "/products",

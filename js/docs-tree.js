@@ -175,6 +175,7 @@
         {
           path: 'release-notes', title: 'Release notes', blurb: "Every version, newest first.",
           children: [
+            { path: "release-notes/v4-2-0", title: "v4.2.0 \u2014 December 30, 2026", blurb: "Keep sorted is faster on big sections and catches up by itself." },
             { path: "release-notes/v4-1-0", title: "v4.1.0 \u2014 December 10, 2026", blurb: "Up to 500 pages per save, faster every-level sorting and title checks, and a Sort all menu fix." },
             { path: "release-notes/v4-0-0", title: "v4.0.0 \u2014 December 9, 2026", blurb: "Keep sorted, the Keep sorted tab, a green icon for kept lists, and two new permissions." },
             { path: "release-notes/v3-3-0", title: "v3.3.0 \u2014 October 4, 2026", blurb: "First release: sort child pages in one step, drag many pages into place, move them to another parent or space." }
