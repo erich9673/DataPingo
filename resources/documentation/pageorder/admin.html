@@ -290,7 +290,7 @@
 <li><span class="scope-flag">read:space:confluence</span> &mdash; to list spaces, and check whether you can move pages in one</li>
 <li><span class="scope-flag">search:confluence</span> &mdash; to find a page by title in <strong>Move to&hellip;</strong>, count what is beneath a page, and show when each space was last updated</li>
 <li><span class="scope-flag">storage:app</span> &mdash; so Keep sorted can store its settings (IDs, sort settings, pins, timestamps and counts) in Atlassian&rsquo;s own Forge storage</li>
-<li><span class="scope-flag">read:confluence-content.summary</span> &mdash; so Keep sorted hears when a page or folder is created, renamed, moved or otherwise changed, and knows when a kept list needs sorting</li>
+<li><span class="scope-flag">read:confluence-content.summary</span> &mdash; so Keep sorted hears when a page is created, renamed, moved or otherwise changed, and when a folder is created, moved or copied, and knows when a kept list needs sorting</li>
 </ul>
 <p>The last two came with version 4.0.0, the one that added Keep sorted. Page Order doesn&rsquo;t read what is written on a page. It has no impersonation and sends nothing outside Atlassian &mdash; it carries the <em>Runs on Atlassian</em> badge, so there is no external server to allow-list.</p>
 <p>Unlike the organizer, Keep sorted does store things and does run in the background: it keeps its settings in Forge storage, listens for page changes, and sorts from a queue as the app. A save from the organizer still runs only while the tab that started it stays open.</p>

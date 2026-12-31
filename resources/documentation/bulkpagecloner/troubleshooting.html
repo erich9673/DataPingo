@@ -225,14 +225,14 @@
         <h2>The template page</h2>
         <p>Everything starts from one existing page. Most problems here are the URL.</p>
         <div class="ts-item">
-          <p class="ts-msg">Invalid Confluence URL format. Expected: &hellip;/wiki/spaces/SPACEKEY/pages/PAGEID/&hellip;</p>
+          <p class="ts-msg">Invalid Confluence URL format. Expected: &hellip;/wiki/spaces/SPACEKEY/pages/PAGEID/&hellip; or &hellip;/wiki/spaces/SPACEKEY/overview</p>
           <p class="ts-cause">The URL is not a Confluence page address &mdash; often a search result or a shortened link.</p>
           <p class="ts-fix">Open the page you want to clone, then copy the address straight from the browser bar. It should contain <code>/wiki/spaces/</code> and <code>/pages/</code>.</p>
         </div>
         <div class="ts-item">
           <p class="ts-msg">Page with ID &hellip; not found in space &hellip;. Make sure the URL is correct and you have access to this page.</p>
-          <p class="ts-cause">The page could not be found from that address &mdash; often a link copied while editing the page, or a page that was moved or deleted, or is in a space you cannot read.</p>
-          <p class="ts-fix">Open the page in Confluence and copy the address while viewing it, not editing it. If it does not load there, the app cannot reach it either.</p>
+          <p class="ts-cause">The page could not be found from that address &mdash; often a link copied while editing the page, or a page that was moved or deleted, or is in a space you cannot read. It also appears for a page with exactly the same title as its space, and in spaces with more than 5,000 pages, for pages that haven&rsquo;t been edited recently.</p>
+          <p class="ts-fix">Open the page in Confluence and copy the address while viewing it, not editing it. If it does not load there, the app cannot reach it either. If it does load and its title matches the space&rsquo;s name or key, give the page a slightly different title, then try again.</p>
         </div>
         <div class="ts-item">
           <p class="ts-msg">Please select a template page first</p>

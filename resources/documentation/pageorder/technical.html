@@ -267,7 +267,7 @@
 <h3 id="keep-sorted">How Keep sorted works</h3>
 <p>Keep sorted is the one part of Page Order that runs without anyone at the screen. Four things make it work:</p>
 <ul>
-<li><strong>Events.</strong> Confluence tells the app when a page or folder is created, renamed, moved, copied, restored, trashed or archived, or when its children are reordered. In a space where nothing is kept sorted, that costs one storage read and no call to Confluence.</li>
+<li><strong>Events.</strong> Confluence tells the app when a page is created, renamed, moved, copied, restored, trashed or archived, when a page&rsquo;s child pages are reordered, and when a folder is created, moved or copied. In a space where nothing is kept sorted, that costs one storage read and no call to Confluence.</li>
 <li><strong>A short wait.</strong> A change doesn&rsquo;t sort right away. The app waits about 15 seconds, so a burst of edits becomes one sort. A small sort, up to 20 moves, is done at once instead. So a page usually lands in place within seconds. On a busy site it can take longer.</li>
 <li><strong>A queue.</strong> Bigger sorts, such as <span class="ui">Include every level below</span> across a whole space, go to a queue and are worked through in turn, with one sort at a time under each parent and at most three parents moving at once in a space.</li>
 <li><strong>Two scheduled jobs.</strong> Once an hour, lists that hold folders are checked again, because Confluence sends no event when a folder is renamed, and any sort that was cut off is started again. Once a day, the usage counts above are updated.</li>
@@ -418,7 +418,7 @@
 <li><code>read:space:confluence</code> &mdash; list the spaces you can see, find each space&rsquo;s home page (its top level), and check whether you can move pages in a space (Space admin or <span class="ui">Manage all content</span>).</li>
 <li><code>search:confluence</code> &mdash; find a page by title in <span class="ui">Move to&hellip;</span>, count what is beneath a page (Confluence won&rsquo;t move one with more than 1,000 items beneath it), and fill in <span class="ui">Last updated</span> in the space list.</li>
 <li><code>storage:app</code> &mdash; Keep sorted&rsquo;s settings, in Atlassian&rsquo;s own Forge storage: IDs, sort settings, pins, timestamps and counts, never titles or names. New in 4.0.0.</li>
-<li><code>read:confluence-content.summary</code> &mdash; hear when a page or folder is created, renamed, moved or otherwise changed, so Keep sorted knows when a kept list needs sorting. New in 4.0.0.</li>
+<li><code>read:confluence-content.summary</code> &mdash; hear when a page is created, renamed, moved or otherwise changed, and when a folder is created, moved or copied, so Keep sorted knows when a kept list needs sorting. New in 4.0.0.</li>
 </ul>
 <p>An existing install has to accept these two when it updates to 4.0.0 or later. A site administrator does that from <strong>Apps &rarr; Manage apps</strong>; the <a href="/resources/documentation/pageorder/admin#accept-update">Admin guide</a> has the steps.</p>
 <div class="doc-tip">
